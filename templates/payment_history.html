@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots"
+          content="noindex, nofollow">
+
+    <meta name="referrer"
+          content="no-referrer">
+
+    <title>Payment History | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}"
+          type="image/svg+xml">
+
+    <style>
+
+        /* GLOBAL DESIGN */
+
+        :root {
+            --background: #080e1b;
+            --card: #101a2c;
+            --border: #26364d;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --primary: #22d3ee;
+            --success: #4ade80;
+            --danger: #f87171;
+            --warning: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #12304a,
+                    transparent 40%
+                ),
+                var(--background);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 22px 5%;
+            border-bottom: 1px solid var(--border);
+            background: #080e1bcc;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .brand img {
+            width: 46px;
+            height: 46px;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .navigation a {
+            color: var(--muted);
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        .navigation a:hover {
+            background: #1e293b;
+            color: var(--primary);
+        }
+
+        /* MAIN CONTAINER */
+
+        main {
+            width: min(1450px, 92%);
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .test-badge {
+            padding: 10px 16px;
+            border-radius: 30px;
+            border: 1px solid #f59e0b50;
+            color: var(--warning);
+            background: #f59e0b15;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* STATISTICS CARDS */
+
+        .statistics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            background: #22d3ee15;
+            color: var(--primary);
+        }
+
+        .stat-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 30px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .success-text {
+            color: var(--success);
+        }
+
+        .danger-text {
+            color: var(--danger);
+        }
+
+        .primary-text {
+            color: var(--primary);
+        }
+
+        /* INFORMATION NOTICE */
+
+        .notice {
+            margin-bottom: 28px;
+            padding: 18px 20px;
+            background: #08334440;
+            border: 1px solid #164e63;
+            border-radius: 12px;
+            color: #a5f3fc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* TRANSACTION PANEL */
+
+        .transaction-panel {
+            padding: 26px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .panel-heading h2 {
+            font-size: 21px;
+            color: white;
+        }
+
+        .record-count {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* SEARCH AND FILTERS */
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-field label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            color: var(--text);
+            background: #0b1424;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 1px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .primary-button {
+            background: #0891b2;
+            border: 1px solid #0891b2;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #0e7490;
+        }
+
+        .secondary-button {
+            color: var(--text);
+            background: transparent;
+            border: 1px solid #334155;
+        }
+
+        .secondary-button:hover {
+            background: #1e293b;
+        }
+
+        /* TRANSACTION TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 16px 12px;
+            background: #0b1424;
+            color: var(--muted);
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 20px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #162238;
+        }
+
+        .transaction-id {
+            font-family: monospace;
+            font-size: 11px;
+            color: var(--primary);
+            overflow-wrap: anywhere;
+            max-width: 220px;
+        }
+
+        .plan-name {
+            font-weight: 700;
+            color: white;
+        }
+
+        .amount {
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .date {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* PAYMENT STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-succeeded {
+            color: var(--success);
+            background: #22c55e18;
+        }
+
+        .status-failed {
+            color: var(--danger);
+            background: #ef444418;
+        }
+
+        .status-pending {
+            color: var(--warning);
+            background: #f59e0b18;
+        }
+
+        .status-cancelled {
+            color: var(--muted);
+            background: #64748b20;
+        }
+
+        .details-link {
+            color: var(--primary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .details-link:hover {
+            text-decoration: underline;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: #22d3ee12;
+            color: var(--primary);
+        }
+
+        .empty-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .empty-state p {
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 25px;
+        }
+
+        .page-info {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .disabled-button {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1100px) {
+
+            .statistics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            main {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .statistics-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            .transaction-panel {
+                padding: 15px;
+            }
+
+            .filter-field {
+                width: 100%;
+            }
+
+            .filter-form .button {
+                flex: 1;
+            }
+
+        }
+
+    </style>
+
+
+<style id="mn-invoice-button-styles">
+
+    .mn-invoice-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .mn-invoice-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+        border: 1px solid #0891b2;
+        color: #22d3ee;
+        background: rgba(8, 145, 178, 0.10);
+    }
+
+    .mn-invoice-button:hover {
+        background: rgba(8, 145, 178, 0.22);
+        border-color: #22d3ee;
+    }
+
+    .mn-invoice-primary {
+        background: #0891b2;
+        color: #ffffff;
+    }
+
+    .mn-invoice-primary:hover {
+        background: #0e7490;
+        color: #ffffff;
+    }
+
+    .mn-invoice-button:focus-visible {
+        outline: 2px solid #22d3ee;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+
+        .mn-invoice-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+    <!-- WEBSITE HEADER -->
+
+    <header>
+
+        <a class="brand" href="/">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.svg') }}"
+                alt="MarketNova AI logo">
+
+            <div>
+
+                <div class="brand-name">
+                    MarketNova <span>AI</span>
+                </div>
+
+                <div class="tagline">
+                    Intelligence Beyond Data
+                </div>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation"
+             aria-label="Account navigation">
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('pricing') }}">
+                Pricing
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                My Account
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PAGE TITLE -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <h1>Payment History</h1>
+
+                <p class="subtitle">
+
+                    Manage and review your subscription
+                    payment transactions.
+
+                </p>
+
+            </div>
+
+            <span class="test-badge">
+
+                TEST ENVIRONMENT
+
+            </span>
+
+        </section>
+
+
+        <!-- STATISTICS CARDS -->
+
+        <section class="statistics-grid"
+                 aria-label="Payment statistics">
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+
+                        <rect x="3" y="4"
+                              width="18" height="16"
+                              rx="3"/>
+
+                        <path d="M7 9h10M7 14h7"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="stat-label">
+
+                    Total Transactions
+
+                </div>
+
+                <div class="stat-value">
+
+                    {{ statistics.total_transactions }}
+
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="m8 12 3 3 5-6"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="stat-label">
+
+                    Successful Payments
+
+                </div>
+
+                <div class="stat-value success-text">
+
+                    {{ statistics.successful_payments }}
+
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+
+                        <rect x="3" y="5"
+                              width="18" height="14"
+                              rx="3"/>
+
+                        <path d="M3 10h18M7 15h4"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="stat-label">
+
+                    Total Simulated Amount
+
+                </div>
+
+                <div class="stat-value primary-text">
+
+                    ${{ statistics.total_amount }}
+
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="M9 9l6 6M15 9l-6 6"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="stat-label">
+
+                    Failed Payments
+
+                </div>
+
+                <div class="stat-value danger-text">
+
+                    {{ statistics.failed_payments }}
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- TEST MODE NOTICE -->
+
+        <div class="notice">
+
+            <strong>Secure Test Environment:</strong>
+
+            All transactions displayed on this page
+            are simulated payments. No real money
+            has been deducted, and these transactions
+            do not activate paid subscriptions.
+
+        </div>
+
+
+        <!-- TRANSACTION HISTORY -->
+
+        <section class="transaction-panel">
+
+            <div class="panel-heading">
+
+                <h2>Transaction History</h2>
+
+                <span class="record-count">
+
+                    {{ pagination.total }} matching records
+
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER FORM -->
+
+            <form class="filter-form"
+                  method="GET"
+                  action="{{ url_for('payment_history.history') }}">
+
+                <div class="filter-field search-field">
+
+                    <label for="search">
+                        Search Transactions
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        maxlength="100"
+                        value="{{ search }}"
+                        placeholder="Search transaction ID or plan...">
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="status">
+                        Payment Status
+                    </label>
+
+                    <select id="status" name="status">
+
+                        {% for value, label in [
+                            ('all', 'All Statuses'),
+                            ('succeeded', 'Successful'),
+                            ('failed', 'Failed'),
+                            ('pending', 'Pending'),
+                            ('cancelled', 'Cancelled')
+                        ] %}
+
+                            <option
+                                value="{{ value }}"
+                                {% if status == value %}selected{% endif %}>
+
+                                {{ label }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button class="button primary-button"
+                        type="submit">
+
+                    Apply Filters
+
+                </button>
+
+                <a class="button secondary-button"
+                   href="{{ url_for('payment_history.history') }}">
+
+                    Reset
+
+                </a>
+
+            </form>
+
+
+            {% if transactions %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Transaction ID</th>
+
+                                <th scope="col">Subscription</th>
+
+                                <th scope="col">Billing</th>
+
+                                <th scope="col">Amount</th>
+
+                                <th scope="col">Status</th>
+
+                                <th scope="col">Date (UTC)</th>
+
+                                <th scope="col">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in transactions %}
+
+                                <tr>
+
+                                    <td class="transaction-id">
+
+                                        {{ transaction.transaction_id }}
+
+                                    </td>
+
+                                    <td class="plan-name">
+
+                                        {{ transaction.plan_name|title }} Plan
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ transaction.billing_cycle|title }}
+
+                                    </td>
+
+                                    <td class="amount">
+
+                                        ${{ "%.2f"|format(transaction.total_amount) }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if transaction.payment_status == 'succeeded' %}
+
+                                            <span class="status status-succeeded">
+
+                                                Successful
+
+                                            </span>
+
+                                        {% elif transaction.payment_status == 'failed' %}
+
+                                            <span class="status status-failed">
+
+                                                Failed
+
+                                            </span>
+
+                                        {% elif transaction.payment_status == 'pending' %}
+
+                                            <span class="status status-pending">
+
+                                                Pending
+
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status status-cancelled">
+
+                                                {{ transaction.payment_status|title }}
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td class="date">
+
+                                        {% if transaction.created_at %}
+
+                                            {{ transaction.created_at.strftime('%d %b %Y') }}
+
+                                            <br>
+
+                                            {{ transaction.created_at.strftime('%H:%M') }}
+
+                                        {% else %}
+
+                                            Not available
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if transaction.is_successful %}
+
+                                            <a class="details-link"
+                                               href="{{ url_for(
+                                                   'payment.payment_success',
+                                                   transaction_id=transaction.transaction_id
+                                               ) }}">
+
+                                                View Details
+
+                                            </a>
+{% if transaction.payment_status == "succeeded" %}
+
+<div class="mn-invoice-actions">
+
+    <a class="mn-invoice-button mn-invoice-primary"
+       href="{{ url_for('invoice.view_invoice', transaction_id=transaction.transaction_id) }}">
+
+        View Invoice
+
+    </a>
+
+    <a class="mn-invoice-button"
+       href="{{ url_for('invoice.download_invoice', transaction_id=transaction.transaction_id) }}">
+
+        Download PDF
+
+    </a>
+
+</div>
+
+{% endif %}
+
+
+                                        {% else %}
+
+                                            <span class="date">
+
+                                                Unavailable
+
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                <div class="pagination">
+
+                    <span class="page-info">
+
+                        Page {{ pagination.page }}
+                        of {{ pagination.pages }}
+
+                    </span>
+
+                    <div class="pagination-buttons">
+
+                        {% if pagination.has_prev %}
+
+                            <a class="button secondary-button"
+                               href="{{ url_for(
+                                   'payment_history.history',
+                                   page=pagination.prev_num,
+                                   search=search,
+                                   status=status
+                               ) }}">
+
+                                Previous
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="button secondary-button disabled-button"
+                                  aria-disabled="true">
+
+                                Previous
+
+                            </span>
+
+                        {% endif %}
+
+
+                        {% if pagination.has_next %}
+
+                            <a class="button secondary-button"
+                               href="{{ url_for(
+                                   'payment_history.history',
+                                   page=pagination.next_num,
+                                   search=search,
+                                   status=status
+                               ) }}">
+
+                                Next
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="button secondary-button disabled-button"
+                                  aria-disabled="true">
+
+                                Next
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+
+                            <rect x="3" y="4"
+                                  width="18" height="16"
+                                  rx="3"/>
+
+                            <path d="M7 9h10M7 14h5"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>No Transactions Found</h3>
+
+                    <p>
+
+                        No payment records match your
+                        current search or filters.
+
+                    </p>
+
+                    {% if search or status != 'all' or pagination.page > 1 %}
+
+                        <a class="button primary-button"
+                           href="{{ url_for('payment_history.history') }}">
+
+                            Clear Filters
+
+                        </a>
+
+                    {% else %}
+
+                        <a class="button primary-button"
+                           href="{{ url_for('pricing') }}">
+
+                            Explore Subscription Plans
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        MarketNova AI |
+        Private Payment History |
+        Intelligence Beyond Data
+
+    </footer>
+
+</body>
+
+</html>

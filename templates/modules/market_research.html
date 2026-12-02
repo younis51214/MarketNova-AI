@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>{{ tool_title }} | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/business_intelligence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/plotly.min.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/market_research.js') }}">
+    </script>
+
+</head>
+
+<body data-tool="{{ tool_name }}">
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div>
+            <strong>MarketNova AI</strong>
+            <small>Intelligence Beyond Data</small>
+        </div>
+
+    </a>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/intelligence-tools">Intelligence Tools</a>
+        <a href="/dataset-analyzer">Datasets</a>
+        <a href="/usage-limits">Usage & Limits</a>
+        <a href="/profile">Profile</a>
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            MARKETNOVA MARKET INTELLIGENCE
+        </span>
+
+        <h1>{{ tool_title }}</h1>
+
+        <p>
+            Transform business performance data into
+            actionable marketing insights.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <h2>Performance Data</h2>
+
+            <button type="button"
+                    id="sampleButton"
+                    class="secondary">
+                Load Sample Data
+            </button>
+
+        </div>
+
+        <form id="researchForm">
+
+            <div class="input-grid">
+
+                {% for key, limits in schema.items() %}
+
+                <label>
+
+                    {{ key.replace('_', ' ').title() }}
+
+                    <input name="{{ key }}"
+                           type="number"
+                           min="{{ limits[0] }}"
+                           max="{{ limits[1] }}"
+                           step="any"
+                           required>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            {% if tool_name == 'customer-intelligence' %}
+
+            <p class="muted">
+                New customers means customers acquired during
+                the period who remain active at its end.
+            </p>
+
+            {% elif tool_name == 'seo-intelligence' %}
+
+            <p class="muted">
+                Organic conversions means organic sessions
+                with at least one conversion.
+            </p>
+
+            {% endif %}
+
+            <div class="actions">
+
+                <button type="submit"
+                        class="primary"
+                        id="analyzeButton">
+                    Generate Intelligence
+                </button>
+
+                <button type="reset"
+                        class="secondary">
+                    Clear Data
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Use consistent currencies and reporting periods.
+                Each completed analysis uses one daily allowance.
+            </p>
+
+        </form>
+
+    </section>
+
+    <div id="message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="researchResults" hidden>
+
+        <div class="metrics-grid"
+             id="researchMetrics">
+        </div>
+
+        <section class="panel">
+
+            <h2>Performance Visualization</h2>
+
+            <div id="researchChart"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Strategic Recommendations</h2>
+
+            <div id="recommendations"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Analysis Limitations</h2>
+
+            <ul id="limitations"></ul>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script type="application/json" id="sampleData">
+    {{ sample | tojson }}
+</script>
+
+<footer>
+    MarketNova AI — Intelligence Beyond Data
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+/* MARKETNOVA AI - PREDICTIVE INTELLIGENCE */
+
+.forecast-inputs {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 24px;
+
+    margin-top: 25px;
+
+}
+
+.forecast-inputs select {
+
+    width: 100%;
+
+    background: #080f1d;
+
+    color: #f1f5f9;
+
+    border: 1px solid #25334b;
+
+    border-radius: 10px;
+
+    padding: 14px;
+
+    font-size: 15px;
+
+}
+
+.forecast-inputs select:focus {
+
+    outline: 2px solid #38bdf8;
+
+}
+
+.upload-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 12px 18px;
+
+    color: #67e8f9;
+
+    text-decoration: none;
+
+    border: 1px solid #25334b;
+
+    border-radius: 9px;
+
+}
+
+.forecast-chart {
+
+    width: 100%;
+
+    min-height: 420px;
+
+}
+
+.table-scroll {
+
+    overflow: auto;
+
+    max-height: 450px;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+th, td {
+
+    text-align: left;
+
+    padding: 15px;
+
+    border-bottom: 1px solid #25334b;
+
+}
+
+th {
+
+    position: sticky;
+
+    top: 0;
+
+    background: #172238;
+
+    color: #67e8f9;
+
+}
+
+td {
+
+    color: #cbd5e1;
+
+}
+
+#forecastLimitations {
+
+    color: #94a3b8;
+
+    line-height: 1.9;
+
+}
+
+@media (max-width: 650px) {
+
+    .forecast-inputs {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .forecast-chart {
+
+        min-height: 320px;
+
+    }
+
+}

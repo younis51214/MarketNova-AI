@@ -1,0 +1,2477 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Contact & Support | MarketNova AI
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =====================================
+       MARKETNOVA AI CONTACT PAGE
+    ====================================== */
+
+    .mc-page {
+        padding-bottom: 80px;
+    }
+
+    .mc-container {
+        width: 92%;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .mc-hero {
+        text-align: center;
+        padding: 85px 5% 60px;
+        background: radial-gradient(
+            ellipse at top,
+            rgba(71,123,255,.17),
+            transparent 70%
+        );
+    }
+
+    .mc-hero h1 {
+        font-size: clamp(36px,5vw,65px);
+        line-height: 1.2;
+        margin: 25px auto;
+    }
+
+    .mc-gradient {
+        background: linear-gradient(
+            90deg,#00bfff,#477bff,#a855f7
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .mc-hero p {
+        max-width: 780px;
+        margin: 20px auto;
+        color: var(--muted,#9cabc2);
+        line-height: 1.9;
+    }
+
+    .mc-heading {
+        text-align: center;
+        margin: 45px auto;
+    }
+
+    .mc-heading h2 {
+        font-size: clamp(28px,4vw,42px);
+        margin-bottom: 15px;
+    }
+
+    .mc-heading p {
+        color: var(--muted,#9cabc2);
+        line-height: 1.8;
+    }
+
+    /* SUPPORT CARDS */
+
+    .mc-support-grid {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 22px;
+        margin-bottom: 60px;
+    }
+
+    .mc-support-card {
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 20px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        transition: .3s;
+    }
+
+    .mc-support-card:hover {
+        transform: translateY(-5px);
+        border-color: #477bff;
+    }
+
+    .mc-icon {
+        width: 60px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: rgba(71,123,255,.1);
+        font-size: 26px;
+        margin-bottom: 22px;
+    }
+
+    .mc-cyan {
+        color: #00bfff;
+    }
+
+    .mc-purple {
+        color: #a855f7;
+    }
+
+    .mc-green {
+        color: #00b99a;
+    }
+
+    .mc-support-card h3 {
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .mc-support-card p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--muted,#9cabc2);
+        margin-bottom: 25px;
+    }
+
+    .mc-support-card button {
+        margin-top: auto;
+        justify-content: center;
+    }
+
+    /* CONTACT FORM LAYOUT */
+
+    .mc-contact-layout {
+        display: grid;
+        grid-template-columns: 1.65fr 1fr;
+        gap: 30px;
+        align-items: start;
+        scroll-margin-top: 110px;
+    }
+
+    .mc-panel {
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 22px;
+        padding: 32px;
+        min-width: 0;
+    }
+
+    .mc-panel h2 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .mc-panel-description {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--muted,#9cabc2);
+        margin-bottom: 25px;
+    }
+
+    .mc-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 20px;
+    }
+
+    .mc-field {
+        margin-bottom: 20px;
+        min-width: 0;
+    }
+
+    .mc-field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .mc-required {
+        color: #ff6685;
+    }
+
+    .mc-input,
+    .mc-select,
+    .mc-textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 11px;
+        border: 1px solid var(--border,#20334d);
+        background: rgba(128,128,128,.05);
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: border-color .2s;
+    }
+
+    .mc-select option {
+        background: var(--surface,#101b2e);
+        color: inherit;
+    }
+
+    .mc-input:focus,
+    .mc-select:focus,
+    .mc-textarea:focus {
+        outline: 2px solid #477bff;
+        outline-offset: 1px;
+    }
+
+    .mc-textarea {
+        min-height: 170px;
+        resize: vertical;
+        line-height: 1.8;
+    }
+
+    .mc-invalid {
+        border-color: #ff6685 !important;
+    }
+
+    .mc-error {
+        color: #ff6685;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .mc-counter {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted,#9cabc2);
+        margin-top: 8px;
+    }
+
+    .mc-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        line-height: 1.8;
+        font-size: 13px;
+        margin: 15px 0 25px;
+    }
+
+    .mc-consent input {
+        width: 17px;
+        height: 17px;
+        margin-top: 4px;
+        accent-color: #477bff;
+        flex-shrink: 0;
+    }
+
+    .mc-form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .mc-notice {
+        padding: 17px;
+        background: rgba(71,123,255,.08);
+        border: 1px solid rgba(71,123,255,.25);
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    /* SUPPORT INFORMATION */
+
+    .mc-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .mc-info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border,#20334d);
+    }
+
+    .mc-info-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .mc-info-icon {
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(71,123,255,.1);
+        color: #477bff;
+        font-size: 18px;
+    }
+
+    .mc-info-row h4 {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .mc-info-row p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--muted,#9cabc2);
+    }
+
+    .mc-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .mc-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        border: 1px solid var(--border,#20334d);
+        border-radius: 11px;
+        text-decoration: none;
+        color: inherit;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .mc-links a:hover {
+        border-color: #477bff;
+        color: #477bff;
+    }
+
+    /* INQUIRY PREVIEW */
+
+    .mc-result {
+        margin-top: 25px;
+        padding: 24px;
+        border: 1px solid #477bff;
+        background: rgba(71,123,255,.07);
+        border-radius: 15px;
+        scroll-margin-top: 110px;
+    }
+
+    .mc-result h3 {
+        color: #477bff;
+        margin-bottom: 15px;
+    }
+
+    .mc-result p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+
+    .mc-preview {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.8;
+        padding: 18px;
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 12px;
+        margin: 18px 0;
+    }
+
+    .mc-copy-status {
+        font-size: 13px;
+        margin-top: 12px;
+        color: #00b99a;
+    }
+
+    /* FAQ SECTION */
+
+    .mc-faq {
+        margin-top: 80px;
+        scroll-margin-top: 110px;
+    }
+
+    .mc-faq-search {
+        max-width: 650px;
+        margin: 0 auto 25px;
+    }
+
+    .mc-faq-list {
+        max-width: 1000px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .mc-faq-item {
+        border: 1px solid var(--border,#20334d);
+        border-radius: 14px;
+        background: var(--surface,#101b2e);
+        overflow: hidden;
+    }
+
+    .mc-faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        cursor: pointer;
+        list-style: none;
+        padding: 22px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    .mc-faq-item summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mc-faq-item summary i {
+        color: #477bff;
+        transition: transform .2s;
+    }
+
+    .mc-faq-item[open] summary i {
+        transform: rotate(45deg);
+    }
+
+    .mc-faq-item[open] {
+        border-color: #477bff;
+    }
+
+    .mc-faq-answer {
+        padding: 0 22px 22px;
+        color: var(--muted,#9cabc2);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .mc-empty {
+        text-align: center;
+        padding: 30px;
+        border: 1px dashed var(--border,#20334d);
+        border-radius: 12px;
+    }
+
+    /* FINAL CTA */
+
+    .mc-cta {
+        margin-top: 70px;
+        padding: 50px 25px;
+        text-align: center;
+        border: 1px solid rgba(71,123,255,.3);
+        border-radius: 24px;
+        background: linear-gradient(
+            135deg,
+            rgba(71,123,255,.1),
+            rgba(168,85,247,.1)
+        );
+    }
+
+    .mc-cta h2 {
+        font-size: clamp(27px,4vw,42px);
+        margin-bottom: 20px;
+    }
+
+    .mc-cta p {
+        max-width: 700px;
+        margin: 15px auto 25px;
+        line-height: 1.8;
+    }
+
+    .mc-page [hidden] {
+        display: none !important;
+    }
+
+    .mc-page button:focus-visible,
+    .mc-page a:focus-visible,
+    .mc-page summary:focus-visible {
+        outline: 2px solid #477bff;
+        outline-offset: 3px;
+    }
+
+    /* LIGHT MODE */
+
+    [data-theme="light"] .mc-support-card,
+    [data-theme="light"] .mc-panel,
+    [data-theme="light"] .mc-faq-item,
+    [data-theme="light"] .mc-preview,
+    [data-theme="light"] .mc-select option {
+        background: #ffffff;
+        border-color: #dbe3f0;
+        color: #17243a;
+    }
+
+    [data-theme="light"] .mc-input,
+    [data-theme="light"] .mc-select,
+    [data-theme="light"] .mc-textarea {
+        background: #f7f9fc;
+        border-color: #dbe3f0;
+        color: #17243a;
+    }
+
+    [data-theme="light"] .mc-hero p,
+    [data-theme="light"] .mc-heading p,
+    [data-theme="light"] .mc-support-card p,
+    [data-theme="light"] .mc-panel-description,
+    [data-theme="light"] .mc-info-row p,
+    [data-theme="light"] .mc-faq-answer,
+    [data-theme="light"] .mc-counter {
+        color: #52647d;
+    }
+
+    [data-theme="light"] .mc-error {
+        color: #b42338;
+    }
+
+    [data-theme="light"] .mc-copy-status {
+        color: #007d69;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width:1000px) {
+
+        .mc-contact-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .mc-support-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+
+    }
+
+    @media(max-width:650px) {
+
+        .mc-support-grid,
+        .mc-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .mc-panel {
+            padding: 22px;
+        }
+
+        .mc-hero {
+            padding: 55px 5% 40px;
+        }
+
+        .mc-support-card {
+            padding: 24px;
+        }
+
+        .mc-form-actions button {
+            width: 100%;
+            justify-content: center;
+        }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+        .mc-support-card,
+        .mc-input,
+        .mc-select,
+        .mc-textarea,
+        .mc-faq-item summary i {
+            transition: none;
+        }
+
+        .mc-support-card:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+
+<div class="mc-page">
+
+    <!-- =================================
+         HERO SECTION
+    ================================== -->
+
+    <section class="mc-hero">
+
+        <div class="ai-badge">
+
+            <i class="fa-solid fa-headset"></i>
+
+            Contact & Customer Support
+
+        </div>
+
+        <h1>
+
+            Let's Build Something
+
+            <span class="mc-gradient">
+
+                Intelligent.
+
+            </span>
+
+        </h1>
+
+        <p>
+
+            Have questions about MarketNova AI,
+            marketing intelligence, business analytics
+            or our platform?
+
+            Explore our support resources and prepare
+            an inquiry for the appropriate support category.
+
+        </p>
+
+        <div class="hero-buttons"
+             style="justify-content:center">
+
+            <a href="#contact-form"
+               class="btn btn-primary btn-lg">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Contact Support
+
+            </a>
+
+            <a href="#faq"
+               class="btn btn-outline btn-lg">
+
+                Browse FAQs
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <div class="mc-container">
+
+        <!-- =================================
+             SUPPORT CATEGORIES
+        ================================== -->
+
+        <div class="mc-heading">
+
+            <h2>
+
+                How Can We
+
+                <span class="mc-gradient">
+
+                    Help You?
+
+                </span>
+
+            </h2>
+
+            <p>
+
+                Choose the support category that
+                best matches your requirements.
+
+            </p>
+
+        </div>
+
+
+        <section class="mc-support-grid">
+
+            <article class="mc-support-card">
+
+                <div class="mc-icon mc-cyan">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+                <h3>Technical Support</h3>
+
+                <p>
+
+                    Get assistance with platform issues,
+                    dashboard functionality, account access,
+                    dataset analysis and technical errors.
+
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline mc-category-button"
+                        data-category="technical">
+
+                    Technical Assistance
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </article>
+
+
+            <article class="mc-support-card">
+
+                <div class="mc-icon mc-purple">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                </div>
+
+                <h3>Business & Partnerships</h3>
+
+                <p>
+
+                    Explore business solutions, potential
+                    collaborations, enterprise requirements
+                    and marketing intelligence opportunities.
+
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline mc-category-button"
+                        data-category="business">
+
+                    Business Inquiry
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </article>
+
+
+            <article class="mc-support-card">
+
+                <div class="mc-icon mc-green">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                </div>
+
+                <h3>Subscription & Billing</h3>
+
+                <p>
+
+                    Ask about proposed subscription plans,
+                    feature availability, pricing options
+                    and future payment integration.
+
+                </p>
+
+                <button type="button"
+                        class="btn btn-outline mc-category-button"
+                        data-category="billing">
+
+                    Billing Inquiry
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             CONTACT FORM
+        ================================== -->
+
+        <section class="mc-contact-layout"
+                 id="contact-form">
+
+            <div class="mc-panel">
+
+                <h2>
+
+                    Send Us a
+
+                    <span class="mc-gradient">
+
+                        Message
+
+                    </span>
+
+                </h2>
+
+                <p class="mc-panel-description">
+
+                    Complete the following form to prepare
+                    your support inquiry.
+
+                </p>
+
+                <div class="mc-notice">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <strong>Development Notice:</strong>
+
+                    This form currently validates and prepares
+                    your inquiry locally.
+
+                    Messages are not transmitted to a support
+                    team until backend integration is completed.
+
+                </div>
+
+
+                <form id="mcContactForm"
+                      novalidate>
+
+                    <div class="mc-form-grid">
+
+                        <!-- FULL NAME -->
+
+                        <div class="mc-field">
+
+                            <label for="mcName">
+
+                                Full Name
+
+                                <span class="mc-required">*</span>
+
+                            </label>
+
+                            <input type="text"
+                                   id="mcName"
+                                   name="full_name"
+                                   class="mc-input"
+                                   autocomplete="name"
+                                   maxlength="100"
+                                   placeholder="Enter your full name"
+                                   aria-describedby="mcNameError"
+                                   required>
+
+                            <div class="mc-error"
+                                 id="mcNameError"
+                                 hidden></div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="mc-field">
+
+                            <label for="mcEmail">
+
+                                Email Address
+
+                                <span class="mc-required">*</span>
+
+                            </label>
+
+                            <input type="email"
+                                   id="mcEmail"
+                                   name="email"
+                                   class="mc-input"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   placeholder="you@example.com"
+                                   aria-describedby="mcEmailError"
+                                   required>
+
+                            <div class="mc-error"
+                                 id="mcEmailError"
+                                 hidden></div>
+
+                        </div>
+
+
+                        <!-- COMPANY -->
+
+                        <div class="mc-field">
+
+                            <label for="mcCompany">
+
+                                Company Name (Optional)
+
+                            </label>
+
+                            <input type="text"
+                                   id="mcCompany"
+                                   name="company"
+                                   class="mc-input"
+                                   autocomplete="organization"
+                                   maxlength="120"
+                                   placeholder="Your company name">
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="mc-field">
+
+                            <label for="mcPhone">
+
+                                Phone Number (Optional)
+
+                            </label>
+
+                            <input type="tel"
+                                   id="mcPhone"
+                                   name="phone"
+                                   class="mc-input"
+                                   autocomplete="tel"
+                                   maxlength="30"
+                                   placeholder="+92 300 1234567"
+                                   aria-describedby="mcPhoneError">
+
+                            <div class="mc-error"
+                                 id="mcPhoneError"
+                                 hidden></div>
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="mc-field">
+
+                            <label for="mcCategory">
+
+                                Inquiry Category
+
+                                <span class="mc-required">*</span>
+
+                            </label>
+
+                            <select id="mcCategory"
+                                    name="category"
+                                    class="mc-select"
+                                    aria-describedby="mcCategoryError"
+                                    required>
+
+                                <option value="">
+
+                                    Select a category
+
+                                </option>
+
+                                <option value="technical">
+
+                                    Technical Support
+
+                                </option>
+
+                                <option value="account">
+
+                                    Account & Authentication
+
+                                </option>
+
+                                <option value="business">
+
+                                    Business & Partnerships
+
+                                </option>
+
+                                <option value="billing">
+
+                                    Subscription & Billing
+
+                                </option>
+
+                                <option value="features">
+
+                                    Feature Request
+
+                                </option>
+
+                                <option value="security">
+
+                                    Security Concern
+
+                                </option>
+
+                                <option value="academy">
+
+                                    Academy & Resources
+
+                                </option>
+
+                                <option value="feedback">
+
+                                    General Feedback
+
+                                </option>
+
+                                <option value="other">
+
+                                    Other Inquiry
+
+                                </option>
+
+                            </select>
+
+                            <div class="mc-error"
+                                 id="mcCategoryError"
+                                 hidden></div>
+
+                        </div>
+
+
+                        <!-- PRIORITY -->
+
+                        <div class="mc-field">
+
+                            <label for="mcPriority">
+
+                                Inquiry Priority
+
+                            </label>
+
+                            <select id="mcPriority"
+                                    name="priority"
+                                    class="mc-select">
+
+                                <option value="low">
+
+                                    Low
+
+                                </option>
+
+                                <option value="normal"
+                                        selected>
+
+                                    Normal
+
+                                </option>
+
+                                <option value="high">
+
+                                    High
+
+                                </option>
+
+                                <option value="urgent">
+
+                                    Urgent
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="mc-field">
+
+                        <label for="mcSubject">
+
+                            Subject
+
+                            <span class="mc-required">*</span>
+
+                        </label>
+
+                        <input type="text"
+                               id="mcSubject"
+                               name="subject"
+                               class="mc-input"
+                               minlength="5"
+                               maxlength="150"
+                               placeholder="Briefly describe your inquiry"
+                               aria-describedby="mcSubjectError"
+                               required>
+
+                        <div class="mc-error"
+                             id="mcSubjectError"
+                             hidden></div>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="mc-field">
+
+                        <label for="mcMessage">
+
+                            Your Message
+
+                            <span class="mc-required">*</span>
+
+                        </label>
+
+                        <textarea id="mcMessage"
+                                  name="message"
+                                  class="mc-textarea"
+                                  minlength="20"
+                                  maxlength="2000"
+                                  placeholder="Describe your question or issue in detail..."
+                                  aria-describedby="mcMessageError mcMessageCount"
+                                  required></textarea>
+
+                        <div class="mc-counter">
+
+                            <span>
+
+                                Minimum 20 characters
+
+                            </span>
+
+                            <span id="mcMessageCount">
+
+                                0 / 2000
+
+                            </span>
+
+                        </div>
+
+                        <div class="mc-error"
+                             id="mcMessageError"
+                             hidden></div>
+
+                    </div>
+
+
+                    <!-- PRIVACY CONFIRMATION -->
+
+                    <label class="mc-consent">
+
+                        <input type="checkbox"
+                               id="mcConsent"
+                               aria-describedby="mcConsentError"
+                               required>
+
+                        <span>
+
+                            I understand that this form creates
+                            a local inquiry preview and does not
+                            send my information to a support team.
+
+                            I have not included passwords,
+                            API keys or confidential information.
+
+                        </span>
+
+                    </label>
+
+                    <div class="mc-error"
+                         id="mcConsentError"
+                         hidden></div>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="mc-form-actions">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg">
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                            Prepare Inquiry
+
+                        </button>
+
+                        <button type="reset"
+                                class="btn btn-outline btn-lg">
+
+                            <i class="fa-solid fa-rotate-left"></i>
+
+                            Reset Form
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- INQUIRY PREVIEW -->
+
+                <section class="mc-result"
+                         id="mcResult"
+                         aria-live="polite"
+                         hidden>
+
+                    <h3>
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Inquiry Prepared Successfully
+
+                    </h3>
+
+                    <p>
+
+                        Your information has passed local
+                        validation.
+
+                        This is a draft inquiry, not a submitted
+                        support ticket.
+
+                    </p>
+
+                    <p>
+
+                        <strong>Draft Reference:</strong>
+
+                        <span id="mcReference"></span>
+
+                    </p>
+
+                    <pre class="mc-preview"
+                         id="mcPreview"></pre>
+
+                    <div class="mc-form-actions">
+
+                        <button type="button"
+                                id="mcCopy"
+                                class="btn btn-primary">
+
+                            <i class="fa-solid fa-copy"></i>
+
+                            Copy Inquiry
+
+                        </button>
+
+                        <button type="button"
+                                id="mcEdit"
+                                class="btn btn-outline">
+
+                            Edit Inquiry
+
+                        </button>
+
+                    </div>
+
+                    <div class="mc-copy-status"
+                         id="mcCopyStatus"
+                         aria-live="polite"></div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================
+                 CONTACT SIDEBAR
+            ================================== -->
+
+            <aside class="mc-sidebar">
+
+                <div class="mc-panel">
+
+                    <h2>Support Information</h2>
+
+                    <p class="mc-panel-description">
+
+                        Explore the support areas available
+                        in the MarketNova AI project.
+
+                    </p>
+
+                    <div class="mc-info-row">
+
+                        <div class="mc-info-icon">
+
+                            <i class="fa-solid fa-globe"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Platform</h4>
+
+                            <p>MarketNova AI</p>
+
+                            <p>Intelligence Beyond Data</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mc-info-row">
+
+                        <div class="mc-info-icon">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Email Support</h4>
+
+                            <p>
+
+                                Official support email will
+                                be configured during deployment.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mc-info-row">
+
+                        <div class="mc-info-icon">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Support Availability</h4>
+
+                            <p>
+
+                                Self-service resources are
+                                accessible whenever the
+                                website is running.
+
+                                Staff support is not yet active.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mc-info-row">
+
+                        <div class="mc-info-icon">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Privacy & Security</h4>
+
+                            <p>
+
+                                Never include passwords,
+                                payment card information
+                                or private API credentials
+                                in support messages.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mc-panel">
+
+                    <h2>Helpful Resources</h2>
+
+                    <p class="mc-panel-description">
+
+                        Find useful information before
+                        preparing a support inquiry.
+
+                    </p>
+
+                    <div class="mc-links">
+
+                        <a href="/features">
+
+                            <span>
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                                Platform Features
+
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+                        <a href="/solutions">
+
+                            <span>
+
+                                <i class="fa-solid fa-briefcase"></i>
+
+                                Business Solutions
+
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+                        <a href="/pricing">
+
+                            <span>
+
+                                <i class="fa-solid fa-credit-card"></i>
+
+                                Pricing & Plans
+
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+                        <a href="/resources">
+
+                            <span>
+
+                                <i class="fa-solid fa-graduation-cap"></i>
+
+                                AI Academy
+
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+                        <a href="#faq">
+
+                            <span>
+
+                                <i class="fa-solid fa-circle-question"></i>
+
+                                Frequently Asked Questions
+
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- =================================
+             FAQ DATA
+        ================================== -->
+
+        {% set faqs = [
+
+            {
+                "question": "What is MarketNova AI?",
+                "answer": "MarketNova AI is a marketing intelligence platform under development. It is designed to combine business analytics, marketing tools, artificial intelligence, predictive modeling and educational resources in a unified environment."
+            },
+
+            {
+                "question": "Is MarketNova AI free to use?",
+                "answer": "The project includes free educational resources and proposed paid subscription plans. The Academy is currently available without payment. Paid subscriptions and payment processing are not yet active."
+            },
+
+            {
+                "question": "How can I create an account?",
+                "answer": "You can visit the registration page using the Register button. Secure account creation, database integration and authentication will be completed during the backend development phase."
+            },
+
+            {
+                "question": "Can I upload my marketing dataset?",
+                "answer": "Dataset analysis is a planned intelligence feature. The Academy currently provides a synthetic sample CSV dataset for learning. Secure dataset uploads and automated analysis will be implemented in the dashboard development phase."
+            },
+
+            {
+                "question": "Does MarketNova AI provide sales predictions?",
+                "answer": "Predictive intelligence is a planned feature that will use appropriate historical data and statistical or machine learning models. Predictions will be estimates rather than guaranteed business outcomes."
+            },
+
+            {
+                "question": "Can I change my subscription plan?",
+                "answer": "The Pricing page explains the proposed subscription options. Subscription upgrades, downgrades, cancellations and payment processing will become available after the billing system is implemented."
+            },
+
+            {
+                "question": "How does the AI Academy work?",
+                "answer": "The Academy contains eight educational modules, twenty-four introductory lessons, a knowledge assessment, marketing calculators and study materials. Learning progress is stored locally in your browser when browser storage is available."
+            },
+
+            {
+                "question": "Is my contact form information sent to a server?",
+                "answer": "Not currently. The contact form prepares a local inquiry preview using JavaScript. It does not send the form contents to Flask, email services or a support database."
+            },
+
+            {
+                "question": "How can I report a security issue?",
+                "answer": "Select Security Concern in the inquiry category and describe the issue without including passwords, private credentials or sensitive customer data. A dedicated reporting channel will be configured before production deployment."
+            },
+
+            {
+                "question": "Can I request a new feature?",
+                "answer": "Yes. Select Feature Request in the contact form to prepare a description of your suggested functionality, its intended users and the problem it would solve. Actual submission will require backend integration."
+            },
+
+            {
+                "question": "Does the platform support mobile devices?",
+                "answer": "The public website uses responsive layouts designed for desktop, tablet and mobile screens. Device compatibility should be verified during the final website testing phase."
+            },
+
+            {
+                "question": "How can I contact the support team?",
+                "answer": "The current development version provides self-service resources and a local inquiry preparation form. An official support email address and live support workflow will be configured during deployment."
+            }
+
+        ] %}
+
+
+        <!-- =================================
+             FAQ SECTION
+        ================================== -->
+
+        <section class="mc-faq"
+                 id="faq">
+
+            <div class="mc-heading">
+
+                <div class="ai-badge">
+
+                    <i class="fa-solid fa-circle-question"></i>
+
+                    Help Center
+
+                </div>
+
+                <h2 style="margin-top:20px">
+
+                    Frequently Asked
+
+                    <span class="mc-gradient">
+
+                        Questions
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Find answers to common questions about
+                    MarketNova AI and its planned capabilities.
+
+                </p>
+
+            </div>
+
+
+            <div class="mc-faq-search">
+
+                <input type="search"
+                       id="mcFaqSearch"
+                       class="mc-input"
+                       placeholder="Search frequently asked questions..."
+                       aria-label="Search frequently asked questions">
+
+                <p id="mcFaqCount"
+                   class="mc-panel-description"
+                   aria-live="polite"
+                   style="margin-top:12px">
+
+                    Showing 12 questions
+
+                </p>
+
+            </div>
+
+
+            <div class="mc-faq-list">
+
+                {% for faq in faqs %}
+
+                <details class="mc-faq-item">
+
+                    <summary>
+
+                        <span>{{ faq.question }}</span>
+
+                        <i class="fa-solid fa-plus"></i>
+
+                    </summary>
+
+                    <div class="mc-faq-answer">
+
+                        {{ faq.answer }}
+
+                    </div>
+
+                </details>
+
+                {% endfor %}
+
+
+                <div class="mc-empty"
+                     id="mcFaqEmpty"
+                     hidden>
+
+                    <h3>No Questions Found</h3>
+
+                    <p>
+
+                        Try searching with a different keyword.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             FINAL CALL TO ACTION
+        ================================== -->
+
+        <section class="mc-cta">
+
+            <h2>
+
+                Your Next Step Toward
+
+                <span class="mc-gradient">
+
+                    Smarter Marketing
+
+                </span>
+
+            </h2>
+
+            <p>
+
+                Explore marketing intelligence tools,
+                discover business solutions and develop
+                your skills through the MarketNova AI Academy.
+
+            </p>
+
+            <div class="hero-buttons"
+                 style="justify-content:center">
+
+                <a href="/features"
+                   class="btn btn-primary btn-lg">
+
+                    Explore Features
+
+                </a>
+
+                <a href="/resources"
+                   class="btn btn-outline btn-lg">
+
+                    Visit AI Academy
+
+                </a>
+
+                <a href="/pricing"
+                   class="btn btn-outline btn-lg">
+
+                    View Pricing
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     CONTACT PAGE JAVASCRIPT
+====================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const form = document.getElementById(
+        "mcContactForm"
+    );
+
+    const nameInput = document.getElementById(
+        "mcName"
+    );
+
+    const emailInput = document.getElementById(
+        "mcEmail"
+    );
+
+    const companyInput = document.getElementById(
+        "mcCompany"
+    );
+
+    const phoneInput = document.getElementById(
+        "mcPhone"
+    );
+
+    const categoryInput = document.getElementById(
+        "mcCategory"
+    );
+
+    const priorityInput = document.getElementById(
+        "mcPriority"
+    );
+
+    const subjectInput = document.getElementById(
+        "mcSubject"
+    );
+
+    const messageInput = document.getElementById(
+        "mcMessage"
+    );
+
+    const consentInput = document.getElementById(
+        "mcConsent"
+    );
+
+    const result = document.getElementById(
+        "mcResult"
+    );
+
+    const preview = document.getElementById(
+        "mcPreview"
+    );
+
+    const copyStatus = document.getElementById(
+        "mcCopyStatus"
+    );
+
+
+    /* =================================
+       MESSAGE CHARACTER COUNTER
+    ================================== */
+
+    function updateCounter() {
+
+        document.getElementById(
+            "mcMessageCount"
+        ).textContent =
+            messageInput.value.length + " / 2000";
+
+    }
+
+    messageInput.addEventListener(
+        "input",
+        updateCounter
+    );
+
+
+    /* =================================
+       ERROR MANAGEMENT
+    ================================== */
+
+    function showError(input, message) {
+
+        const error = document.getElementById(
+            input.id + "Error"
+        );
+
+        input.classList.add("mc-invalid");
+
+        input.setAttribute(
+            "aria-invalid",
+            "true"
+        );
+
+        if (error) {
+
+            error.textContent = message;
+
+            error.hidden = false;
+
+        }
+
+    }
+
+
+    function clearError(input) {
+
+        const error = document.getElementById(
+            input.id + "Error"
+        );
+
+        input.classList.remove("mc-invalid");
+
+        input.removeAttribute("aria-invalid");
+
+        if (error) {
+
+            error.textContent = "";
+
+            error.hidden = true;
+
+        }
+
+    }
+
+
+    function clearAllErrors() {
+
+        [
+
+            nameInput,
+
+            emailInput,
+
+            phoneInput,
+
+            categoryInput,
+
+            subjectInput,
+
+            messageInput,
+
+            consentInput
+
+        ].forEach(clearError);
+
+    }
+
+
+    function hidePreview() {
+
+        result.hidden = true;
+
+        preview.textContent = "";
+
+        copyStatus.textContent = "";
+
+    }
+
+
+    /* =================================
+       FORM VALIDATION
+    ================================== */
+
+    function validateForm() {
+
+        clearAllErrors();
+
+        let valid = true;
+
+        const name = nameInput.value.trim();
+
+        const email = emailInput.value.trim();
+
+        const phone = phoneInput.value.trim();
+
+        const subject = subjectInput.value.trim();
+
+        const message = messageInput.value.trim();
+
+
+        // Full name validation
+
+        if (
+            name.length < 2 ||
+            name.length > 100 ||
+            !/\p{L}/u.test(name)
+        ) {
+
+            showError(
+
+                nameInput,
+
+                "Please enter a valid full name."
+
+            );
+
+            valid = false;
+
+        }
+
+
+        // Email validation
+
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (
+            !emailPattern.test(email) ||
+            emailInput.validity.typeMismatch ||
+            email.length > 254
+        ) {
+
+            showError(
+
+                emailInput,
+
+                "Please enter a valid email address."
+
+            );
+
+            valid = false;
+
+        }
+
+
+        // Optional phone number validation
+
+        if (phone !== "") {
+
+            const phonePattern =
+                /^\+?[\d\s().-]+$/;
+
+            const digits = phone.replace(
+                /\D/g,
+                ""
+            );
+
+            if (
+                !phonePattern.test(phone) ||
+                digits.length < 7 ||
+                digits.length > 15
+            ) {
+
+                showError(
+
+                    phoneInput,
+
+                    "Enter a valid phone number containing 7 to 15 digits."
+
+                );
+
+                valid = false;
+
+            }
+
+        }
+
+
+        // Category validation
+
+        if (categoryInput.value === "") {
+
+            showError(
+
+                categoryInput,
+
+                "Please select an inquiry category."
+
+            );
+
+            valid = false;
+
+        }
+
+
+        // Subject validation
+
+        if (
+            subject.length < 5 ||
+            subject.length > 150
+        ) {
+
+            showError(
+
+                subjectInput,
+
+                "Subject must contain 5 to 150 characters."
+
+            );
+
+            valid = false;
+
+        }
+
+
+        // Message validation
+
+        if (
+            message.length < 20 ||
+            message.length > 2000
+        ) {
+
+            showError(
+
+                messageInput,
+
+                "Message must contain 20 to 2000 characters."
+
+            );
+
+            valid = false;
+
+        }
+
+
+        // Confirmation validation
+
+        if (!consentInput.checked) {
+
+            showError(
+
+                consentInput,
+
+                "Please confirm the local inquiry and privacy notice."
+
+            );
+
+            valid = false;
+
+        }
+
+
+        return valid;
+
+    }
+
+
+    /* =================================
+       AUTOMATIC CATEGORY SELECTION
+    ================================== */
+
+    document.querySelectorAll(
+        ".mc-category-button"
+    ).forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            categoryInput.value =
+                button.dataset.category;
+
+            clearError(categoryInput);
+
+            hidePreview();
+
+            document.getElementById(
+                "contact-form"
+            ).scrollIntoView({
+
+                behavior: "auto",
+
+                block: "start"
+
+            });
+
+            nameInput.focus({
+
+                preventScroll: true
+
+            });
+
+        });
+
+    });
+
+
+    /* =================================
+       CLEAR ERRORS WHILE EDITING
+    ================================== */
+
+    form.querySelectorAll(
+        "input, select, textarea"
+    ).forEach(function(input) {
+
+        input.addEventListener("input", function() {
+
+            clearError(input);
+
+            hidePreview();
+
+        });
+
+        input.addEventListener("change", function() {
+
+            clearError(input);
+
+            hidePreview();
+
+        });
+
+    });
+
+
+    /* =================================
+       DRAFT REFERENCE GENERATOR
+    ================================== */
+
+    function generateReference() {
+
+        const now = new Date();
+
+        const date = [
+
+            now.getFullYear(),
+
+            String(now.getMonth() + 1).padStart(2, "0"),
+
+            String(now.getDate()).padStart(2, "0")
+
+        ].join("");
+
+
+        let suffix;
+
+        if (
+            window.crypto &&
+            typeof window.crypto.randomUUID === "function"
+        ) {
+
+            suffix = window.crypto.randomUUID()
+                .slice(0, 8)
+                .toUpperCase();
+
+        } else {
+
+            suffix = Date.now()
+                .toString(36)
+                .toUpperCase();
+
+        }
+
+
+        return "MN-DRAFT-" + date + "-" + suffix;
+
+    }
+
+
+    /* =================================
+       PREPARE CONTACT INQUIRY
+    ================================== */
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        hidePreview();
+
+        if (!validateForm()) {
+
+            const firstInvalid = form.querySelector(
+                '[aria-invalid="true"]'
+            );
+
+            if (firstInvalid) {
+
+                firstInvalid.focus();
+
+            }
+
+            return;
+
+        }
+
+
+        const reference = generateReference();
+
+        const categoryText =
+            categoryInput.options[
+                categoryInput.selectedIndex
+            ].textContent.trim();
+
+        const priorityText =
+            priorityInput.options[
+                priorityInput.selectedIndex
+            ].textContent.trim();
+
+
+        const inquiry = [
+
+            "MARKETNOVA AI",
+
+            "Intelligence Beyond Data",
+
+            "",
+
+            "SUPPORT INQUIRY DRAFT",
+
+            "",
+
+            "Reference: " + reference,
+
+            "Created: " + new Date().toLocaleString(),
+
+            "Status: Local draft - not submitted",
+
+            "",
+
+            "Full Name: " + nameInput.value.trim(),
+
+            "Email: " + emailInput.value.trim(),
+
+            "Company: " + (
+                companyInput.value.trim() ||
+                "Not provided"
+            ),
+
+            "Phone: " + (
+                phoneInput.value.trim() ||
+                "Not provided"
+            ),
+
+            "Category: " + categoryText,
+
+            "Priority: " + priorityText,
+
+            "Subject: " + subjectInput.value.trim(),
+
+            "",
+
+            "MESSAGE",
+
+            "",
+
+            messageInput.value.trim(),
+
+            "",
+
+            "This inquiry has not been transmitted.",
+
+            "Backend support integration is pending."
+
+        ].join("\n");
+
+
+        document.getElementById(
+            "mcReference"
+        ).textContent = reference;
+
+        preview.textContent = inquiry;
+
+        result.hidden = false;
+
+        result.scrollIntoView({
+
+            behavior: "auto",
+
+            block: "start"
+
+        });
+
+    });
+
+
+    /* =================================
+       COPY INQUIRY FUNCTION
+    ================================== */
+
+    document.getElementById(
+        "mcCopy"
+    ).addEventListener("click", async function() {
+
+        const content = preview.textContent;
+
+        if (!content) {
+
+            return;
+
+        }
+
+        try {
+
+            if (
+                !navigator.clipboard ||
+                !navigator.clipboard.writeText
+            ) {
+
+                throw new Error(
+                    "Clipboard unavailable"
+                );
+
+            }
+
+            await navigator.clipboard.writeText(
+                content
+            );
+
+            copyStatus.textContent =
+                "Inquiry copied to clipboard.";
+
+        } catch (error) {
+
+            const range = document.createRange();
+
+            range.selectNodeContents(preview);
+
+            const selection = window.getSelection();
+
+            if (selection) {
+
+                selection.removeAllRanges();
+
+                selection.addRange(range);
+
+            }
+
+            copyStatus.textContent =
+                "Automatic copying is unavailable. " +
+                "Select the inquiry and press Ctrl+C.";
+
+        }
+
+    });
+
+
+    /* =================================
+       EDIT INQUIRY
+    ================================== */
+
+    document.getElementById(
+        "mcEdit"
+    ).addEventListener("click", function() {
+
+        hidePreview();
+
+        form.scrollIntoView({
+
+            behavior: "auto",
+
+            block: "start"
+
+        });
+
+        subjectInput.focus({
+
+            preventScroll: true
+
+        });
+
+    });
+
+
+    /* =================================
+       RESET CONTACT FORM
+    ================================== */
+
+    form.addEventListener("reset", function() {
+
+        clearAllErrors();
+
+        hidePreview();
+
+        document.getElementById(
+            "mcReference"
+        ).textContent = "";
+
+        setTimeout(function() {
+
+            updateCounter();
+
+        }, 0);
+
+    });
+
+
+    /* =================================
+       FAQ SEARCH ENGINE
+    ================================== */
+
+    const faqSearch = document.getElementById(
+        "mcFaqSearch"
+    );
+
+    const faqItems = document.querySelectorAll(
+        ".mc-faq-item"
+    );
+
+
+    function filterFaqs() {
+
+        const search = faqSearch.value
+            .trim()
+            .toLowerCase();
+
+        let visible = 0;
+
+
+        faqItems.forEach(function(item) {
+
+            const content = item.textContent
+                .toLowerCase();
+
+            const match = content.includes(search);
+
+            item.hidden = !match;
+
+            if (match) {
+
+                visible++;
+
+            }
+
+        });
+
+
+        document.getElementById(
+            "mcFaqCount"
+        ).textContent =
+            "Showing " + visible +
+            " of " + faqItems.length +
+            " questions";
+
+
+        document.getElementById(
+            "mcFaqEmpty"
+        ).hidden = visible !== 0;
+
+    }
+
+
+    faqSearch.addEventListener(
+        "input",
+        filterFaqs
+    );
+
+
+    /* =================================
+       FAQ ACCORDION MANAGEMENT
+    ================================== */
+
+    faqItems.forEach(function(item) {
+
+        item.addEventListener("toggle", function() {
+
+            if (!item.open) {
+
+                return;
+
+            }
+
+            faqItems.forEach(function(other) {
+
+                if (other !== item) {
+
+                    other.open = false;
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    /* INITIALIZE CONTACT PAGE */
+
+    updateCounter();
+
+    filterFaqs();
+
+});
+
+</script>
+
+{% endblock %}

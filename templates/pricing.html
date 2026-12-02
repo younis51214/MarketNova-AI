@@ -1,0 +1,2284 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Pricing & Plans | MarketNova AI
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================
+       MARKETNOVA AI PRICING PAGE
+    ========================================= */
+
+    .mp-page {
+        padding-bottom: 70px;
+    }
+
+    .mp-hero {
+        text-align: center;
+        padding: 85px 5% 55px;
+        background: radial-gradient(
+            ellipse at top,
+            rgba(71,123,255,.15),
+            transparent 65%
+        );
+    }
+
+    .mp-hero h1 {
+        font-size: clamp(36px,5vw,66px);
+        line-height: 1.15;
+        margin: 24px auto;
+        max-width: 1000px;
+    }
+
+    .mp-gradient {
+        background: linear-gradient(
+            90deg,#00bfff,#477bff,#a855f7
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .mp-hero p {
+        max-width: 750px;
+        margin: 20px auto;
+        color: var(--muted,#9cabc2);
+        line-height: 1.8;
+    }
+
+    .mp-container {
+        width: 92%;
+        max-width: 1450px;
+        margin: auto;
+    }
+
+    .mp-heading {
+        text-align: center;
+        margin: 40px auto;
+    }
+
+    .mp-heading h2 {
+        font-size: clamp(28px,4vw,44px);
+        margin-bottom: 15px;
+    }
+
+    .mp-heading p {
+        color: var(--muted,#9cabc2);
+        line-height: 1.8;
+    }
+
+    /* DEVELOPMENT NOTICE */
+
+    .mp-notice {
+        padding: 18px 22px;
+        border: 1px solid rgba(71,123,255,.3);
+        background: rgba(71,123,255,.08);
+        border-radius: 14px;
+        line-height: 1.8;
+        margin-bottom: 35px;
+    }
+
+    /* BILLING SWITCH */
+
+    .mp-billing {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin: 30px auto 50px;
+    }
+
+    .mp-billing-switch {
+        display: flex;
+        gap: 5px;
+        padding: 6px;
+        border: 1px solid var(--border,#20334d);
+        background: var(--surface,#101b2e);
+        border-radius: 40px;
+    }
+
+    .mp-billing-btn {
+        border: none;
+        background: transparent;
+        color: inherit;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .mp-billing-btn.active {
+        background: linear-gradient(
+            135deg,#477bff,#a855f7
+        );
+        color: #ffffff;
+    }
+
+    .mp-saving {
+        padding: 8px 15px;
+        border-radius: 30px;
+        background: rgba(0,185,154,.12);
+        color: #00b99a;
+        border: 1px solid rgba(0,185,154,.3);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* PLAN ACCENT COLORS */
+
+    .mp-free {
+        --plan-accent: #00b99a;
+    }
+
+    .mp-starter {
+        --plan-accent: #00bfff;
+    }
+
+    .mp-growth {
+        --plan-accent: #a855f7;
+    }
+
+    .mp-scale {
+        --plan-accent: #ff9f43;
+    }
+
+    /* PRICING CARDS */
+
+    .mp-grid {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 20px;
+    }
+
+    .mp-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 22px;
+        padding: 28px 22px;
+        transition: transform .3s,
+                    border-color .3s,
+                    box-shadow .3s;
+    }
+
+    .mp-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--plan-accent);
+        box-shadow: 0 12px 35px rgba(71,123,255,.12);
+    }
+
+    .mp-card.mp-growth {
+        border: 1px solid #a855f7;
+        box-shadow: 0 0 30px rgba(168,85,247,.1);
+    }
+
+    .mp-popular {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        background: linear-gradient(
+            135deg,#477bff,#a855f7
+        );
+        color: white;
+        padding: 7px 18px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .mp-plan-icon {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: rgba(71,123,255,.1);
+        color: var(--plan-accent);
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .mp-plan-name {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .mp-description {
+        min-height: 70px;
+        color: var(--muted,#9cabc2);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .mp-price-row {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 20px 0 8px;
+    }
+
+    .mp-price {
+        font-size: clamp(30px,3vw,46px);
+        font-weight: 800;
+        color: var(--plan-accent);
+        letter-spacing: -1.5px;
+    }
+
+    .mp-period {
+        font-size: 13px;
+        color: var(--muted,#9cabc2);
+    }
+
+    .mp-billing-text {
+        min-height: 24px;
+        font-size: 12px;
+        color: var(--muted,#9cabc2);
+        margin-bottom: 15px;
+    }
+
+    .mp-plan-saving {
+        min-height: 22px;
+        color: #00b99a;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .mp-plan-button {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+
+    .mp-card hr {
+        border: none;
+        border-top: 1px solid var(--border,#20334d);
+        margin-bottom: 22px;
+    }
+
+    .mp-included {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .mp-feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+    }
+
+    .mp-feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .mp-feature-list i {
+        color: var(--plan-accent);
+        margin-top: 4px;
+    }
+
+    .mp-plan-footer {
+        margin-top: auto;
+        padding-top: 18px;
+        border-top: 1px solid var(--border,#20334d);
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted,#9cabc2);
+    }
+
+    /* FEATURE COMPARISON TABLE */
+
+    .mp-comparison {
+        margin-top: 85px;
+        scroll-margin-top: 110px;
+    }
+
+    .mp-table-wrapper {
+        overflow-x: auto;
+        border: 1px solid var(--border,#20334d);
+        border-radius: 18px;
+    }
+
+    .mp-table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+        background: var(--surface,#101b2e);
+    }
+
+    .mp-table th,
+    .mp-table td {
+        padding: 17px 15px;
+        border-bottom: 1px solid var(--border,#20334d);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .mp-table th:first-child,
+    .mp-table td:first-child {
+        text-align: left;
+    }
+
+    .mp-table thead {
+        background: rgba(71,123,255,.1);
+    }
+
+    .mp-table thead th {
+        font-size: 15px;
+    }
+
+    .mp-table tbody tr:hover {
+        background: rgba(71,123,255,.05);
+    }
+
+    .mp-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .mp-table a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .mp-table a:hover {
+        color: #477bff;
+        text-decoration: underline;
+    }
+
+    .mp-check {
+        color: #00b99a;
+        font-size: 16px;
+    }
+
+    .mp-cross {
+        color: var(--muted,#9cabc2);
+        opacity: .55;
+    }
+
+    .mp-growth-column {
+        background: rgba(168,85,247,.06);
+    }
+
+    /* SUBSCRIPTION CALCULATOR */
+
+    .mp-calculator {
+        margin-top: 85px;
+        padding: 35px;
+        border-radius: 24px;
+        border: 1px solid rgba(71,123,255,.3);
+        background: linear-gradient(
+            135deg,
+            rgba(71,123,255,.07),
+            rgba(168,85,247,.07)
+        );
+    }
+
+    .mp-calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .mp-field {
+        margin-bottom: 22px;
+    }
+
+    .mp-field label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .mp-field select {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid var(--border,#20334d);
+        border-radius: 10px;
+        background: var(--surface,#101b2e);
+        color: inherit;
+        font: inherit;
+    }
+
+    .mp-field select:focus {
+        outline: 2px solid #477bff;
+    }
+
+    .mp-summary {
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 18px;
+        padding: 25px;
+    }
+
+    .mp-summary h3 {
+        margin-bottom: 20px;
+    }
+
+    .mp-summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border,#20334d);
+        font-size: 14px;
+    }
+
+    .mp-summary-row strong {
+        text-align: right;
+    }
+
+    .mp-total {
+        color: #477bff;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .mp-summary-saving {
+        color: #00b99a;
+    }
+
+    .mp-summary-note {
+        color: var(--muted,#9cabc2);
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 18px 0;
+    }
+
+    /* PLATFORM PRINCIPLES */
+
+    .mp-trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 22px;
+    }
+
+    .mp-trust-card {
+        text-align: center;
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid var(--border,#20334d);
+        background: var(--surface,#101b2e);
+    }
+
+    .mp-trust-card i {
+        font-size: 30px;
+        color: #477bff;
+        margin-bottom: 18px;
+    }
+
+    .mp-trust-card h3 {
+        margin-bottom: 12px;
+    }
+
+    .mp-trust-card p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--muted,#9cabc2);
+    }
+
+    /* FREQUENTLY ASKED QUESTIONS */
+
+    .mp-faq {
+        max-width: 950px;
+        margin: 85px auto 0;
+    }
+
+    .mp-faq details {
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 14px;
+        margin-bottom: 14px;
+        overflow: hidden;
+    }
+
+    .mp-faq summary {
+        cursor: pointer;
+        padding: 22px;
+        font-weight: 600;
+        font-size: 15px;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .mp-faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mp-faq summary::after {
+        content: "+";
+        color: #477bff;
+        font-size: 24px;
+        font-weight: 500;
+    }
+
+    .mp-faq details[open] summary::after {
+        content: "-";
+    }
+
+    .mp-faq details[open] {
+        border-color: #477bff;
+    }
+
+    .mp-faq details p {
+        padding: 0 22px 22px;
+        font-size: 14px;
+        color: var(--muted,#9cabc2);
+        line-height: 1.8;
+    }
+
+    /* FINAL CALL TO ACTION */
+
+    .mp-cta {
+        text-align: center;
+        margin-top: 70px;
+        padding: 55px 25px;
+        border-radius: 24px;
+        border: 1px solid rgba(71,123,255,.3);
+        background: linear-gradient(
+            135deg,
+            rgba(71,123,255,.1),
+            rgba(168,85,247,.1)
+        );
+    }
+
+    .mp-cta h2 {
+        font-size: clamp(28px,4vw,44px);
+        margin-bottom: 18px;
+    }
+
+    .mp-cta p {
+        max-width: 700px;
+        margin: 15px auto 25px;
+        line-height: 1.8;
+    }
+
+    /* KEYBOARD ACCESSIBILITY */
+
+    .mp-page button:focus-visible,
+    .mp-page a:focus-visible,
+    .mp-page summary:focus-visible {
+        outline: 2px solid #477bff;
+        outline-offset: 4px;
+    }
+
+    /* LIGHT MODE */
+
+    [data-theme="light"] .mp-card,
+    [data-theme="light"] .mp-table,
+    [data-theme="light"] .mp-summary,
+    [data-theme="light"] .mp-trust-card,
+    [data-theme="light"] .mp-billing-switch,
+    [data-theme="light"] .mp-faq details,
+    [data-theme="light"] .mp-field select {
+        background: #ffffff;
+        border-color: #dbe3f0;
+    }
+
+    [data-theme="light"] .mp-card.mp-growth {
+        border-color: #a855f7;
+    }
+
+    [data-theme="light"] .mp-free {
+        --plan-accent: #007d69;
+    }
+
+    [data-theme="light"] .mp-starter {
+        --plan-accent: #0076a8;
+    }
+
+    [data-theme="light"] .mp-growth {
+        --plan-accent: #7c3aed;
+    }
+
+    [data-theme="light"] .mp-scale {
+        --plan-accent: #a85a00;
+    }
+
+    [data-theme="light"] .mp-saving,
+    [data-theme="light"] .mp-plan-saving,
+    [data-theme="light"] .mp-summary-saving,
+    [data-theme="light"] .mp-check {
+        color: #007d69;
+    }
+
+    [data-theme="light"] .mp-description,
+    [data-theme="light"] .mp-hero p,
+    [data-theme="light"] .mp-heading p,
+    [data-theme="light"] .mp-trust-card p,
+    [data-theme="light"] .mp-faq details p,
+    [data-theme="light"] .mp-billing-text,
+    [data-theme="light"] .mp-period,
+    [data-theme="light"] .mp-plan-footer,
+    [data-theme="light"] .mp-summary-note {
+        color: #52647d;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width:1150px) {
+
+        .mp-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            row-gap: 35px;
+        }
+
+    }
+
+    @media (max-width:750px) {
+
+        .mp-calc-grid,
+        .mp-trust-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .mp-calculator {
+            padding: 22px;
+        }
+
+        .mp-hero {
+            padding: 55px 5% 40px;
+        }
+
+    }
+
+    @media (max-width:550px) {
+
+        .mp-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .mp-description {
+            min-height: auto;
+        }
+
+        .mp-card {
+            padding: 25px;
+        }
+
+        .mp-billing-btn {
+            padding: 12px 18px;
+        }
+
+        .mp-summary {
+            padding: 18px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+        .mp-card,
+        .mp-billing-btn {
+            transition: none;
+        }
+
+        .mp-card:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+
+<div class="mp-page">
+
+    <!-- =====================================
+         PRICING HERO SECTION
+    ====================================== -->
+
+    <section class="mp-hero">
+
+        <div class="ai-badge">
+
+            <i class="fa-solid fa-gem"></i>
+
+            Flexible Intelligence Plans
+
+        </div>
+
+        <h1>
+
+            Powerful Intelligence.
+
+            <span class="mp-gradient">
+
+                Pricing That Grows With You.
+
+            </span>
+
+        </h1>
+
+        <p>
+
+            Choose the marketing intelligence plan
+            that matches your business goals.
+
+            Start with learning resources and explore
+            advanced analytics, predictive intelligence
+            and professional marketing automation.
+
+        </p>
+
+        <a href="#plan-comparison"
+           class="btn btn-outline btn-lg">
+
+            Compare All Features
+
+            <i class="fa-solid fa-arrow-down"></i>
+
+        </a>
+
+    </section>
+
+
+    <div class="mp-container">
+
+        <!-- DEVELOPMENT NOTICE -->
+
+        <div class="mp-notice">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <strong>Subscription Preview:</strong>
+
+            All prices, discounts and subscription
+            features shown on this page are proposed.
+
+            Paid subscriptions, payment processing
+            and premium access controls will be
+            implemented during backend development.
+
+            No payments are collected on this page.
+
+        </div>
+
+
+        <!-- BILLING OPTIONS -->
+
+        <div class="mp-billing">
+
+            <div class="mp-billing-switch"
+                 aria-label="Billing period">
+
+                <button type="button"
+                        class="mp-billing-btn active"
+                        data-billing="monthly"
+                        aria-pressed="true">
+
+                    Monthly
+
+                </button>
+
+                <button type="button"
+                        class="mp-billing-btn"
+                        data-billing="yearly"
+                        aria-pressed="false">
+
+                    Yearly
+
+                </button>
+
+            </div>
+
+            <span class="mp-saving">
+
+                Proposed 20% Yearly Savings
+
+            </span>
+
+        </div>
+
+
+        <!-- =====================================
+             SUBSCRIPTION PLAN DATA
+        ====================================== -->
+
+        {% set plans = [
+
+            {
+                "id": "free",
+                "name": "Free",
+                "icon": "seedling",
+                "price": 0,
+                "description": "Explore marketing intelligence and develop essential business knowledge.",
+                "button": "Get Started Free",
+                "features": [
+                    "MarketNova AI Academy",
+                    "Marketing learning resources",
+                    "Platform demonstration",
+                    "Business solution advisor",
+                    "Public feature exploration"
+                ],
+                "audience": "Students, beginners and users exploring the platform."
+            },
+
+            {
+                "id": "starter",
+                "name": "Starter",
+                "icon": "bolt",
+                "price": 19,
+                "description": "Essential intelligence tools for individuals and small businesses.",
+                "button": "Choose Starter",
+                "features": [
+                    "Everything in Free",
+                    "Smart Marketing Analytics",
+                    "AI Marketing Advisor",
+                    "Intelligent Dataset Analyzer",
+                    "AI Content Studio",
+                    "SEO Intelligence",
+                    "Intelligent Business Reports"
+                ],
+                "audience": "Freelancers, content creators and small businesses."
+            },
+
+            {
+                "id": "growth",
+                "name": "Growth",
+                "icon": "rocket",
+                "price": 49,
+                "description": "Advanced marketing intelligence for growing businesses and ambitious teams.",
+                "button": "Choose Growth",
+                "features": [
+                    "Everything in Starter",
+                    "Predictive Intelligence",
+                    "Competitor Intelligence",
+                    "Business Health Score",
+                    "Revenue Leakage Detector",
+                    "Marketing Budget Optimizer",
+                    "Customer Intelligence",
+                    "What-If Business Simulator",
+                    "Business Growth Roadmap",
+                    "Marketing Risk Detector",
+                    "Business Opportunity Finder"
+                ],
+                "audience": "Growing businesses, startups and marketing professionals."
+            },
+
+            {
+                "id": "scale",
+                "name": "Scale",
+                "icon": "building",
+                "price": 99,
+                "description": "Advanced intelligence and automation for professional marketing operations.",
+                "button": "Choose Scale",
+                "features": [
+                    "Everything in Growth",
+                    "Smart Marketing Automation",
+                    "Planned team workspaces",
+                    "Planned workflow management",
+                    "Planned external integrations",
+                    "Planned scheduled reporting"
+                ],
+                "audience": "Marketing agencies, professional teams and larger organizations."
+            }
+
+        ] %}
+
+
+        <!-- =====================================
+             SUBSCRIPTION PRICING CARDS
+        ====================================== -->
+
+        <div class="mp-grid">
+
+            {% for plan in plans %}
+
+            <article class="mp-card mp-{{ plan.id }}"
+                     data-plan="{{ plan.id }}"
+                     data-price="{{ plan.price }}">
+
+                {% if plan.id == "growth" %}
+
+                <div class="mp-popular">
+
+                    RECOMMENDED FOR GROWTH
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="mp-plan-icon">
+
+                    <i class="fa-solid fa-{{ plan.icon }}"
+                       aria-hidden="true"></i>
+
+                </div>
+
+
+                <h2 class="mp-plan-name">
+
+                    {{ plan.name }}
+
+                </h2>
+
+
+                <p class="mp-description">
+
+                    {{ plan.description }}
+
+                </p>
+
+
+                <div class="mp-price-row">
+
+                    <span class="mp-price">
+
+                        ${{ plan.price }}
+
+                    </span>
+
+                    <span class="mp-period">
+
+                        /month
+
+                    </span>
+
+                </div>
+
+
+                <p class="mp-billing-text">
+
+                    {% if plan.price == 0 %}
+
+                    No subscription charge
+
+                    {% else %}
+
+                    Proposed monthly billing
+
+                    {% endif %}
+
+                </p>
+
+
+                <p class="mp-plan-saving"
+                   aria-live="polite"></p>
+
+
+                <a href="/checkout?plan={{ plan.id }}&amp;billing=monthly"
+                   class="btn btn-primary mp-plan-button">
+
+                    {{ plan.button }}
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+                <hr>
+
+
+                <h3 class="mp-included">
+
+                    Planned Plan Features
+
+                </h3>
+
+
+                <ul class="mp-feature-list">
+
+                    {% for feature in plan.features %}
+
+                    <li>
+
+                        <i class="fa-solid fa-circle-check"
+                           aria-hidden="true"></i>
+
+                        <span>{{ feature }}</span>
+
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+
+                <div class="mp-plan-footer">
+
+                    <strong>Designed for:</strong>
+
+                    {{ plan.audience }}
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =====================================
+             FEATURE COMPARISON DATA
+        ====================================== -->
+
+        {% set comparisons = [
+
+            ("MarketNova AI Academy", "academy", 0),
+
+            ("Smart Marketing Analytics", "analytics", 19),
+
+            ("AI Marketing Advisor", "ai-assistant", 19),
+
+            ("Intelligent Dataset Analyzer", "datasets", 19),
+
+            ("AI Content Studio", "content", 19),
+
+            ("SEO Intelligence", "seo", 19),
+
+            ("Intelligent Business Reports", "reports", 19),
+
+            ("Predictive Intelligence", "predictions", 49),
+
+            ("Competitor Intelligence", "competitors", 49),
+
+            ("Business Health Score", "health-score", 49),
+
+            ("Revenue Leakage Detector", "revenue-leakage", 49),
+
+            ("Marketing Budget Optimizer", "budget", 49),
+
+            ("Customer Intelligence", "customers", 49),
+
+            ("What-If Business Simulator", "simulator", 49),
+
+            ("Business Growth Roadmap", "roadmap", 49),
+
+            ("Marketing Risk Detector", "risk", 49),
+
+            ("Business Opportunity Finder", "opportunities", 49),
+
+            ("Smart Marketing Automation", "automation", 99)
+
+        ] %}
+
+
+        <!-- =====================================
+             DETAILED FEATURE COMPARISON
+        ====================================== -->
+
+        <section class="mp-comparison"
+                 id="plan-comparison">
+
+            <div class="mp-heading">
+
+                <h2>
+
+                    Compare Every
+
+                    <span class="mp-gradient">
+
+                        Intelligence Feature
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Explore the proposed availability
+                    of all 18 intelligence tools
+                    across our subscription plans.
+
+                </p>
+
+            </div>
+
+
+            <div class="mp-table-wrapper"
+                 tabindex="0"
+                 role="region"
+                 aria-label="Subscription feature comparison">
+
+                <table class="mp-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">
+
+                                Intelligence Tools
+
+                            </th>
+
+                            {% for plan in plans %}
+
+                            <th scope="col"
+                                class="mp-column-{{ plan.id }}">
+
+                                {{ plan.name }}
+
+                            </th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for name, anchor, minimum in comparisons %}
+
+                        <tr>
+
+                            <th scope="row">
+
+                                <a href="/features#{{ anchor }}">
+
+                                    {{ name }}
+
+                                </a>
+
+                            </th>
+
+
+                            {% for plan in plans %}
+
+                            <td class="mp-column-{{ plan.id }}">
+
+                                {% if plan.price >= minimum %}
+
+                                <i class="fa-solid fa-circle-check mp-check"
+                                   aria-hidden="true"></i>
+
+                                <span class="mp-sr-only">
+
+                                    Included
+
+                                </span>
+
+                                {% else %}
+
+                                <i class="fa-solid fa-minus mp-cross"
+                                   aria-hidden="true"></i>
+
+                                <span class="mp-sr-only">
+
+                                    Not included
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SUBSCRIPTION COST CALCULATOR
+        ====================================== -->
+
+        <section class="mp-calculator"
+                 id="subscription-calculator">
+
+            <div class="mp-heading">
+
+                <div class="ai-badge">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                    Interactive Subscription Calculator
+
+                </div>
+
+                <h2 style="margin-top:20px">
+
+                    Calculate Your
+
+                    <span class="mp-gradient">
+
+                        Subscription Cost
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Compare monthly and yearly
+                    subscription costs before
+                    choosing your preferred plan.
+
+                </p>
+
+            </div>
+
+
+            <div class="mp-calc-grid">
+
+                <div>
+
+                    <div class="mp-field">
+
+                        <label for="mpCalcPlan">
+
+                            Select Subscription Plan
+
+                        </label>
+
+                        <select id="mpCalcPlan">
+
+                            <option value="free">
+
+                                Free - $0/month
+
+                            </option>
+
+                            <option value="starter">
+
+                                Starter - $19/month
+
+                            </option>
+
+                            <option value="growth" selected>
+
+                                Growth - $49/month
+
+                            </option>
+
+                            <option value="scale">
+
+                                Scale - $99/month
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="mp-field">
+
+                        <label for="mpCalcBilling">
+
+                            Billing Frequency
+
+                        </label>
+
+                        <select id="mpCalcBilling">
+
+                            <option value="monthly">
+
+                                Monthly Billing
+
+                            </option>
+
+                            <option value="yearly">
+
+                                Yearly Billing - Save 20%
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="button"
+                            id="mpResetCalculator"
+                            class="btn btn-outline"
+                            style="width:100%">
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Reset Calculator
+
+                    </button>
+
+                </div>
+
+
+                <!-- CALCULATION SUMMARY -->
+
+                <div class="mp-summary"
+                     aria-live="polite">
+
+                    <h3>
+
+                        <i class="fa-solid fa-receipt"></i>
+
+                        Subscription Summary
+
+                    </h3>
+
+
+                    <div class="mp-summary-row">
+
+                        <span>Selected Plan</span>
+
+                        <strong id="mpSummaryPlan">
+
+                            Growth
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mp-summary-row">
+
+                        <span>Billing Frequency</span>
+
+                        <strong id="mpSummaryBilling">
+
+                            Monthly
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mp-summary-row">
+
+                        <span>Monthly Equivalent</span>
+
+                        <strong id="mpSummaryMonthly">
+
+                            $49.00
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mp-summary-row">
+
+                        <span>Estimated Annual Cost</span>
+
+                        <strong id="mpSummaryAnnual">
+
+                            $588.00
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mp-summary-row">
+
+                        <span>Annual Savings</span>
+
+                        <strong id="mpSummarySaving"
+                                class="mp-summary-saving">
+
+                            $0.00
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="mp-summary-row">
+
+                        <span>Cost Per Billing Cycle</span>
+
+                        <strong id="mpSummaryTotal"
+                                class="mp-total">
+
+                            $49.00
+
+                        </strong>
+
+                    </div>
+
+
+                    <p class="mp-summary-note">
+
+                        All amounts are in USD.
+                        Calculations use proposed prices
+                        and exclude any applicable taxes
+                        or future payment processing charges.
+
+                        No payment will be collected.
+
+                    </p>
+
+
+                    <a href="/checkout?plan=growth&amp;billing=monthly"
+                       id="mpCalculatorLink"
+                       class="btn btn-primary"
+                       style="width:100%;justify-content:center">
+
+                        Continue to Registration
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PLATFORM PRINCIPLES
+        ====================================== -->
+
+        <section style="margin-top:85px">
+
+            <div class="mp-heading">
+
+                <h2>
+
+                    Designed Around
+
+                    <span class="mp-gradient">
+
+                        Your Business
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Our planned subscription experience
+                    focuses on clarity and flexibility.
+
+                </p>
+
+            </div>
+
+
+            <div class="mp-trust-grid">
+
+                <article class="mp-trust-card">
+
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+
+                    <h3>Transparent Pricing</h3>
+
+                    <p>
+
+                        Compare proposed subscription
+                        costs and included intelligence
+                        tools before making a decision.
+
+                    </p>
+
+                </article>
+
+
+                <article class="mp-trust-card">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <h3>Security-Focused Development</h3>
+
+                    <p>
+
+                        Account security, protected
+                        subscription access and secure
+                        payment integration are part
+                        of our development roadmap.
+
+                    </p>
+
+                </article>
+
+
+                <article class="mp-trust-card">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h3>Flexible Business Growth</h3>
+
+                    <p>
+
+                        Explore subscription levels
+                        designed for different business
+                        sizes, objectives and marketing needs.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FREQUENTLY ASKED QUESTIONS
+        ====================================== -->
+
+        <section class="mp-faq">
+
+            <div class="mp-heading">
+
+                <h2>
+
+                    Frequently Asked
+
+                    <span class="mp-gradient">
+
+                        Questions
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Understand our proposed plans,
+                    pricing and subscription experience.
+
+                </p>
+
+            </div>
+
+
+            <details>
+
+                <summary>
+
+                    Is MarketNova AI free to use?
+
+                </summary>
+
+                <p>
+
+                    MarketNova AI is planned to include
+                    a Free subscription with learning
+                    resources, platform demonstrations
+                    and public feature exploration.
+
+                    Advanced intelligence tools are
+                    assigned to proposed paid plans.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    What is the difference between
+                    Starter and Growth?
+
+                </summary>
+
+                <p>
+
+                    Starter focuses on essential analytics,
+                    AI-assisted marketing guidance,
+                    dataset analysis, content creation,
+                    SEO and reporting.
+
+                    Growth adds predictive intelligence,
+                    competitor research, budget optimization,
+                    customer intelligence and other
+                    advanced business analysis tools.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    How does yearly billing work?
+
+                </summary>
+
+                <p>
+
+                    Our proposed yearly billing option
+                    provides a 20% discount compared
+                    with twelve monthly payments.
+
+                    The discounted annual amount would
+                    be billed once per year when the
+                    subscription system becomes operational.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    Can I upgrade my subscription later?
+
+                </summary>
+
+                <p>
+
+                    Subscription upgrades and downgrades
+                    are part of our planned account
+                    management system.
+
+                    Final billing rules, upgrade adjustments
+                    and cancellation policies will be
+                    established before paid subscriptions launch.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    Which plan is suitable for my business?
+
+                </summary>
+
+                <p>
+
+                    Starter is designed for individuals
+                    and small businesses.
+
+                    Growth is intended for businesses
+                    requiring advanced marketing analysis.
+
+                    Scale is designed for agencies and
+                    professional marketing operations.
+
+                    Visit our Solutions page to explore
+                    recommendations based on your goals
+                    and available budget.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    Are all AI tools currently available?
+
+                </summary>
+
+                <p>
+
+                    No. The public website describes
+                    planned platform capabilities.
+
+                    Live AI models, data analysis engines,
+                    subscription access controls and
+                    automation services will be developed
+                    and tested during later development phases.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    Which payment methods are supported?
+
+                </summary>
+
+                <p>
+
+                    Payment processing is not currently
+                    connected.
+
+                    Supported payment methods will be
+                    determined after selecting a suitable
+                    payment provider and completing
+                    the required security integration.
+
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+
+                    Will my subscription renew automatically?
+
+                </summary>
+
+                <p>
+
+                    Automatic renewal is not currently active.
+
+                    Renewal settings, payment authorization,
+                    cancellation options and billing notifications
+                    will be defined before the paid subscription
+                    system is launched.
+
+                </p>
+
+            </details>
+
+        </section>
+
+
+        <!-- =====================================
+             FINAL CALL TO ACTION
+        ====================================== -->
+
+        <section class="mp-cta">
+
+            <h2>
+
+                Start Your
+
+                <span class="mp-gradient">
+
+                    Intelligent Growth Journey
+
+                </span>
+
+            </h2>
+
+            <p>
+
+                Explore MarketNova AI, discover the
+                right intelligence tools for your business
+                and build a stronger understanding
+                of your marketing performance.
+
+            </p>
+
+            <div class="hero-buttons"
+                 style="justify-content:center">
+
+                <a href="/checkout?plan=free"
+                   class="btn btn-primary btn-lg">
+
+                    Get Started Free
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <a href="/solutions"
+                   class="btn btn-outline btn-lg">
+
+                    Find My Business Solution
+
+                </a>
+
+                <a href="/contact"
+                   class="btn btn-outline btn-lg">
+
+                    Contact Us
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- ADDITIONAL COMPARISON STYLES -->
+
+<style>
+
+    .mp-column-growth {
+        background: rgba(168,85,247,.06);
+    }
+
+    .mp-table tbody th {
+        font-weight: 500;
+    }
+
+    .mp-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+</style>
+
+
+<!-- =========================================
+     PRICING AND BILLING INTERACTION ENGINE
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const billingButtons = document.querySelectorAll(
+        ".mp-billing-btn"
+    );
+
+    const pricingCards = document.querySelectorAll(
+        ".mp-card"
+    );
+
+    const calculatorPlan = document.getElementById(
+        "mpCalcPlan"
+    );
+
+    const calculatorBilling = document.getElementById(
+        "mpCalcBilling"
+    );
+
+    const calculatorLink = document.getElementById(
+        "mpCalculatorLink"
+    );
+
+
+    /* =====================================
+       SUBSCRIPTION CONFIGURATION
+    ====================================== */
+
+    const annualDiscount = 0.20;
+
+    const plans = {
+
+        free: {
+            name: "Free",
+            price: 0
+        },
+
+        starter: {
+            name: "Starter",
+            price: 19
+        },
+
+        growth: {
+            name: "Growth",
+            price: 49
+        },
+
+        scale: {
+            name: "Scale",
+            price: 99
+        }
+
+    };
+
+    let currentBilling = "monthly";
+
+
+    /* =====================================
+       CURRENCY FORMATTER
+    ====================================== */
+
+    const currency = new Intl.NumberFormat(
+
+        "en-US",
+
+        {
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+
+    );
+
+
+    function formatMoney(amount) {
+
+        return currency.format(amount);
+
+    }
+
+
+    function formatCardPrice(amount) {
+
+        return "$" + Number(amount.toFixed(2));
+
+    }
+
+
+    /* =====================================
+       CALCULATE SUBSCRIPTION COST
+    ====================================== */
+
+    function calculateCost(price, billing) {
+
+        const normalAnnualCost = price * 12;
+
+        const yearly = billing === "yearly";
+
+        const annualCost = yearly
+            ? normalAnnualCost * (1 - annualDiscount)
+            : normalAnnualCost;
+
+        const monthlyEquivalent = annualCost / 12;
+
+        const saving = normalAnnualCost - annualCost;
+
+        const billingTotal = yearly
+            ? annualCost
+            : price;
+
+        return {
+
+            monthly: monthlyEquivalent,
+
+            annual: annualCost,
+
+            saving: saving,
+
+            total: billingTotal
+
+        };
+
+    }
+
+
+    /* =====================================
+       REGISTRATION URL GENERATOR
+    ====================================== */
+
+    function registrationUrl(plan, billing) {
+
+        const parameters = new URLSearchParams({
+
+            plan: plan,
+
+            billing: billing
+
+        });
+
+        return "/checkout?" + parameters.toString();
+
+    }
+
+
+    /* =====================================
+       UPDATE ALL PRICING CARDS
+    ====================================== */
+
+    function updatePricingCards(billing) {
+
+        currentBilling = billing;
+
+        billingButtons.forEach(function(button) {
+
+            const active =
+                button.dataset.billing === billing;
+
+            button.classList.toggle(
+                "active", active
+            );
+
+            button.setAttribute(
+                "aria-pressed", String(active)
+            );
+
+        });
+
+
+        pricingCards.forEach(function(card) {
+
+            const price = Number(
+                card.dataset.price
+            );
+
+            const plan = card.dataset.plan;
+
+            const cost = calculateCost(
+                price,
+                billing
+            );
+
+            const priceElement = card.querySelector(
+                ".mp-price"
+            );
+
+            const billingElement = card.querySelector(
+                ".mp-billing-text"
+            );
+
+            const savingElement = card.querySelector(
+                ".mp-plan-saving"
+            );
+
+            const planLink = card.querySelector(
+                ".mp-plan-button"
+            );
+
+
+            priceElement.textContent =
+                formatCardPrice(cost.monthly);
+
+
+            if (price === 0) {
+
+                billingElement.textContent =
+                    "No subscription charge";
+
+                savingElement.textContent = "";
+
+            } else if (billing === "yearly") {
+
+                billingElement.textContent =
+                    formatMoney(cost.annual) +
+                    " billed yearly";
+
+                savingElement.textContent =
+                    "Save " +
+                    formatMoney(cost.saving) +
+                    " per year";
+
+            } else {
+
+                billingElement.textContent =
+                    formatMoney(price) +
+                    " billed monthly";
+
+                savingElement.textContent =
+                    "Flexible monthly billing preview";
+
+            }
+
+
+            planLink.href = registrationUrl(
+                plan,
+                billing
+            );
+
+        });
+
+    }
+
+
+    /* =====================================
+       BILLING BUTTON EVENTS
+    ====================================== */
+
+    billingButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const billing = button.dataset.billing;
+
+            updatePricingCards(billing);
+
+            calculatorBilling.value = billing;
+
+            updateCalculator();
+
+        });
+
+    });
+
+
+    /* =====================================
+       UPDATE SUBSCRIPTION CALCULATOR
+    ====================================== */
+
+    function updateCalculator() {
+
+        const planId = calculatorPlan.value;
+
+        const billing = calculatorBilling.value;
+
+        const plan = plans[planId];
+
+        if (!plan) {
+
+            return;
+
+        }
+
+        const cost = calculateCost(
+            plan.price,
+            billing
+        );
+
+
+        document.getElementById(
+            "mpSummaryPlan"
+        ).textContent = plan.name;
+
+
+        document.getElementById(
+            "mpSummaryBilling"
+        ).textContent = billing === "yearly"
+            ? "Yearly"
+            : "Monthly";
+
+
+        document.getElementById(
+            "mpSummaryMonthly"
+        ).textContent = formatMoney(
+            cost.monthly
+        );
+
+
+        document.getElementById(
+            "mpSummaryAnnual"
+        ).textContent = formatMoney(
+            cost.annual
+        );
+
+
+        document.getElementById(
+            "mpSummarySaving"
+        ).textContent = formatMoney(
+            cost.saving
+        );
+
+
+        document.getElementById(
+            "mpSummaryTotal"
+        ).textContent = formatMoney(
+            cost.total
+        );
+
+
+        calculatorLink.href = registrationUrl(
+            planId,
+            billing
+        );
+
+    }
+
+
+    /* =====================================
+       CALCULATOR INPUT EVENTS
+    ====================================== */
+
+    calculatorPlan.addEventListener(
+        "change",
+        updateCalculator
+    );
+
+
+    calculatorBilling.addEventListener(
+        "change",
+        function() {
+
+            updatePricingCards(
+                calculatorBilling.value
+            );
+
+            updateCalculator();
+
+        }
+    );
+
+
+    /* =====================================
+       RESET SUBSCRIPTION CALCULATOR
+    ====================================== */
+
+    document.getElementById(
+        "mpResetCalculator"
+    ).addEventListener("click", function() {
+
+        calculatorPlan.value = "growth";
+
+        calculatorBilling.value = "monthly";
+
+        updatePricingCards("monthly");
+
+        updateCalculator();
+
+    });
+
+
+    /* =====================================
+       FAQ ACCORDION
+    ====================================== */
+
+    const faqItems = document.querySelectorAll(
+        ".mp-faq details"
+    );
+
+
+    faqItems.forEach(function(item) {
+
+        item.addEventListener("toggle", function() {
+
+            if (!item.open) {
+
+                return;
+
+            }
+
+            faqItems.forEach(function(other) {
+
+                if (other !== item) {
+
+                    other.open = false;
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    /* =====================================
+       INITIALIZE PRICING PAGE
+    ====================================== */
+
+    updatePricingCards(currentBilling);
+
+    updateCalculator();
+
+});
+
+</script>
+
+{% endblock %}

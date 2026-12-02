@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Email Verification | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: #f8fafc;
+            background:
+                radial-gradient(circle at top left,
+                #164e63, transparent 40%),
+                radial-gradient(circle at bottom right,
+                #312e81, transparent 40%),
+                #080f1e;
+        }
+
+        .verification-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 35px;
+            background: #111b2e;
+            border: 1px solid #334155;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px #00000050;
+            text-align: center;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .brand {
+            color: #22d3ee;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 12px 0 5px;
+        }
+
+        .tagline {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .mail-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            margin: 28px auto 18px;
+            border-radius: 22px;
+            background: #164e63;
+            color: #67e8f9;
+            font-size: 38px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .email {
+            color: #67e8f9;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .otp-input {
+            width: 100%;
+            padding: 18px 8px;
+            margin: 22px 0 10px;
+            background: #080f1e;
+            color: #ffffff;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            font-size: 30px;
+            letter-spacing: 12px;
+            text-align: center;
+            outline: none;
+        }
+
+        .otp-input:focus {
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 3px #22d3ee20;
+        }
+
+        .timer {
+            color: #fbbf24;
+            font-size: 13px;
+            margin: 12px 0 20px;
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(
+                135deg, #0891b2, #6366f1
+            );
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .verify-btn:hover {
+            filter: brightness(1.15);
+        }
+
+        .resend-btn {
+            border: none;
+            background: transparent;
+            color: #22d3ee;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .resend-btn:disabled {
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .resend-section {
+            margin: 22px 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: #7f1d1d40;
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+        }
+
+        .message.success {
+            background: #14532d40;
+            border: 1px solid #22c55e;
+            color: #86efac;
+        }
+
+        .message.info {
+            background: #164e6340;
+            border: 1px solid #22d3ee;
+            color: #67e8f9;
+        }
+
+        .security-note {
+            border-top: 1px solid #334155;
+            padding-top: 18px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #67e8f9;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+    </style>
+</head>
+
+<body
+    data-otp-remaining="{{ otp_remaining | default(300) | int }}"
+    data-resend-remaining="{{ resend_remaining | default(60) | int }}">
+
+    <main class="verification-card">
+
+        <img class="logo"
+             src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div class="brand">MarketNova AI</div>
+
+        <div class="tagline">
+            Intelligence Beyond Data
+        </div>
+
+        <div class="mail-icon">&#9993;</div>
+
+        <h1>Verify Your Email</h1>
+
+        <p class="description">
+            Enter the six-digit verification code
+            sent to your registered email address.
+        </p>
+
+        <p class="email">
+            {{ masked_email | default('Your registered email') }}
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}"
+                     role="status">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/verify-email">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="otp">Verification Code</label>
+
+            <input class="otp-input"
+                   type="text"
+                   id="otp"
+                   name="otp"
+                   placeholder="000000"
+                   maxlength="6"
+                   minlength="6"
+                   pattern="[0-9]{6}"
+                   inputmode="numeric"
+                   autocomplete="one-time-code"
+                   required>
+
+            <div class="timer" id="timer">
+                Code expires in 05:00
+            </div>
+
+            <button class="verify-btn" type="submit">
+                Verify Email
+            </button>
+
+        </form>
+
+        <div class="resend-section">
+
+            <p>Didn't receive the code?</p>
+
+            <form method="POST" action="/resend-otp">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="resend-btn"
+                        id="resendBtn"
+                        type="submit">
+                    Resend OTP
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="security-note">
+            Never share your verification code
+            with anyone.
+            <br>
+            MarketNova AI Security System
+        </div>
+
+        <a class="back-link" href="/login">
+            Back to Login
+        </a>
+
+    </main>
+
+    <script>
+
+        const otpInput = document.getElementById("otp");
+
+        otpInput.addEventListener("input", function () {
+
+            this.value = this.value
+                .replace(/[^0-9]/g, "")
+                .slice(0, 6);
+
+        });
+
+        let remaining = Math.max(
+            0,
+            Number(document.body.dataset.otpRemaining)
+        );
+
+        let cooldown = Math.max(
+            0,
+            Number(document.body.dataset.resendRemaining)
+        );
+
+        const timer = document.getElementById("timer");
+        const resendBtn = document.getElementById("resendBtn");
+
+        function updateTimers() {
+
+            const minutes = Math.floor(remaining / 60);
+            const seconds = remaining % 60;
+
+            timer.textContent = remaining > 0
+                ? "Code expires in " +
+                  String(minutes).padStart(2, "0") +
+                  ":" +
+                  String(seconds).padStart(2, "0")
+                : "OTP expired. Request a new code.";
+
+            resendBtn.disabled = cooldown > 0;
+
+            resendBtn.textContent = cooldown > 0
+                ? "Resend OTP in " + cooldown + "s"
+                : "Resend OTP";
+
+        }
+
+        updateTimers();
+
+        setInterval(function () {
+
+            remaining = Math.max(0, remaining - 1);
+            cooldown = Math.max(0, cooldown - 1);
+
+            updateTimers();
+
+        }, 1000);
+
+    </script>
+
+</body>
+</html>

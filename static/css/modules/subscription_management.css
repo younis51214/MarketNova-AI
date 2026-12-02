@@ -1,0 +1,171 @@
+/* MARKETNOVA AI
+   SUBSCRIPTION MANAGEMENT CONTROLS */
+
+.mn-subscription-controls {
+    margin: 28px auto;
+    padding: 28px;
+    width: calc(100% - 32px);
+    max-width: 1200px;
+    box-sizing: border-box;
+    border: 1px solid rgba(148, 163, 184, .18);
+    border-radius: 20px;
+    background: #101827;
+    color: #f1f5f9;
+}
+
+.mn-subscription-controls h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.mn-subscription-description {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.mn-subscription-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mn-subscription-action {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid rgba(148, 163, 184, .15);
+    border-radius: 14px;
+    background: #151f32;
+}
+
+.mn-subscription-action h3 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.mn-subscription-action p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.mn-subscription-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+}
+
+.mn-subscription-button:hover {
+    background: #1d4ed8;
+}
+
+.mn-subscription-button:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.mn-subscription-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.mn-subscription-button.danger {
+    background: rgba(239, 68, 68, .08);
+    border-color: rgba(239, 68, 68, .4);
+    color: #fca5a5;
+}
+
+.mn-subscription-button.danger:hover {
+    background: rgba(239, 68, 68, .18);
+}
+
+.mn-subscription-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.mn-subscription-notice {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid rgba(56, 189, 248, .2);
+    border-radius: 12px;
+    background: rgba(56, 189, 248, .06);
+    color: #bae6fd;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.mn-subscription-notice[data-status="error"] {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, .3);
+}
+
+.mn-subscription-notice[data-status="success"] {
+    color: #86efac;
+    border-color: rgba(34, 197, 94, .3);
+}
+
+.mn-subscription-history {
+    margin-top: 24px;
+    padding: 20px;
+    background: #0f172a;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, .15);
+    overflow-x: auto;
+}
+
+.mn-subscription-history table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.mn-subscription-history th,
+.mn-subscription-history td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid #1e293b;
+    white-space: nowrap;
+}
+
+.mn-subscription-history th {
+    color: #94a3b8;
+}
+
+.mn-subscription-controls [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .mn-subscription-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .mn-subscription-controls {
+        padding: 18px;
+    }
+}

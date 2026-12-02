@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>AI Creative Studio | MarketNova AI</title>
+    <link rel="stylesheet"
+          href="/static/css/creative_studio/studio.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/">
+        <img src="/static/images/logo.svg" alt="MarketNova AI">
+        <span>MarketNova AI</span>
+    </a>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/intelligence-tools">Intelligence Tools</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">CREATIVE INTELLIGENCE</span>
+        <h1>AI Creative & Product Design Studio</h1>
+        <p>
+            Create compelling product content, professional
+            marketing posters and brand campaigns.
+        </p>
+    </section>
+
+    <div class="workspace">
+
+        <section class="panel">
+            <h2>Product Information</h2>
+
+            <form id="creativeForm">
+
+                <label>Business Name</label>
+                <input name="business" maxlength="80" required
+                       placeholder="Your business name">
+
+                <label>Product Name</label>
+                <input name="product" maxlength="100" required
+                       placeholder="Your product name">
+
+                <label>Product Description</label>
+                <textarea name="description" maxlength="1500"
+                          required rows="5"
+                          placeholder="Describe your product"></textarea>
+
+                <label>Target Audience</label>
+                <input name="audience" maxlength="200" required
+                       placeholder="Your ideal customers">
+
+                <label>Creative Style</label>
+                <select name="style">
+                    <option>Luxury</option>
+                    <option>Modern</option>
+                    <option>Minimal</option>
+                    <option>Professional</option>
+                    <option>Bold</option>
+                    <option>Elegant</option>
+                </select>
+
+                <button class="primary" id="generateButton">
+                    Generate AI Creative Content
+                </button>
+
+                <button type="button" id="sampleButton">
+                    Load Sample Product
+                </button>
+
+                <p id="status" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Professional Poster Studio</h2>
+
+            <label>Upload Real Product Photograph</label>
+            <input id="productPhoto" type="file"
+                   accept="image/png,image/jpeg,image/webp">
+
+            <p class="muted">
+                Your photograph stays in your browser.
+                Maximum file size: 10 MB.
+            </p>
+
+            <label>Poster Headline</label>
+            <input id="posterHeadline" maxlength="100"
+                   placeholder="Discover Something Extraordinary">
+
+            <label>Poster Slogan</label>
+            <input id="posterSlogan" maxlength="150"
+                   placeholder="Designed for excellence">
+
+            <div class="colors">
+                <div>
+                    <label>Background</label>
+                    <input id="backgroundColor" type="color"
+                           value="#101827">
+                </div>
+                <div>
+                    <label>Accent</label>
+                    <input id="accentColor" type="color"
+                           value="#d4af37">
+                </div>
+            </div>
+
+            
+<div class="editor-controls">
+    <h3>Product Photo Editor</h3>
+
+    <label>Professional Template</label>
+    <select id="posterTemplate">
+        <option value="luxury">Luxury Gold</option>
+        <option value="modern">Modern Gradient</option>
+        <option value="minimal">Minimal White</option>
+        <option value="commercial">Commercial Blue</option>
+    </select>
+
+    <label>Image Zoom</label>
+    <input id="photoZoom" type="range"
+           min="1" max="5" step="0.05" value="1">
+
+    <label>Horizontal Position</label>
+    <input id="photoX" type="range"
+           min="-500" max="500" value="0">
+
+    <label>Vertical Position</label>
+    <input id="photoY" type="range"
+           min="-500" max="500" value="0">
+
+    <label>Brightness</label>
+    <input id="photoBrightness" type="range"
+           min="70" max="150" value="100">
+
+    <label>Contrast</label>
+    <input id="photoContrast" type="range"
+           min="70" max="150" value="100">
+
+    <label>Image Fit</label>
+    <select id="photoFit">
+        <option value="contain">Full Product</option>
+        <option value="cover">Crop to Frame</option>
+    </select>
+
+    <button type="button" id="resetPhoto">
+        Reset Photo Adjustments
+    </button>
+</div>
+<label>Poster Resolution</label>
+            <select id="resolution">
+                <option value="1080">1080 x 1080</option>
+                <option value="1920">1920 x 1920</option>
+                <option value="2160">2160 x 2160</option>
+                <option value="3840">3840 x 3840</option>
+            </select>
+
+            <canvas id="posterCanvas"
+                    width="1080" height="1080"></canvas>
+
+            <p id="posterStatus" role="status"></p>
+
+            <div class="actions">
+                <button id="downloadPNG">Download PNG</button>
+                <button id="downloadJPG">Download JPG</button>
+            </div>
+        </section>
+
+    </div>
+
+    <section class="panel results">
+        <h2>AI Generated Creative Content</h2>
+        <div id="creativeResults" class="result-grid">
+            <p class="muted">
+                Generate content to see your creative results.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        Posters use your uploaded photographs.
+        AI-generated product photography is currently unavailable.
+        Higher export resolution does not increase source photo detail.
+    </footer>
+
+</main>
+
+<script src="/static/js/creative_studio/studio.js" defer></script>
+
+</body>
+</html>

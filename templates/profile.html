@@ -1,0 +1,1545 @@
+  
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080e1b;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 5%;
+            background: #0f172a;
+            border-bottom: 1px solid #263449;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+        }
+
+        .brand span {
+            color: #22d3ee;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .navigation a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .navigation a:hover {
+            color: #22d3ee;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .page-title {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 30px;
+            border: 1px solid #263449;
+            border-radius: 20px;
+            background: linear-gradient(
+                120deg,
+                #0f172a,
+                #10283b
+            );
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                #0891b2,
+                #6366f1
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: white;
+            border: 3px solid #67e8f9;
+        }
+
+        .profile-name {
+            font-size: 27px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-email {
+            color: #94a3b8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .verified {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(34,197,94,0.1);
+            border: 1px solid rgba(34,197,94,0.3);
+            color: #4ade80;
+            font-size: 12px;
+        }
+
+        .unverified {
+            color: #fbbf24;
+            border-color: #92400e;
+            background: rgba(245,158,11,0.1);
+        }
+
+        .plan-badge {
+            margin-left: auto;
+            padding: 10px 20px;
+            background: rgba(6,182,212,0.1);
+            border: 1px solid #155e75;
+            border-radius: 25px;
+            color: #22d3ee;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: #0f172a;
+            border: 1px solid #263449;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 25px;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            min-width: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #cbd5e1;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            padding: 12px 14px;
+            border: 1px solid #334155;
+            background: #0b1220;
+            color: #f8fafc;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 3px rgba(34,211,238,0.1);
+        }
+
+        input[readonly] {
+            background: #172033;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .field-note {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .save-button {
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: linear-gradient(
+                135deg,
+                #0891b2,
+                #2563eb
+            );
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            box-shadow: 0 5px 20px rgba(6,182,212,0.2);
+        }
+
+        .save-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 17px 0;
+            border-bottom: 1px solid #263449;
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: #94a3b8;
+        }
+
+        .info-value {
+            color: #e2e8f0;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .security-status {
+            color: #4ade80;
+        }
+
+        .security-note {
+            padding: 15px;
+            background: rgba(6,182,212,0.05);
+            border: 1px solid #164e63;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #94a3b8;
+            margin-top: 20px;
+        }
+
+        .security-note strong {
+            color: #22d3ee;
+        }
+
+        .logout-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            border: 1px solid #7f1d1d;
+            border-radius: 9px;
+            background: rgba(239,68,68,0.08);
+            color: #f87171;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: rgba(239,68,68,0.18);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: rgba(6,182,212,0.08);
+            border: 1px solid #155e75;
+            color: #67e8f9;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .alert.success {
+            background: rgba(34,197,94,0.08);
+            border-color: #166534;
+            color: #4ade80;
+        }
+
+        .alert.error {
+            background: rgba(239,68,68,0.08);
+            border-color: #991b1b;
+            color: #f87171;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #0b1220;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #263449;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .status-success {
+            color: #4ade80;
+        }
+
+        .status-failed {
+            color: #f87171;
+        }
+
+        .empty-state {
+            padding: 25px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                padding: 22px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .plan-badge {
+                margin-left: 0;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .profile-name {
+                font-size: 23px;
+            }
+
+        }
+
+    
+    /* MARKETNOVA_PROFILE_PICTURE_V1 */
+
+    .avatar-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .avatar {
+        position: relative;
+        width: 110px;
+        height: 110px;
+    }
+
+    .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .owner-avatar {
+        border: 3px solid #facc15;
+        box-shadow: 0 0 22px rgba(250,204,21,0.25);
+    }
+
+    .owner-crown {
+        position: absolute;
+        bottom: -8px;
+        right: -8px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #302510;
+        border: 2px solid #facc15;
+        border-radius: 50%;
+        color: #facc15;
+    }
+
+    .owner-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #facc15;
+        font-size: 14px;
+        font-weight: bold;
+        margin-top: 12px;
+    }
+
+    .owner-verified {
+        display: inline-flex;
+        vertical-align: middle;
+        color: #facc15;
+        margin-left: 5px;
+    }
+
+    .owner-plan-badge {
+        color: #facc15;
+        background: #302510;
+        border-color: #a16207;
+    }
+
+    .picture-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        max-width: 220px;
+    }
+
+    .picture-form input[type="file"] {
+        height: auto;
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .picture-button {
+        background: #0e7490;
+        border: 1px solid #22d3ee;
+        border-radius: 8px;
+        padding: 9px 15px;
+        color: white;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .remove-picture-button {
+        background: transparent;
+        border: 1px solid #7f1d1d;
+        border-radius: 8px;
+        color: #f87171;
+        padding: 8px 14px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    .picture-note {
+        font-size: 10px;
+        color: #94a3b8;
+        text-align: center;
+    }
+
+    </style>
+    
+
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <div class="brand">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.svg') }}"
+            alt="MarketNova AI Logo">
+
+        <div>
+
+            <h1>Market<span>Nova AI</span></h1>
+
+            <p class="tagline">
+                Intelligence Beyond Data
+            </p>
+
+        </div>
+
+    </div>
+
+    <nav class="navigation">
+
+        <a href="/">Home</a>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+<a href="{{ url_for('subscription_management.manage_subscription') }}">
+    My Subscription
+</a>
+<a href="{{ url_for('payment_history.history') }}">
+    Payment History
+</a>
+
+        <a href="{{ url_for('profile') }}">
+            My Profile
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <!-- MARKETNOVA_OWNER_PROFILE_V1 -->
+
+    {% set owner_account = is_owner_profile %}
+
+    
+
+
+<!-- MARKETNOVA DEMO SUBSCRIPTION CARD -->
+
+{% if current_user.is_authenticated %}
+
+<section style="
+    margin: 20px;
+    padding: 22px;
+    background: #101c30;
+    border: 1px solid #0891b2;
+    border-radius: 14px;
+    color: #e2e8f0;
+">
+
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    ">
+
+        <div>
+
+            <div style="
+                color: #94a3b8;
+                font-size: 12px;
+                letter-spacing: 1px;
+            ">
+                {% if owner_account %}
+        DEVELOPER ACCOUNT
+    {% else %}
+        CURRENT DEMO PLAN
+    {% endif %}
+            </div>
+
+            <h2 style="
+                color: #22d3ee;
+                margin: 6px 0;
+                font-size: 25px;
+            ">
+
+                {% if owner_account %}
+        Owner Access
+    {% else %}
+        {{ demo_plan | default('free') | title }} Plan
+    {% endif %}
+
+            </h2>
+
+            {% if owner_account %}
+
+        <p style="color:#4ade80;">
+            Authorized Developer Account
+        </p>
+
+        <p style="color:#94a3b8;">
+            Unlimited analysis allowance
+        </p>
+
+    {% elif demo_subscription_active %}
+
+                <p style="
+                    color: #4ade80;
+                    font-size: 13px;
+                ">
+                    Active Demo Subscription
+                </p>
+
+                <p style="
+                    color: #94a3b8;
+                    font-size: 13px;
+                ">
+
+                    {{ demo_remaining_days }} days remaining
+
+                </p>
+
+            {% else %}
+
+                <p style="
+                    color: #94a3b8;
+                    font-size: 13px;
+                ">
+                    Free demo access
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <a href="{{ url_for('subscription_management.manage_subscription') }}"
+           style="
+                display: inline-block;
+                background: #0891b2;
+                color: #ffffff;
+                padding: 11px 20px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 600;
+           ">
+
+            Manage Subscription
+
+        </a>
+
+    </div>
+
+    <p style="
+        margin-top: 15px;
+        color: #94a3b8;
+        font-size: 11px;
+    ">
+
+        Demo subscription only.
+        No real payment or paid access is granted.
+
+    </p>
+
+</section>
+
+{% endif %}
+
+<!-- END MARKETNOVA DEMO SUBSCRIPTION CARD -->
+
+
+
+    <h2 class="page-title">My Profile</h2>
+
+    <p class="page-description">
+
+        Manage your personal information,
+        business details and account security.
+
+    </p>
+
+
+    <!-- BACKEND MESSAGES -->
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert {{ category }}"
+                 role="alert">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- DYNAMIC USER PROFILE -->
+
+    <section class="profile-header">
+
+        
+<div class="avatar-wrapper">
+
+    <div class="avatar
+        {% if is_owner_profile %}owner-avatar{% endif %}">
+
+        {% if current_user.profile_picture %}
+
+            <img
+                src="{{ url_for('profile_picture.view_picture') }}"
+                alt="Profile picture">
+
+        {% else %}
+
+            {{ profile.initials }}
+
+        {% endif %}
+
+        {% if is_owner_profile %}
+
+            <span class="owner-crown"
+                  title="Official Platform Owner">
+
+                <svg width="22" height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linejoin="round"
+                     aria-label="Owner crown">
+
+                    <path d="M3 6l4 4 5-7 5 7 4-4-2 13H5L3 6z"/>
+                    <path d="M5 16h14"/>
+
+                </svg>
+
+            </span>
+
+        {% endif %}
+
+    </div>
+
+    <form class="picture-form"
+          method="POST"
+          enctype="multipart/form-data"
+          action="{{ url_for('profile_picture.upload_picture') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="profilePicture">
+            Select Profile Picture
+        </label>
+
+        <input type="file"
+               id="profilePicture"
+               name="profile_picture"
+               accept="image/jpeg,image/png,image/webp"
+               required>
+
+        <button type="submit"
+                class="picture-button">
+
+            {% if current_user.profile_picture %}
+                Change Photo
+            {% else %}
+                Upload Photo
+            {% endif %}
+
+        </button>
+
+        <p class="picture-note">
+            JPG, PNG, WebP - Maximum 2 MB
+        </p>
+
+    </form>
+
+    {% if current_user.profile_picture %}
+
+        <form method="POST"
+              action="{{ url_for('profile_picture.remove_picture') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    class="remove-picture-button">
+                Remove Photo
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+
+        <div>
+
+            <h2 class="profile-name">
+
+                
+    {{ profile.full_name }}
+
+    {% if is_owner_profile %}
+
+        <span class="owner-verified"
+              title="Verified Platform Owner">
+
+            <svg width="25" height="25"
+                 viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-label="Verified Owner">
+
+                <path d="M12 1l3 3 4 .5 1 4 3 3.5-3 3.5-1 4-4 .5-3 3-3-3-4-.5-1-4-3-3.5 3-3.5 1-4 4-.5z"/>
+
+                <path d="M7 12l3 3 7-7"
+                      fill="none"
+                      stroke="#302510"
+                      stroke-width="2.5"/>
+
+            </svg>
+
+        </span>
+
+    {% endif %}
+    
+
+            </h2>
+
+            
+    {% if is_owner_profile %}
+
+        <div class="owner-title">
+            Founder &amp; Owner
+        </div>
+
+    {% endif %}
+
+    <p class="profile-email">
+    
+
+                {{ profile.email }}
+
+            </p>
+
+            {% if profile.email_verified %}
+
+                <span class="verified">
+
+                    &#10003; Verified Account
+
+                </span>
+
+            {% else %}
+
+                <span class="verified unverified">
+
+                    Email Not Verified
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="plan-badge
+    {% if is_owner_profile %}owner-plan-badge{% endif %}">
+
+            {% if owner_account %}
+        Owner Account
+    {% else %}
+        {{ profile.subscription_plan }} Plan
+    {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <div class="profile-grid">
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="card">
+
+            <h3 class="card-title">
+
+                Personal Information
+
+            </h3>
+
+            <p class="card-description">
+
+                Update your personal and business
+                information below.
+
+            </p>
+
+            <form id="profileForm"
+                  method="POST"
+                  action="{{ url_for('profile') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="first_name">
+                            First Name
+                        </label>
+
+                        <input type="text"
+                               id="first_name"
+                               name="first_name"
+                               value="{{ profile.first_name }}"
+                               autocomplete="given-name"
+                               maxlength="60"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="middle_name">
+                            Middle Name
+                        </label>
+
+                        <input type="text"
+                               id="middle_name"
+                               name="middle_name"
+                               value="{{ profile.middle_name }}"
+                               autocomplete="additional-name"
+                               maxlength="60"
+                               placeholder="Optional">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="last_name">
+                            Last Name
+                        </label>
+
+                        <input type="text"
+                               id="last_name"
+                               name="last_name"
+                               value="{{ profile.last_name }}"
+                               autocomplete="family-name"
+                               maxlength="60"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone_number">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="phone_number"
+                               name="phone_number"
+                               value="{{ profile.phone_number }}"
+                               autocomplete="tel"
+                               maxlength="16"
+                               placeholder="+923001234567">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="email">
+                            Registered Email Address
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               value="{{ profile.email }}"
+                               readonly>
+
+                        <p class="field-note">
+
+                            Your registered email cannot
+                            be changed from this page.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="company_name">
+                            Company Name
+                        </label>
+
+                        <input type="text"
+                               id="company_name"
+                               name="company_name"
+                               value="{{ profile.company_name }}"
+                               autocomplete="organization"
+                               maxlength="100"
+                               placeholder="Your company">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="business_type">
+                            Business Type
+                        </label>
+
+                        <input type="text"
+                               id="business_type"
+                               name="business_type"
+                               value="{{ profile.business_type }}"
+                               maxlength="100"
+                               placeholder="e.g. Digital Marketing">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="country">
+                            Country
+                        </label>
+
+                        <input type="text"
+                               id="country"
+                               name="country"
+                               value="{{ profile.country }}"
+                               autocomplete="country-name"
+                               maxlength="100"
+                               placeholder="Enter your country">
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit"
+                        class="save-button"
+                        id="saveButton">
+
+                    Save Profile Changes
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <aside>
+
+            <section class="card">
+
+                <h3 class="card-title">
+
+                    Account Information
+
+                </h3>
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Account Status
+                    </span>
+
+                    <span class="info-value security-status">
+
+                        {{ profile.account_status }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Account Role
+                    </span>
+
+                    <span class="info-value">
+
+                        {% if owner_account %}
+        Developer / Owner
+    {% else %}
+        {{ profile.role | title }}
+    {% endif %}
+
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Subscription
+                    </span>
+
+                    <span class="info-value">
+
+                        
+        {% if is_owner_profile %}
+            Not Required
+        {% else %}
+            {{ profile.subscription_plan }}
+        {% endif %}
+    
+
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Member Since
+                    </span>
+
+                    <span class="info-value">
+
+                        {{ profile.member_since }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Last Login
+                    </span>
+
+                    <span class="info-value">
+
+                        {{ profile.last_login }}
+
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            {% if owner_account %}
+
+    <section class="card">
+
+        <h3 class="card-title">
+            Developer Privileges
+        </h3>
+
+        <div class="info-row">
+            <span class="info-label">
+                Owner Authorization
+            </span>
+            <span class="security-status">
+                Active
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">
+                Daily Analyses
+            </span>
+            <span class="security-status">
+                Unlimited
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">
+                Feature Permissions
+            </span>
+            <span class="security-status">
+                18 / 18
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">
+                Payment Required
+            </span>
+            <span class="security-status">
+                No
+            </span>
+        </div>
+
+        <div class="security-note">
+            Developer access is restricted
+            to the authorized owner account.
+            Security rate limits remain active.
+        </div>
+
+        <a href="/usage-limits"
+           class="save-button"
+           style="display:inline-block;text-decoration:none;">
+            View Usage Permissions
+        </a>
+
+    </section>
+
+    {% endif %}
+
+    <!-- ACCOUNT SECURITY -->
+
+            <section class="card">
+
+                <h3 class="card-title">
+
+                    Account Security
+
+                </h3>
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Email Verification
+                    </span>
+
+                    {% if profile.email_verified %}
+
+                        <span class="security-status">
+
+                            Verified
+
+                        </span>
+
+                    {% else %}
+
+                        <span>Not Verified</span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Password Storage
+                    </span>
+
+                    <span class="info-value">
+
+                        bcrypt Hashing
+
+                    </span>
+
+                </div>
+
+                <div class="security-note">
+
+                    <strong>Account Protection</strong>
+
+                    <p>
+
+                        Always log out when using
+                        a shared or public computer.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SECURE POST LOGOUT -->
+
+                <form method="POST"
+                      action="{{ url_for('logout') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="logout-button">
+
+                        Secure Logout
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    <!-- RECENT LOGIN ACTIVITY -->
+
+    <section class="card">
+
+        <h3 class="card-title">
+
+            Recent Login Activity
+
+        </h3>
+
+        <p class="card-description">
+
+            Review the latest sign-in attempts
+            associated with your account.
+
+        </p>
+
+        {% if activities %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Status</th>
+
+                            <th>IP Address</th>
+
+                            <th>Device</th>
+
+                            <th>Browser</th>
+
+                            <th>Operating System</th>
+
+                            <th>Date and Time</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for activity in activities %}
+
+                            <tr>
+
+                                <td class="{% if activity.status | lower == 'success' %}status-success{% else %}status-failed{% endif %}">
+
+                                    {{ activity.status }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ activity.ip_address }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ activity.device }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ activity.browser }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ activity.operating_system }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ activity.date }}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                No login activity is available yet.
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    MarketNova AI &bull;
+    Intelligence Beyond Data &bull;
+    Secure User Workspace
+
+</footer>
+
+
+<script>
+
+    const profileForm = document.getElementById(
+        "profileForm"
+    );
+
+    const saveButton = document.getElementById(
+        "saveButton"
+    );
+
+    profileForm.addEventListener(
+        "submit",
+        function () {
+
+            saveButton.disabled = true;
+
+            saveButton.textContent =
+                "Saving Changes...";
+
+        }
+    );
+
+    window.addEventListener(
+        "pageshow",
+        function () {
+
+            saveButton.disabled = false;
+
+            saveButton.textContent =
+                "Save Profile Changes";
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

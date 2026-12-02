@@ -1,0 +1,101 @@
+/* MARKETNOVA MARKETING ADVISOR */
+
+.advisor-card {
+
+    background: #0c1525;
+
+    border: 1px solid #25334b;
+
+    border-left: 4px solid #38bdf8;
+
+    padding: 24px;
+
+    border-radius: 12px;
+
+    margin: 18px 0;
+
+}
+
+.advisor-card.critical {
+
+    border-left-color: #ef4444;
+
+}
+
+.advisor-card.high {
+
+    border-left-color: #f97316;
+
+}
+
+.advisor-card.medium {
+
+    border-left-color: #eab308;
+
+}
+
+.advisor-card.opportunity {
+
+    border-left-color: #22c55e;
+
+}
+
+.advisor-priority {
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #1e293b;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+.advisor-card h3 {
+
+    font-size: 21px;
+
+    margin: 15px 0;
+
+}
+
+.advisor-card ul {
+
+    padding-left: 22px;
+
+    color: #cbd5e1;
+
+    line-height: 2;
+
+}
+
+.advisor-category {
+
+    color: #67e8f9;
+
+    font-size: 13px;
+
+    margin-left: 12px;
+
+}
+
+#advisorLimitations {
+
+    color: #94a3b8;
+
+    line-height: 1.9;
+
+}
+
+#advisorResults h2 {
+
+    margin-bottom: 20px;
+
+}

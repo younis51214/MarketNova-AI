@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Intelligence Tools | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/intelligence_hub.css') }}">
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div>
+            <strong>MarketNova AI</strong>
+            <small>Intelligence Beyond Data</small>
+        </div>
+
+    </a>
+
+    <nav>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/dataset-analyzer">Datasets</a>
+
+        <a href="/usage-limits">Usage & Limits</a>
+
+        <a href="/my-subscription">Subscription</a>
+
+        <a href="/profile">Profile</a>
+
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            MARKETNOVA INTELLIGENCE ECOSYSTEM
+        </span>
+
+        <h1>Intelligence Tools</h1>
+
+        <p>
+            Your centralized workspace for marketing analytics,
+            predictive intelligence and business growth.
+        </p>
+
+        <span class="plan-label">
+
+            Current Plan: {{ current_plan }}
+
+        </span>
+
+    </section>
+
+    <section class="metrics-grid">
+
+        {% for label, value in [
+
+            ('Total Intelligence Tools', summary.total),
+
+            ('Available Tools', summary.available),
+
+            ('Locked Tools', summary.locked),
+
+            ('Upcoming Tools', summary.upcoming)
+
+        ] %}
+
+        <article class="metric-card">
+
+            <span>{{ label }}</span>
+
+            <strong>{{ value }}</strong>
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="section-heading">
+
+        <div>
+
+            <h2>Explore Intelligence Tools</h2>
+
+            <p>
+                Select an available tool to begin your analysis.
+            </p>
+
+        </div>
+
+        {% if current_plan != 'Owner' %}
+
+        <a href="/pricing" class="hub-upgrade">
+
+            Explore Subscription Plans
+
+        </a>
+
+        {% endif %}
+
+    </section>
+
+    <section class="tools-grid">
+
+        {% for tool in tools %}
+
+        <article class="tool-card {{ tool.status }}">
+
+            <div class="tool-top">
+
+                <div class="tool-number">
+
+                    {{ tool.number }}
+
+                </div>
+
+                <span class="tool-status {{ tool.status }}">
+
+                    {% if tool.status == 'available' %}
+
+                        Available
+
+                    {% elif tool.status == 'locked' %}
+
+                        Locked
+
+                    {% else %}
+
+                        Coming Soon
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <small class="tool-category">
+
+                {{ tool.category }}
+
+            </small>
+
+            <h2>{{ tool.name }}</h2>
+
+            <p>{{ tool.description }}</p>
+
+            <div class="tool-footer">
+
+                <span class="required-plan">
+
+                    {{ tool.required_plan }} Plan
+
+                </span>
+
+                {% if tool.status == 'available' %}
+
+                <a class="launch-tool"
+                   href="{{ tool.url }}">
+
+                    Launch Tool &rarr;
+
+                </a>
+
+                {% elif tool.status == 'locked' %}
+
+                <a class="unlock-tool"
+                   href="/pricing">
+
+                    Unlock Tool
+
+                </a>
+
+                {% else %}
+
+                <span class="upcoming-tool">
+
+                    In Development
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+
+    MarketNova AI — Intelligence Beyond Data
+
+</footer>
+
+</body>
+
+</html>

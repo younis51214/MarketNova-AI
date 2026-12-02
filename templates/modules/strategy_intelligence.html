@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>{{ tool_title }} | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/business_intelligence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/plotly.min.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/strategy_intelligence.js') }}">
+    </script>
+
+</head>
+
+<body data-tool="{{ tool_name }}">
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div>
+            <strong>MarketNova AI</strong>
+            <small>Intelligence Beyond Data</small>
+        </div>
+
+    </a>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/intelligence-tools">Intelligence Tools</a>
+        <a href="/usage-limits">Usage & Limits</a>
+        <a href="/profile">Profile</a>
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            MARKETNOVA STRATEGIC INTELLIGENCE
+        </span>
+
+        <h1>{{ tool_title }}</h1>
+
+        <p>
+            Develop actionable strategies using
+            structured business intelligence.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <h2>Intelligence Parameters</h2>
+
+            <button id="sampleButton"
+                    type="button"
+                    class="secondary">
+                Load Sample Data
+            </button>
+
+        </div>
+
+        <form id="strategyForm">
+
+            <div class="input-grid">
+
+                {% if tool_name == 'content-studio' %}
+
+                {% for key, label, maximum in [
+                    ('business', 'Business Name', 100),
+                    ('product', 'Product or Service', 150),
+                    ('audience', 'Target Audience', 150),
+                    ('benefit', 'Key Product Benefit', 300)
+                ] %}
+
+                <label>
+
+                    {{ label }}
+
+                    <input type="text"
+                           name="{{ key }}"
+                           maxlength="{{ maximum }}"
+                           required>
+
+                </label>
+
+                {% endfor %}
+
+                <label>
+
+                    Content Type
+
+                    <select name="content_type" required>
+
+                        {% for option in content_types %}
+
+                        <option value="{{ option }}">
+                            {{ option }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </label>
+
+                <label>
+
+                    Content Tone
+
+                    <select name="tone" required>
+
+                        {% for option in tones %}
+
+                        <option value="{{ option }}">
+                            {{ option }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </label>
+
+                {% else %}
+
+                {% for key, limits in schema.items() %}
+
+                <label>
+
+                    {{ key.replace('_', ' ').title() }}
+
+                    <input type="number"
+                           name="{{ key }}"
+                           min="{{ limits[0] }}"
+                           max="{{ limits[1] }}"
+                           step="any"
+                           required>
+
+                </label>
+
+                {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+            <div class="actions">
+
+                <button id="generateButton"
+                        type="submit"
+                        class="primary">
+                    Generate Intelligence
+                </button>
+
+                <button type="reset"
+                        class="secondary">
+                    Clear Data
+                </button>
+
+            </div>
+
+            <p class="muted">
+
+                {% if tool_name == 'content-studio' %}
+
+                Template-based content generation.
+                Each completed request uses one monthly content allowance.
+
+                {% else %}
+
+                Use comparable reporting periods and currencies.
+                Each completed request uses one daily analysis allowance.
+
+                {% endif %}
+
+            </p>
+
+        </form>
+
+    </section>
+
+    <div id="message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="strategyResults" hidden>
+
+        <div class="metrics-grid"
+             id="metrics">
+        </div>
+
+        <section id="contentPanel"
+                 class="panel"
+                 hidden>
+
+            <h2>Generated Content</h2>
+
+            <pre id="generatedContent"
+                 style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;">
+            </pre>
+
+            <button id="copyButton"
+                    type="button"
+                    class="secondary">
+                Copy Content
+            </button>
+
+        </section>
+
+        <section id="chartPanel"
+                 class="panel"
+                 hidden>
+
+            <h2>Performance Visualization</h2>
+
+            <div id="strategyChart"></div>
+
+        </section>
+
+        <section id="findingsPanel"
+                 class="panel"
+                 hidden>
+
+            <h2>Detected Risks</h2>
+
+            <div id="findings"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>
+                {% if tool_name == 'content-studio' %}
+                    Headline Variations
+                {% else %}
+                    Strategic Recommendations
+                {% endif %}
+            </h2>
+
+            <div id="recommendations"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Important Limitations</h2>
+
+            <ul id="limitations"></ul>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script type="application/json" id="sampleData">
+    {{ sample | tojson }}
+</script>
+
+<footer>
+    MarketNova AI — Intelligence Beyond Data
+</footer>
+
+</body>
+
+</html>

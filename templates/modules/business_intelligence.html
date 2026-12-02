@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>{{ tool_title }} | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/business_intelligence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/business_intelligence.js') }}">
+    </script>
+
+
+<!-- MARKETNOVA_DATASET_CONNECTOR_ASSETS_V1 -->
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/dataset_connector.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/dataset_connector.js') }}">
+</script>
+
+</head>
+
+<body data-tool="{{ tool_name }}">
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div>
+            <strong>MarketNova AI</strong>
+            <small>Intelligence Beyond Data</small>
+        </div>
+
+    </a>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/intelligence-tools">Intelligence Tools</a>
+        <a href="/marketing-analytics">Analytics</a>
+        <a href="/usage-limits">Usage & Limits</a>
+        <a href="/profile">Profile</a>
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            MARKETNOVA BUSINESS INTELLIGENCE
+        </span>
+
+        <h1>{{ tool_title }}</h1>
+
+        <p>{{ tool_description }}</p>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Marketing Performance Data</h2>
+                <p>Enter figures from the same reporting period.</p>
+            </div>
+
+            <button id="sampleButton"
+                    class="secondary"
+                    type="button">
+                Load Sample Data
+            </button>
+
+        </div>
+
+        <form id="businessForm">
+
+            <div class="input-grid">
+
+                {% for name, label, step in [
+                    ('revenue', 'Revenue', '0.01'),
+                    ('marketing_spend', 'Marketing Spend', '0.01'),
+                    ('impressions', 'Impressions', '1'),
+                    ('clicks', 'Clicks', '1'),
+                    ('conversions', 'Conversions', '1'),
+                    ('customers', 'Acquired Customers', '1')
+                ] %}
+
+                <label>
+
+                    {{ label }}
+
+                    <input type="number"
+                           name="{{ name }}"
+                           min="0"
+                           max="1000000000000"
+                           step="{{ step }}">
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="actions">
+
+                <button class="primary"
+                        id="analyzeButton"
+                        type="submit">
+                    Analyze Performance
+                </button>
+
+                <button class="secondary" type="reset">
+                    Clear Data
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Each completed analysis uses one daily analysis allowance.
+            </p>
+
+        </form>
+
+    </section>
+
+    <div id="message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="businessResults" hidden>
+
+        <div class="metrics-grid"
+             id="businessSummary">
+        </div>
+
+        <section class="panel">
+
+            <h2>Performance Assessment</h2>
+
+            <div id="businessDetails"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Recommended Actions</h2>
+
+            <div id="businessRecommendations"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Analysis Limitations</h2>
+
+            <ul id="businessLimitations"></ul>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    MarketNova AI — Intelligence Beyond Data
+</footer>
+
+</body>
+
+</html>

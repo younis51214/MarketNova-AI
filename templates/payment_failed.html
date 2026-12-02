@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Payment Unsuccessful | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}"
+          type="image/svg+xml">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #12304a,
+                    transparent 45%
+                ),
+                #080e1b;
+            color: #e2e8f0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 22px 6%;
+            border-bottom: 1px solid #233047;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .brand img {
+            width: 46px;
+            height: 46px;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand-name span {
+            color: #22d3ee;
+        }
+
+        .tagline {
+            margin-top: 5px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        main {
+            width: min(560px, 92%);
+            margin: 65px auto;
+        }
+
+        .payment-card {
+            padding: 38px;
+            border: 1px solid #26364d;
+            border-radius: 24px;
+            background: #101a2c;
+            box-shadow: 0 20px 60px #00000040;
+        }
+
+        .error-icon {
+            width: 82px;
+            height: 82px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: #ef444418;
+            border: 1px solid #ef444450;
+            color: #f87171;
+        }
+
+        .error-icon svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            text-align: center;
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .notice {
+            margin: 26px 0;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid #ef444435;
+            background: #ef444410;
+            color: #fecaca;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .primary-button {
+            background: #0891b2;
+            color: #ffffff;
+        }
+
+        .primary-button:hover {
+            background: #0e7490;
+        }
+
+        .secondary-button {
+            border: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .secondary-button:hover {
+            background: #1e293b;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #22d3ee;
+            outline-offset: 4px;
+        }
+
+        .support-text {
+            text-align: center;
+            margin-top: 24px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .support-text a {
+            color: #22d3ee;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                margin: 30px auto;
+            }
+
+            .payment-card {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <a class="brand" href="/">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.svg') }}"
+                alt="MarketNova AI logo">
+
+            <div>
+
+                <div class="brand-name">
+
+                    MarketNova <span>AI</span>
+
+                </div>
+
+                <div class="tagline">
+
+                    Intelligence Beyond Data
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="payment-card">
+
+            <div class="error-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="10"/>
+
+                    <path d="M12 7v6"/>
+
+                    <path d="M12 17h.01"/>
+
+                </svg>
+
+            </div>
+
+            <h1>Payment Unsuccessful</h1>
+
+            <p class="description">
+
+                We couldn't complete your test payment.
+                Please try again.
+
+            </p>
+
+            <div class="notice">
+
+                <strong>Test Payment Notice</strong>
+
+                No real money has been deducted.
+
+                Before retrying, check your payment
+                history if a previous request may
+                have completed.
+
+            </div>
+
+            <a class="button primary-button"
+               href="{{ url_for('pricing') }}">
+
+                Try Again
+
+            </a>
+
+            <a class="button secondary-button"
+               href="{{ url_for('dashboard') }}">
+
+                Return to Dashboard
+
+            </a>
+
+            <p class="support-text">
+
+                Need assistance?
+
+                <a href="{{ url_for('contact') }}">
+
+                    Contact Support
+
+                </a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        MarketNova AI | Secure Payment System
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,3327 @@
+
+/* =====================================================
+   MARKETNOVA AI
+   PREMIUM GLOBAL DESIGN SYSTEM
+   VERSION 2.0
+===================================================== */
+
+
+/* =====================================================
+   01. DARK THEME VARIABLES
+===================================================== */
+
+:root {
+
+    color-scheme: dark;
+
+    --background: #060b18;
+    --background-secondary: #080f20;
+
+    --surface: #101b2e;
+    --surface-secondary: #0d1728;
+    --surface-hover: #16243b;
+
+    --white: #f4f7ff;
+    --text: #f4f7ff;
+    --muted: #9cabc2;
+
+    --cyan: #00d9ff;
+    --blue: #477bff;
+    --purple: #a855f7;
+    --green: #00d6b4;
+    --orange: #ff9f43;
+    --red: #ff5470;
+
+    --border: #20334d;
+    --border-light: rgba(130, 160, 220, 0.18);
+
+    --header-background: rgba(6, 11, 24, 0.88);
+    --card-background: rgba(16, 27, 46, 0.75);
+
+    --gradient-primary: linear-gradient(
+        110deg,
+        #00d9ff,
+        #477bff,
+        #a855f7
+    );
+
+    --gradient-text: linear-gradient(
+        90deg,
+        #00d9ff,
+        #477bff,
+        #a855f7,
+        #00d9ff
+    );
+
+    --gradient-card: linear-gradient(
+        145deg,
+        rgba(20, 35, 60, 0.9),
+        rgba(8, 15, 30, 0.95)
+    );
+
+    --shadow-small: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    --shadow-large: 0 25px 80px rgba(0, 0, 0, 0.35);
+
+    --shadow-glow: 0 0 35px rgba(71, 123, 255, 0.15);
+
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 22px;
+    --radius-xl: 30px;
+
+    --transition: 0.3s ease;
+
+    --font-primary: "Inter", Arial, sans-serif;
+
+    --font-heading: "Space Grotesk", "Inter", sans-serif;
+
+}
+
+
+/* =====================================================
+   02. LIGHT THEME
+===================================================== */
+
+html[data-theme="light"] {
+
+    color-scheme: light;
+
+    --background: #f4f7ff;
+    --background-secondary: #eaf0fc;
+
+    --surface: #ffffff;
+    --surface-secondary: #edf3ff;
+    --surface-hover: #e3ebfa;
+
+    --white: #14213d;
+    --text: #14213d;
+    --muted: #52647d;
+
+    --cyan: #007d9c;
+    --blue: #315bd8;
+    --purple: #7c3aed;
+    --green: #008b73;
+    --orange: #b45309;
+    --red: #c92c48;
+
+    --border: #d5dfef;
+    --border-light: rgba(60, 90, 150, 0.18);
+
+    --header-background: rgba(255, 255, 255, 0.9);
+    --card-background: rgba(255, 255, 255, 0.85);
+
+    --gradient-text: linear-gradient(
+        90deg,
+        #007d9c,
+        #315bd8,
+        #7c3aed,
+        #007d9c
+    );
+
+    --gradient-card: linear-gradient(
+        145deg,
+        #ffffff,
+        #edf3ff
+    );
+
+    --shadow-small: 0 8px 25px rgba(40, 60, 100, 0.08);
+
+    --shadow-large: 0 25px 80px rgba(40, 60, 100, 0.12);
+
+}
+
+
+/* =====================================================
+   03. GLOBAL RESET
+===================================================== */
+
+*,
+*::before,
+*::after {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: var(--font-primary);
+
+    font-size: 15px;
+
+    line-height: 1.65;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+}
+
+main {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+
+    font-family: var(--font-heading);
+    line-height: 1.25;
+
+}
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+
+}
+
+button,
+input,
+select,
+textarea {
+
+    font: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+img,
+svg {
+
+    max-width: 100%;
+
+}
+
+img {
+
+    display: block;
+
+}
+
+button {
+
+    color: inherit;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+::selection {
+
+    background: #477bff;
+    color: #ffffff;
+
+}
+
+
+/* =====================================================
+   04. SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+
+    width: 9px;
+    height: 9px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: var(--background);
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(
+        #477bff,
+        #a855f7
+    );
+
+    border: 2px solid var(--background);
+
+    border-radius: 20px;
+
+}
+
+
+/* =====================================================
+   05. ACCESSIBILITY
+===================================================== */
+
+.skip-link {
+
+    position: fixed;
+
+    top: -100px;
+    left: 20px;
+
+    z-index: 9999;
+
+    background: #315bd8;
+    color: #ffffff;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+}
+
+.skip-link:focus {
+
+    top: 15px;
+
+}
+
+:focus-visible {
+
+    outline: 2px solid var(--cyan);
+    outline-offset: 5px;
+
+}
+
+
+/* =====================================================
+   06. PREMIUM BACKGROUND
+===================================================== */
+
+.site-background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.ambient-orb {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(130px);
+
+    opacity: 0.65;
+
+    animation: orbFloat 14s ease-in-out infinite alternate;
+
+}
+
+.orb-one {
+
+    width: 550px;
+    height: 550px;
+
+    background: rgba(0, 100, 255, 0.15);
+
+    top: -200px;
+    left: -150px;
+
+}
+
+.orb-two {
+
+    width: 600px;
+    height: 600px;
+
+    background: rgba(168, 85, 247, 0.14);
+
+    top: 100px;
+    right: -250px;
+
+    animation-delay: -5s;
+
+}
+
+.orb-three {
+
+    width: 400px;
+    height: 400px;
+
+    background: rgba(0, 217, 255, 0.08);
+
+    bottom: -100px;
+    left: 35%;
+
+    animation-delay: -8s;
+
+}
+
+.background-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(100, 150, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(100, 150, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 60px 60px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 85%
+    );
+
+}
+
+
+/* =====================================================
+   07. REUSABLE CONTAINERS
+===================================================== */
+
+.container {
+
+    width: min(92%, 1440px);
+
+    margin-inline: auto;
+
+}
+
+.section {
+
+    padding: 95px 0;
+
+}
+
+.section-heading {
+
+    max-width: 760px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+
+}
+
+.section-heading > span,
+.section-label {
+
+    display: inline-block;
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+
+}
+
+.section-heading h2 {
+
+    font-size: clamp(30px, 4vw, 48px);
+
+    font-weight: 700;
+
+    letter-spacing: -1.5px;
+
+    margin-bottom: 15px;
+
+}
+
+.section-heading p {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+.gradient-text {
+
+    background: var(--gradient-text);
+
+    background-size: 300% 100%;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation: gradientFlow 7s linear infinite;
+
+}
+
+.text-muted {
+
+    color: var(--muted);
+
+}
+
+.text-success {
+
+    color: var(--green);
+
+}
+
+.text-danger {
+
+    color: var(--red);
+
+}
+
+
+/* =====================================================
+   08. PREMIUM BUTTON SYSTEM
+===================================================== */
+
+.btn,
+.primary-btn,
+.outline-btn,
+.login-btn {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 44px;
+
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+
+}
+
+.btn-primary,
+.primary-btn {
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        #007fa8,
+        #315bd8,
+        #7c3aed
+    );
+
+    box-shadow: 0 5px 22px rgba(71, 123, 255, 0.25);
+
+}
+
+.btn-primary::before,
+.primary-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.7s ease;
+
+}
+
+.btn-primary:hover::before,
+.primary-btn:hover::before {
+
+    left: 150%;
+
+}
+
+.btn-primary:hover,
+.primary-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 35px rgba(71, 123, 255, 0.4);
+
+}
+
+.btn-outline,
+.outline-btn,
+.login-btn {
+
+    background: transparent;
+
+    border-color: var(--border);
+
+    color: var(--text);
+
+}
+
+.btn-outline:hover,
+.outline-btn:hover,
+.login-btn:hover {
+
+    border-color: var(--cyan);
+
+    background: rgba(0, 217, 255, 0.06);
+
+    color: var(--cyan);
+
+    transform: translateY(-2px);
+
+}
+
+.btn-lg {
+
+    min-height: 52px;
+
+    padding: 15px 28px;
+
+    font-size: 14px;
+
+}
+
+.btn-block {
+
+    width: 100%;
+
+}
+
+button:disabled,
+.btn[aria-disabled="true"] {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* =====================================================
+   09. PREMIUM NAVIGATION HEADER
+===================================================== */
+
+.site-header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background: var(--header-background);
+
+    border-bottom: 1px solid var(--border-light);
+
+    backdrop-filter: blur(22px);
+
+    -webkit-backdrop-filter: blur(22px);
+
+    transition: box-shadow var(--transition);
+
+}
+
+.site-header.scrolled {
+
+    box-shadow: var(--shadow-small);
+
+}
+
+.nav-container {
+
+    width: min(94%, 1600px);
+
+    min-height: 82px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 22px;
+
+}
+
+
+/* =====================================================
+   10. ANIMATED BRAND LOGO
+===================================================== */
+
+.brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+}
+
+.nova-logo {
+
+    width: 48px;
+    height: 48px;
+
+    filter: drop-shadow(
+        0 0 10px rgba(0, 217, 255, 0.3)
+    );
+
+    animation: logoGlow 4s ease-in-out infinite;
+
+}
+
+.nova-star {
+
+    transform-origin: 75px 17px;
+
+    animation: starPulse 3s ease-in-out infinite;
+
+}
+
+.brand-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.2;
+
+}
+
+.brand-name {
+
+    font-family: var(--font-heading);
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.9px;
+
+}
+
+.brand-ai {
+
+    color: var(--purple);
+
+}
+
+.brand-tagline {
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 7px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.8px;
+
+}
+
+
+/* =====================================================
+   11. MAIN NAVIGATION LINKS
+===================================================== */
+
+.main-navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 22px;
+
+}
+
+.nav-link {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 12px 0;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: color var(--transition);
+
+}
+
+.nav-link::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 3px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gradient-primary);
+
+    border-radius: 10px;
+
+    transition: width var(--transition);
+
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-link[aria-expanded="true"] {
+
+    color: var(--cyan);
+
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+
+    width: 100%;
+
+}
+
+.dropdown-toggle > i {
+
+    font-size: 9px;
+
+    transition: transform var(--transition);
+
+}
+
+.dropdown-toggle[aria-expanded="true"] > i {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* =====================================================
+   12. PREMIUM DROPDOWN MENUS
+===================================================== */
+
+.nav-dropdown {
+
+    position: relative;
+
+}
+
+.dropdown-menu {
+
+    position: absolute;
+
+    top: calc(100% + 16px);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 330px;
+
+    max-height: 75vh;
+
+    overflow-y: auto;
+
+    padding: 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow: var(--shadow-large);
+
+    z-index: 1100;
+
+    animation: dropdownEntrance 0.22s ease both;
+
+}
+
+.mega-menu {
+
+    width: 620px;
+
+}
+
+.dropdown-heading {
+
+    padding: 5px 5px 17px;
+
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.dropdown-heading > span {
+
+    display: block;
+
+    color: var(--cyan);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    margin-bottom: 7px;
+
+}
+
+.dropdown-heading h3 {
+
+    font-size: 20px;
+
+    margin-bottom: 6px;
+
+}
+
+.dropdown-heading p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+.dropdown-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 7px;
+
+}
+
+.dropdown-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+
+}
+
+.dropdown-item:hover {
+
+    background: var(--surface-hover);
+
+    border-color: var(--border);
+
+}
+
+.dropdown-item strong {
+
+    display: block;
+
+    color: var(--text);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 3px;
+
+}
+
+.dropdown-item small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+}
+
+.dropdown-icon {
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 11px;
+
+    font-size: 17px;
+
+}
+
+.dropdown-icon.cyan,
+.feature-icon.cyan {
+
+    background: rgba(0, 217, 255, 0.12);
+    color: var(--cyan);
+
+}
+
+.dropdown-icon.blue,
+.feature-icon.blue {
+
+    background: rgba(71, 123, 255, 0.12);
+    color: var(--blue);
+
+}
+
+.dropdown-icon.purple,
+.feature-icon.purple {
+
+    background: rgba(168, 85, 247, 0.12);
+    color: var(--purple);
+
+}
+
+.dropdown-icon.green,
+.feature-icon.green {
+
+    background: rgba(0, 214, 180, 0.12);
+    color: var(--green);
+
+}
+
+.dropdown-icon.orange,
+.feature-icon.orange {
+
+    background: rgba(255, 159, 67, 0.12);
+    color: var(--orange);
+
+}
+
+.dropdown-footer-link {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px 5px 2px;
+
+    margin-top: 12px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--cyan);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.dropdown-footer-link:hover {
+
+    color: var(--purple);
+
+}
+
+
+/* =====================================================
+   13. NAVIGATION ACTIONS
+===================================================== */
+
+.nav-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+
+}
+
+.theme-toggle,
+.mobile-menu-toggle {
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+
+    place-items: center;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--surface-secondary);
+
+    color: var(--cyan);
+
+    font-size: 16px;
+
+    transition: var(--transition);
+
+}
+
+.theme-toggle:hover,
+.mobile-menu-toggle:hover {
+
+    border-color: var(--cyan);
+
+    background: var(--surface-hover);
+
+    box-shadow: var(--shadow-glow);
+
+}
+
+.theme-toggle:hover i {
+
+    transform: rotate(25deg);
+
+}
+
+.theme-toggle i {
+
+    transition: transform var(--transition);
+
+}
+
+.mobile-menu-toggle {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   14. PREMIUM HERO SECTION
+===================================================== */
+
+.hero,
+.hero-section {
+
+    position: relative;
+
+    width: min(92%, 1440px);
+
+    min-height: 650px;
+
+    margin: auto;
+
+    padding: 85px 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.1fr;
+
+    align-items: center;
+
+    gap: 55px;
+
+}
+
+.hero-content {
+
+    min-width: 0;
+
+    animation: fadeInLeft 0.9s ease both;
+
+}
+
+.ai-badge,
+.hero-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    max-width: 100%;
+
+    padding: 8px 15px;
+
+    border: 1px solid rgba(0, 217, 255, 0.25);
+
+    border-radius: 30px;
+
+    background: rgba(0, 217, 255, 0.06);
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.hero h1,
+.hero-section h1 {
+
+    font-size: clamp(40px, 4.7vw, 72px);
+
+    font-weight: 700;
+
+    line-height: 1.12;
+
+    letter-spacing: -2.5px;
+
+    margin: 25px 0;
+
+}
+
+.hero h1 span,
+.hero-section h1 span {
+
+    display: inline-block;
+
+    background: var(--gradient-text);
+
+    background-size: 300% 100%;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation: gradientFlow 7s linear infinite;
+
+}
+
+.hero h2,
+.hero-section h2 {
+
+    color: var(--cyan);
+
+    font-size: clamp(16px, 2vw, 22px);
+
+    margin-bottom: 18px;
+
+}
+
+.hero-content > p {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    max-width: 600px;
+
+}
+
+.hero-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 30px;
+
+}
+
+.hero-benefits {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+}
+
+.hero-benefits span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+.hero-benefits i {
+
+    color: var(--green);
+
+}
+
+
+/* =====================================================
+   15. GLASS CARD DESIGN SYSTEM
+===================================================== */
+
+.glass-card,
+.feature-card,
+.solution-card,
+.resource-card,
+.pricing-card {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 28px;
+
+    background: var(--gradient-card);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-small);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.glass-card:hover,
+.feature-card:hover,
+.solution-card:hover,
+.resource-card:hover,
+.pricing-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--blue);
+
+    box-shadow: var(--shadow-glow);
+
+}
+
+
+/* =====================================================
+   16. ANALYTICS DASHBOARD PREVIEW
+===================================================== */
+
+.dashboard-preview {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 25px;
+
+    background: var(--gradient-card);
+
+    border: 1px solid rgba(71, 123, 255, 0.45);
+
+    border-radius: 24px;
+
+    box-shadow: var(--shadow-large);
+
+    animation:
+        dashboardGlow 5s ease-in-out infinite,
+        floatDashboard 7s ease-in-out infinite;
+
+}
+
+.preview-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+
+}
+
+.preview-header h3 {
+
+    font-size: 17px;
+
+}
+
+.preview-header h3 i {
+
+    color: var(--cyan);
+
+    margin-right: 5px;
+
+}
+
+.demo-badge,
+.trend-status {
+
+    padding: 5px 10px;
+
+    border: 1px solid rgba(0, 214, 180, 0.2);
+
+    border-radius: 20px;
+
+    background: rgba(0, 214, 180, 0.08);
+
+    color: var(--green);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+.preview-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+}
+
+.stat-card {
+
+    min-width: 0;
+
+    padding: 14px 10px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+}
+
+.stat-card > i {
+
+    font-size: 18px;
+
+    margin-bottom: 8px;
+
+}
+
+.stat-card p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+.stat-card h3 {
+
+    font-size: clamp(16px, 1.7vw, 25px);
+
+    margin: 5px 0;
+
+}
+
+.stat-card > span {
+
+    font-size: 10px;
+
+}
+
+.positive {
+
+    color: var(--green);
+
+}
+
+.negative {
+
+    color: var(--red);
+
+}
+
+.blue {
+
+    color: var(--blue);
+
+}
+
+.cyan {
+
+    color: var(--cyan);
+
+}
+
+.purple {
+
+    color: var(--purple);
+
+}
+
+.green {
+
+    color: var(--green);
+
+}
+
+.orange {
+
+    color: var(--orange);
+
+}
+
+
+/* =====================================================
+   17. CHART DESIGN
+===================================================== */
+
+.chart-container {
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+}
+
+.chart-container h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 18px;
+
+}
+
+.animated-chart-title {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.animated-chart-title .trend-status {
+
+    margin-left: auto;
+
+}
+
+.gradient-title {
+
+    color: var(--cyan);
+
+}
+
+.chart-wrapper {
+
+    position: relative;
+
+    height: 245px;
+
+    width: 100%;
+
+}
+
+.live-dot,
+.status-dot {
+
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    animation: livePulse 2s infinite;
+
+}
+
+
+/* =====================================================
+   18. AI INSIGHT PANEL
+===================================================== */
+
+.preview-insight,
+.ai-insight {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    margin-top: 15px;
+
+    border: 1px solid rgba(168, 85, 247, 0.25);
+
+    border-radius: 12px;
+
+    background: rgba(168, 85, 247, 0.07);
+
+}
+
+.preview-insight > i,
+.ai-insight > i {
+
+    color: var(--purple);
+
+    font-size: 20px;
+
+    margin-top: 4px;
+
+}
+
+.preview-insight strong,
+.ai-insight strong {
+
+    color: var(--purple);
+
+    font-size: 12px;
+
+}
+
+.preview-insight p,
+.ai-insight p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 4px;
+
+}
+
+
+/* =====================================================
+   19. FEATURES AND SOLUTIONS
+===================================================== */
+
+.features,
+.solutions,
+.about {
+
+    width: min(92%, 1440px);
+
+    margin: auto;
+
+    padding: 85px 0;
+
+}
+
+.feature-grid,
+.solution-grid,
+.resource-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+
+}
+
+.feature-icon {
+
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 15px;
+
+    font-size: 23px;
+
+}
+
+.feature-card h3,
+.solution-card h3,
+.resource-card h3 {
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+
+}
+
+.feature-card p,
+.solution-card p,
+.resource-card p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.solution-card > i {
+
+    color: var(--cyan);
+
+    font-size: 30px;
+
+    margin-bottom: 20px;
+
+}
+
+.card-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--cyan);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-top: 20px;
+
+}
+
+.card-link:hover {
+
+    color: var(--purple);
+
+}
+
+.about {
+
+    text-align: center;
+
+}
+
+
+/* =====================================================
+   20. INNER PAGE HERO
+===================================================== */
+
+.page-hero {
+
+    position: relative;
+
+    padding: 100px 5% 75px;
+
+    text-align: center;
+
+}
+
+.page-hero h1 {
+
+    max-width: 1000px;
+
+    margin: 20px auto;
+
+    font-size: clamp(38px, 5vw, 68px);
+
+    letter-spacing: -2px;
+
+}
+
+.page-hero p {
+
+    max-width: 720px;
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+}
+
+.page-hero .hero-buttons {
+
+    justify-content: center;
+
+}
+
+
+/* =====================================================
+   21. PRICING FOUNDATION
+===================================================== */
+
+.pricing-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 20px;
+
+}
+
+.pricing-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+.pricing-card.featured {
+
+    border-color: var(--purple);
+
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
+
+}
+
+.plan-name {
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+}
+
+.plan-price {
+
+    font-family: var(--font-heading);
+
+    font-size: 45px;
+
+    font-weight: 700;
+
+}
+
+.plan-price small {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+}
+
+.plan-description {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.plan-features {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    list-style: none;
+
+}
+
+.plan-features li {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.plan-features i {
+
+    color: var(--green);
+
+    margin-top: 4px;
+
+}
+
+.pricing-card .btn {
+
+    margin-top: auto;
+
+}
+
+
+/* =====================================================
+   22. PROFESSIONAL FORM SYSTEM
+===================================================== */
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.form-control {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 46px;
+
+    padding: 13px 15px;
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    color: var(--text);
+
+    outline: none;
+
+    transition: var(--transition);
+
+}
+
+.form-control:focus {
+
+    border-color: var(--cyan);
+
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.08);
+
+}
+
+.form-control::placeholder {
+
+    color: var(--muted);
+
+}
+
+textarea.form-control {
+
+    min-height: 140px;
+
+    resize: vertical;
+
+}
+
+.form-error {
+
+    color: var(--red);
+
+    font-size: 12px;
+
+    margin-top: 6px;
+
+}
+
+.form-success {
+
+    color: var(--green);
+
+    font-size: 12px;
+
+    margin-top: 6px;
+
+}
+
+
+/* =====================================================
+   23. FLASK NOTIFICATIONS
+===================================================== */
+
+.notification-container {
+
+    width: min(92%, 1100px);
+
+    margin: 20px auto;
+
+}
+
+.notification {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    font-size: 13px;
+
+}
+
+.notification-success {
+
+    border-color: var(--green);
+
+    background: rgba(0, 214, 180, 0.07);
+
+}
+
+.notification-error,
+.notification-danger {
+
+    border-color: var(--red);
+
+    background: rgba(255, 84, 112, 0.07);
+
+}
+
+.notification-warning {
+
+    border-color: var(--orange);
+
+    background: rgba(255, 159, 67, 0.07);
+
+}
+
+.notification-info {
+
+    border-color: var(--blue);
+
+    background: rgba(71, 123, 255, 0.07);
+
+}
+
+.notification-close {
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--muted);
+
+    padding: 5px;
+
+}
+
+.notification-close:hover {
+
+    color: var(--text);
+
+}
+
+
+/* =====================================================
+   24. PROFESSIONAL FOOTER
+===================================================== */
+
+.site-footer {
+
+    background: var(--background-secondary);
+
+    border-top: 1px solid var(--border);
+
+    padding: 65px 0 0;
+
+}
+
+.footer-container {
+
+    width: min(92%, 1440px);
+
+    margin: auto;
+
+}
+
+.footer-main {
+
+    display: grid;
+
+    grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr));
+
+    gap: 35px;
+
+    padding-bottom: 45px;
+
+}
+
+.footer-logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-family: var(--font-heading);
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+}
+
+.footer-logo i {
+
+    color: var(--cyan);
+
+}
+
+.footer-logo span {
+
+    color: var(--purple);
+
+}
+
+.footer-tagline {
+
+    color: var(--cyan);
+
+    font-size: 13px;
+
+    margin-top: 12px;
+
+}
+
+.footer-description {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.9;
+
+    margin: 15px 0;
+
+}
+
+.footer-platform-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+.footer-platform-label i {
+
+    color: var(--purple);
+
+}
+
+.footer-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.footer-column h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+
+}
+
+.footer-column a {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    transition: color var(--transition);
+
+}
+
+.footer-column a:hover {
+
+    color: var(--cyan);
+
+}
+
+.footer-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 22px 0;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+.footer-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.footer-slogan {
+
+    color: var(--cyan);
+
+}
+
+
+/* =====================================================
+   25. BACK TO TOP BUTTON
+===================================================== */
+
+.back-to-top {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+
+    place-items: center;
+
+    z-index: 900;
+
+    background: linear-gradient(
+        135deg,
+        #315bd8,
+        #7c3aed
+    );
+
+    color: #ffffff;
+
+    border: none;
+
+    border-radius: 13px;
+
+    box-shadow: 0 5px 25px rgba(71, 123, 255, 0.3);
+
+    transition: transform var(--transition);
+
+}
+
+.back-to-top:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+/* =====================================================
+   26. SCROLL REVEAL ANIMATIONS
+===================================================== */
+
+.reveal {
+
+    opacity: 1;
+
+    transform: none;
+
+}
+
+.js-ready .reveal {
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+}
+
+.js-ready .reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* =====================================================
+   27. LEGACY PAGE COMPATIBILITY
+
+   Keeps basic styling for existing pages while
+   we migrate them to the new base template.
+===================================================== */
+
+.navbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 15px 4%;
+
+    background: var(--header-background);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.logo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+}
+
+.logo span {
+
+    color: var(--cyan);
+
+}
+
+.brand-logo {
+
+    width: 45px;
+    height: 45px;
+
+    animation: logoGlow 4s infinite;
+
+}
+
+.nav-links,
+.nav-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+}
+
+.nav-links a {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+
+    color: var(--cyan);
+
+}
+
+.footer {
+
+    padding: 35px 5%;
+
+    border-top: 1px solid var(--border);
+
+    background: var(--background-secondary);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+}
+
+.footer-brand h3 {
+
+    font-size: 20px;
+
+}
+
+.footer-brand span {
+
+    color: var(--cyan);
+
+}
+
+.footer-brand p,
+.copyright {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+.footer-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+}
+
+.footer-links a:hover {
+
+    color: var(--cyan);
+
+}
+
+.ambient-light {
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    filter: blur(120px);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.light-one {
+
+    background: rgba(71, 123, 255, 0.12);
+
+    top: 0;
+    left: 0;
+
+}
+
+.light-two {
+
+    background: rgba(168, 85, 247, 0.12);
+
+    bottom: 0;
+    right: 0;
+
+}
+
+
+/* =====================================================
+   28. KEYFRAME ANIMATIONS
+===================================================== */
+
+@keyframes gradientFlow {
+
+    0% {
+
+        background-position: 0% 50%;
+
+    }
+
+    100% {
+
+        background-position: 300% 50%;
+
+    }
+
+}
+
+@keyframes logoGlow {
+
+    0%,
+    100% {
+
+        filter: drop-shadow(
+            0 0 5px rgba(0, 217, 255, 0.25)
+        );
+
+    }
+
+    50% {
+
+        filter: drop-shadow(
+            0 0 15px rgba(71, 123, 255, 0.65)
+        );
+
+    }
+
+}
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+
+        opacity: 0.8;
+
+        transform: scale(0.9);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform: scale(1.1);
+
+    }
+
+}
+
+@keyframes dashboardGlow {
+
+    0%,
+    100% {
+
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.2),
+            0 0 20px rgba(71, 123, 255, 0.1);
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.2),
+            0 0 40px rgba(168, 85, 247, 0.2);
+
+    }
+
+}
+
+@keyframes floatDashboard {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-9px);
+
+    }
+
+}
+
+@keyframes fadeInLeft {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(-25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+@keyframes orbFloat {
+
+    from {
+
+        transform: translate(0, 0);
+
+    }
+
+    to {
+
+        transform: translate(80px, 60px);
+
+    }
+
+}
+
+@keyframes dropdownEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translate(-50%, -8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translate(-50%, 0);
+
+    }
+
+}
+
+@keyframes livePulse {
+
+    0%,
+    100% {
+
+        box-shadow: 0 0 0 0 rgba(0, 214, 180, 0.4);
+
+    }
+
+    50% {
+
+        box-shadow: 0 0 0 6px rgba(0, 214, 180, 0);
+
+    }
+
+}
+
+
+/* =====================================================
+   29. LARGE TABLET RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1250px) {
+
+    .nav-container {
+
+        gap: 15px;
+
+    }
+
+    .main-navigation {
+
+        gap: 15px;
+
+    }
+
+    .brand-name {
+
+        font-size: 20px;
+
+    }
+
+    .brand-tagline {
+
+        font-size: 6px;
+
+    }
+
+    .nova-logo {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+    .nav-actions {
+
+        gap: 8px;
+
+    }
+
+    .nav-actions .btn {
+
+        padding: 10px 15px;
+
+    }
+
+    .hero,
+    .hero-section {
+
+        gap: 35px;
+
+    }
+
+    .pricing-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .footer-main {
+
+        gap: 25px;
+
+    }
+
+}
+
+
+/* =====================================================
+   30. TABLET AND MOBILE NAVIGATION
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .mobile-menu-toggle {
+
+        display: grid;
+
+    }
+
+    .main-navigation {
+
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        padding: 20px 4%;
+
+        background: var(--surface);
+
+        border-bottom: 1px solid var(--border);
+
+        box-shadow: var(--shadow-large);
+
+        max-height: calc(100dvh - 82px);
+
+        overflow-y: auto;
+
+    }
+
+    .main-navigation.open {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 5px;
+
+    }
+
+    .nav-link {
+
+        width: 100%;
+
+        justify-content: space-between;
+
+        padding: 13px 5px;
+
+    }
+
+    .dropdown-menu,
+    .mega-menu {
+
+        position: static;
+
+        width: 100%;
+
+        max-height: none;
+
+        transform: none;
+
+        box-shadow: none;
+
+        margin: 5px 0 12px;
+
+        animation: none;
+
+        background: var(--surface-secondary);
+
+    }
+
+    .hero,
+    .hero-section {
+
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding: 65px 0;
+
+    }
+
+    .hero-content {
+
+        max-width: 800px;
+
+    }
+
+    .dashboard-preview {
+
+        width: 100%;
+
+        max-width: 850px;
+
+        margin: 0 auto;
+
+    }
+
+    .feature-grid,
+    .solution-grid,
+    .resource-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .footer-main {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .footer-about {
+
+        grid-column: 1 / -1;
+
+        max-width: 550px;
+
+    }
+
+}
+
+
+/* =====================================================
+   31. SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .nav-container {
+
+        min-height: 72px;
+
+        width: 94%;
+
+        gap: 8px;
+
+    }
+
+    .brand {
+
+        gap: 6px;
+
+    }
+
+    .nova-logo {
+
+        width: 32px;
+        height: 32px;
+
+    }
+
+    .brand-name {
+
+        font-size: 17px;
+
+    }
+
+    .brand-tagline {
+
+        display: none;
+
+    }
+
+    .nav-actions {
+
+        gap: 6px;
+
+    }
+
+    .nav-actions .btn {
+
+        min-height: 35px;
+
+        padding: 8px 10px;
+
+        font-size: 11px;
+
+    }
+
+    .nav-register i {
+
+        display: none;
+
+    }
+
+    .theme-toggle,
+    .mobile-menu-toggle {
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 13px;
+
+    }
+
+    .main-navigation {
+
+        max-height: calc(100dvh - 72px);
+
+    }
+
+    .dropdown-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .dropdown-menu {
+
+        padding: 12px;
+
+    }
+
+    .hero,
+    .hero-section {
+
+        padding: 45px 0;
+
+        gap: 30px;
+
+    }
+
+    .hero h1,
+    .hero-section h1 {
+
+        font-size: 40px;
+
+        letter-spacing: -1.5px;
+
+    }
+
+    .hero-content > p {
+
+        font-size: 13px;
+
+    }
+
+    .hero-buttons {
+
+        gap: 10px;
+
+    }
+
+    .hero-buttons .btn,
+    .hero-buttons .primary-btn,
+    .hero-buttons .outline-btn {
+
+        flex: 1 1 auto;
+
+        font-size: 12px;
+
+        padding: 12px 15px;
+
+    }
+
+    .hero-benefits {
+
+        gap: 10px;
+
+    }
+
+    .dashboard-preview {
+
+        padding: 15px;
+
+        border-radius: 18px;
+
+        animation: dashboardGlow 5s infinite;
+
+    }
+
+    .preview-stats {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .stat-card {
+
+        padding: 14px;
+
+    }
+
+    .chart-container {
+
+        padding: 12px;
+
+    }
+
+    .chart-wrapper {
+
+        height: 200px;
+
+    }
+
+    .section,
+    .features,
+    .solutions,
+    .about {
+
+        padding: 55px 0;
+
+    }
+
+    .section-heading {
+
+        margin-bottom: 30px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 30px;
+
+    }
+
+    .feature-grid,
+    .solution-grid,
+    .resource-grid,
+    .pricing-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+    .glass-card,
+    .feature-card,
+    .solution-card,
+    .resource-card,
+    .pricing-card {
+
+        padding: 22px;
+
+    }
+
+    .page-hero {
+
+        padding: 60px 5% 40px;
+
+    }
+
+    .page-hero h1 {
+
+        font-size: 38px;
+
+    }
+
+    .page-hero p {
+
+        font-size: 14px;
+
+    }
+
+    .footer-main {
+
+        gap: 30px 15px;
+
+    }
+
+    .footer-bottom {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .back-to-top {
+
+        right: 15px;
+        bottom: 15px;
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .brand-name {
+
+        font-size: 14px;
+
+    }
+
+    .nova-logo {
+
+        width: 26px;
+        height: 26px;
+
+    }
+
+    .nav-actions .btn {
+
+        padding: 7px;
+
+        font-size: 10px;
+
+    }
+
+    .theme-toggle,
+    .mobile-menu-toggle {
+
+        width: 30px;
+        height: 30px;
+
+    }
+
+}
+
+
+/* =====================================================
+   32. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+    }
+
+    .js-ready .reveal {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF MARKETNOVA AI DESIGN SYSTEM
+===================================================== */

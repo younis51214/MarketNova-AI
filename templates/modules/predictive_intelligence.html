@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>Predictive Intelligence | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/predictive_intelligence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/plotly.min.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/predictive_intelligence.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a href="/" class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.svg') }}"
+                 alt="MarketNova AI">
+
+            <div>
+
+                <strong>MarketNova AI</strong>
+
+                <small>Intelligence Beyond Data</small>
+
+            </div>
+
+        </a>
+
+        <nav>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/marketing-analytics">Analytics</a>
+
+            <a href="/dataset-analyzer">Datasets</a>
+
+            <a href="/usage-limits">Usage & Limits</a>
+
+            <a href="/profile">Profile</a>
+
+        </nav>
+
+    </header>
+
+    <main class="workspace">
+
+        <section class="hero">
+
+            <span class="eyebrow">
+                MARKETNOVA PREDICTIVE ENGINE
+            </span>
+
+            <h1>Predictive Intelligence</h1>
+
+            <p>
+                Forecast future revenue using historical
+                marketing performance and machine learning.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Forecast Configuration</h2>
+
+            <form id="forecastForm">
+
+                <div class="forecast-inputs">
+
+                    <label>
+
+                        Select Dataset
+
+                        <select id="datasetSelect" required>
+
+                            <option value="">
+                                Loading datasets...
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Forecast Period
+
+                        <select id="forecastHorizon">
+
+        <option value="60">Next 60 Days</option>
+
+        <option value="90">Next 90 Days</option>
+
+                            <option value="7">Next 7 Days</option>
+
+                            <option value="14">Next 14 Days</option>
+
+                            <option value="30" selected>
+                                Next 30 Days
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+                
+    <!-- MARKETNOVA_ADVANCED_FORECAST_V2 -->
+
+    <div class="forecast-inputs">
+
+        <label>
+            Date Column
+
+            <select id="forecastDateColumn" required disabled>
+                <option value="">Select dataset first</option>
+            </select>
+        </label>
+
+        <label>
+            Revenue Column
+
+            <select id="forecastRevenueColumn" required disabled>
+                <option value="">Select dataset first</option>
+            </select>
+        </label>
+
+    </div>
+
+    <p class="muted">
+        Confirm that revenue rows are additive and use
+        a consistent currency and reporting period.
+    </p>
+
+    <label>
+        <input type="checkbox" id="forecastConfirm" required>
+        I confirm the selected columns and data assumptions.
+    </label>
+
+    <div class="actions">
+    
+
+                    <button class="primary"
+                            id="forecastButton"
+                            type="submit"
+                            disabled>
+
+                        Generate Forecast
+
+                    </button>
+
+                    <a href="/dataset-analyzer"
+                       class="upload-link">
+
+                        Upload New Dataset
+
+                    </a>
+
+                </div>
+
+                <p class="muted">
+
+                    Requires at least 60 continuous historical days
+                    with Date and Revenue columns.
+
+                    Each forecast uses one daily analysis allowance.
+
+                </p>
+
+            </form>
+
+        </section>
+
+        <div id="message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <section id="forecastResults" hidden>
+
+            <div class="metrics-grid"
+                 id="forecastMetrics">
+            </div>
+
+            <article class="panel">
+
+                <h2>Historical & Predicted Revenue</h2>
+
+                <div id="forecastChart"
+                     class="forecast-chart">
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <h2>Model Performance</h2>
+
+                <div id="modelPerformance"></div>
+
+            </article>
+
+            <article class="panel">
+
+                <h2>Revenue Trend Analysis</h2>
+
+                <div id="trendInformation"></div>
+
+            </article>
+
+            <article class="panel">
+
+                
+    <h2>Daily Forecast</h2>
+
+    <button type="button"
+            class="primary"
+            id="forecastDownload"
+            disabled>
+
+        Download Forecast CSV
+
+    </button>
+    
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Date</th>
+
+                                <th>Estimated Revenue</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="forecastTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <h2>Forecast Limitations</h2>
+
+                <ul id="forecastLimitations"></ul>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        MarketNova AI — Intelligence Beyond Data
+
+    </footer>
+
+</body>
+
+</html>

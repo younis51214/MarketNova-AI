@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>{{ tool_title }} | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/business_intelligence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/plotly.min.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/planning_intelligence.js') }}">
+    </script>
+
+</head>
+
+<body data-tool="{{ tool_name }}">
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div>
+            <strong>MarketNova AI</strong>
+            <small>Intelligence Beyond Data</small>
+        </div>
+
+    </a>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/intelligence-tools">Intelligence Tools</a>
+        <a href="/usage-limits">Usage & Limits</a>
+        <a href="/profile">Profile</a>
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            MARKETNOVA FINANCIAL INTELLIGENCE
+        </span>
+
+        <h1>{{ tool_title }}</h1>
+
+        <p>
+            Evaluate marketing investments and explore
+            data-driven business scenarios.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <h2>Planning Parameters</h2>
+
+            <button type="button"
+                    id="sampleButton"
+                    class="secondary">
+                Load Sample Data
+            </button>
+
+        </div>
+
+        <form id="planningForm">
+
+            <div class="input-grid">
+
+                <label>
+                    Marketing Budget
+
+                    <input name="budget"
+                           type="number"
+                           min="0.01"
+                           max="1000000000000"
+                           step="0.01"
+                           required>
+                </label>
+
+                {% if tool_name == 'business-simulator' %}
+
+                {% for key, label, minimum, maximum in [
+
+                    ('cpc', 'Cost Per Click', 0.01, 1000000),
+
+                    ('conversion_rate', 'Conversion Rate (%)', 0, 100),
+
+                    ('average_order_value', 'Average Order Value', 0, 1000000000),
+
+                    ('product_cost_percentage', 'Product Cost (%)', 0, 100),
+
+                    ('fixed_costs', 'Other Fixed Costs', 0, 1000000000000)
+
+                ] %}
+
+                <label>
+
+                    {{ label }}
+
+                    <input name="{{ key }}"
+                           type="number"
+                           min="{{ minimum }}"
+                           max="{{ maximum }}"
+                           step="0.01"
+                           required>
+
+                </label>
+
+                {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+            {% if tool_name == 'budget-optimizer' %}
+
+            <h2>Historical Channel Performance</h2>
+
+            <div id="channelRows"></div>
+
+            <button type="button"
+                    id="addChannel"
+                    class="secondary">
+                Add Marketing Channel
+            </button>
+
+            {% endif %}
+
+            <div class="actions">
+
+                <button type="submit"
+                        id="calculateButton"
+                        class="primary">
+                    Calculate Results
+                </button>
+
+                <button type="reset"
+                        class="secondary">
+                    Clear Data
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Use the same currency and reporting period.
+                Each completed calculation uses one daily analysis allowance.
+            </p>
+
+        </form>
+
+    </section>
+
+    <div id="message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="planningResults" hidden>
+
+        <div class="metrics-grid"
+             id="summary">
+        </div>
+
+        <section class="panel">
+
+            <h2>Performance Visualization</h2>
+
+            <div id="planningChart"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Detailed Results</h2>
+
+            <div id="details"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Important Limitations</h2>
+
+            <ul id="limitations"></ul>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    MarketNova AI — Intelligence Beyond Data
+</footer>
+
+</body>
+
+</html>

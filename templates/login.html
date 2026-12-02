@@ -1,0 +1,1316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* LOGIN PAGE */
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: #060b18;
+        }
+
+        /* ANIMATED BACKGROUND */
+
+        .background-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            pointer-events: none;
+            animation: moveGlow 8s ease-in-out infinite alternate;
+        }
+
+        .glow-blue {
+            background: #0055ff35;
+            top: -100px;
+            right: -100px;
+        }
+
+        .glow-purple {
+            background: #9333ea30;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        @keyframes moveGlow {
+
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(60px, 40px);
+            }
+
+        }
+
+        /* NAVIGATION BAR */
+
+        .login-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 14px 5%;
+            border-bottom: 1px solid #20334d;
+            background: #060b1890;
+        }
+
+        .login-nav-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .back-home {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9cabc2;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            color: #00bfff;
+        }
+
+        .nav-register-btn {
+            padding: 10px 20px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .login-main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+            width: 100%;
+            max-width: 1350px;
+            margin: auto;
+            padding: 35px 5%;
+        }
+
+        /* LEFT INFORMATION SECTION */
+
+        .login-information {
+            animation: fadeInLeft 0.9s ease both;
+        }
+
+        .login-information h1 {
+            font-size: clamp(35px, 4vw, 55px);
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin: 18px 0;
+        }
+
+        .login-information h1 span {
+            display: block;
+
+            background: linear-gradient(
+                90deg,
+                #00d9ff,
+                #3984ff,
+                #a855f7,
+                #00d9ff
+            );
+
+            background-size: 300% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+
+            animation: gradientFlow 6s linear infinite;
+        }
+
+        .login-description {
+            color: #9cabc2;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        /* MARKETING BENEFITS */
+
+        .login-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px;
+            background: #101b2c90;
+            border: 1px solid #20334d;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(7px);
+            border-color: #00bfff;
+            box-shadow: 0 0 20px #00bfff15;
+        }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #00bfff15;
+            color: #00bfff;
+            border-radius: 11px;
+            font-size: 20px;
+        }
+
+        .benefit-item h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .benefit-item p {
+            font-size: 12px;
+            color: #9cabc2;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            width: 100%;
+            max-width: 480px;
+            justify-self: center;
+            padding: 28px;
+            border-radius: 22px;
+            border: 1px solid #2586c7;
+
+            background: linear-gradient(
+                145deg,
+                #101b2e,
+                #080f1e
+            );
+
+            box-shadow: 0 0 40px #00bfff15;
+
+            animation:
+                loginEntrance 0.9s ease both,
+                dashboardGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes loginEntrance {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 23px;
+        }
+
+        .login-symbol {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #2586c7;
+            border-radius: 15px;
+            background: #00bfff12;
+            color: #00bfff;
+            font-size: 24px;
+            animation: logoGlow 3s infinite;
+        }
+
+        .login-heading h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .login-heading p {
+            color: #9cabc2;
+            font-size: 12px;
+        }
+
+        /* FORM INPUTS */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #dce7f7;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper > i {
+            position: absolute;
+            left: 15px;
+            color: #00bfff;
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 43px;
+            border: 1px solid #293e59;
+            border-radius: 10px;
+            background: #080f1e;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #778aa5;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 15px #00bfff20;
+        }
+
+        /* SHOW AND HIDE PASSWORD */
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            padding: 5px;
+            background: transparent;
+            border: none;
+            color: #9cabc2;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .toggle-password:hover {
+            color: #00bfff;
+        }
+
+        /* REMEMBER ME AND FORGOT PASSWORD */
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #9cabc2;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: #00bfff;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: #00bfff;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        /* SIGN IN BUTTON */
+
+        .sign-in-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* PROFESSIONAL OR DIVIDER */
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 20px 0 15px;
+            color: #778aa5;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #293e59;
+        }
+
+        /* NEW REGISTRATION SECTION */
+
+        .registration-section {
+            text-align: center;
+        }
+
+        .registration-section p {
+            color: #9cabc2;
+            font-size: 13px;
+            margin-bottom: 11px;
+        }
+
+        .register-now-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #00bfff;
+            border-radius: 10px;
+            background: #00bfff08;
+            color: #00bfff;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .register-now-btn:hover {
+            background: #00bfff18;
+            border-color: #70dfff;
+            box-shadow: 0 0 22px #00bfff30;
+            transform: translateY(-2px);
+        }
+
+        .register-now-btn i {
+            transition: transform 0.3s;
+        }
+
+        .register-now-btn:hover i {
+            transform: scale(1.15);
+        }
+
+        /* INFORMATION MESSAGE */
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 17px;
+            background: #00bfff12;
+            border: 1px solid #2586c7;
+            color: #8bdcff;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* KEYBOARD ACCESSIBILITY */
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #00bfff;
+            outline-offset: 4px;
+        }
+
+        /* FOOTER */
+
+        .login-footer {
+            padding: 17px;
+            text-align: center;
+            border-top: 1px solid #20334d;
+            color: #778aa5;
+            font-size: 12px;
+        }
+
+        /* TABLET RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+
+            .login-main {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .login-information {
+                max-width: 600px;
+                margin: auto;
+            }
+
+            .login-card {
+                max-width: 500px;
+            }
+
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            .login-navbar {
+                padding: 12px 4%;
+                justify-content: center;
+            }
+
+            .login-navbar .logo {
+                font-size: 20px;
+            }
+
+            .login-navbar .brand-logo {
+                width: 35px;
+                height: 35px;
+            }
+
+            .login-nav-actions {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .back-home {
+                font-size: 12px;
+            }
+
+            .nav-register-btn {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            .login-main {
+                padding: 30px 5%;
+            }
+
+            .login-card {
+                padding: 23px;
+                grid-row: 1;
+            }
+
+            .login-information h1 {
+                font-size: 34px;
+            }
+
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+<style>
+
+.mn-captcha-box {
+    margin: 22px 0;
+    padding: 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+}
+
+.mn-captcha-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.mn-captcha-heading svg {
+    width: 23px;
+    height: 23px;
+    color: #22d3ee;
+    flex-shrink: 0;
+}
+
+.mn-captcha-image {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 1px solid #475569;
+}
+
+.mn-captcha-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 12px 0;
+}
+
+.mn-captcha-refresh {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: none;
+    color: #22d3ee;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mn-captcha-refresh:hover {
+    color: #67e8f9;
+}
+
+.mn-captcha-refresh svg {
+    width: 16px;
+    height: 16px;
+}
+
+.mn-captcha-label {
+    display: block;
+    color: #e2e8f0;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.mn-captcha-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    color: #f8fafc;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.mn-captcha-input:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.12);
+}
+
+.mn-captcha-input::placeholder {
+    color: #64748b;
+}
+
+.mn-captcha-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.mn-captcha-status {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #f87171;
+}
+
+</style>
+
+<style>
+
+.mn-login-alert {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.35);
+    color: #f87171;
+}
+
+.mn-login-alert.success {
+    background: rgba(34,197,94,0.08);
+    border-color: rgba(34,197,94,0.35);
+    color: #4ade80;
+}
+
+.mn-login-alert.warning {
+    background: rgba(245,158,11,0.08);
+    border-color: rgba(245,158,11,0.35);
+    color: #fbbf24;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- ANIMATED BACKGROUND -->
+
+    <div class="background-glow glow-blue"></div>
+
+    <div class="background-glow glow-purple"></div>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="login-navbar">
+
+        <a href="/" class="logo">
+
+            <svg class="brand-logo"
+                 viewBox="0 0 80 80"
+                 aria-hidden="true">
+
+                <defs>
+
+                    <linearGradient id="loginLogoGradient"
+                                    x1="0%" y1="0%"
+                                    x2="100%" y2="100%">
+
+                        <stop offset="0%"
+                              stop-color="#00e5ff"/>
+
+                        <stop offset="50%"
+                              stop-color="#168aff"/>
+
+                        <stop offset="100%"
+                              stop-color="#a855f7"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path d="M13 60 L19 20 Q20 15 25 20
+                         L40 39 L55 20 Q60 15 61 20 L67 60"
+                      fill="none"
+                      stroke="url(#loginLogoGradient)"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <circle cx="67"
+                        cy="12"
+                        r="4"
+                        fill="#00e5ff"/>
+
+            </svg>
+
+            <div>MarketMind <span>AI</span></div>
+
+        </a>
+
+        <!-- UPDATED NAVIGATION BUTTONS -->
+
+        <div class="login-nav-actions">
+
+            <a href="/" class="back-home">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Home
+
+            </a>
+
+            <a href="/register"
+               class="primary-btn nav-register-btn">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Register
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="login-main">
+
+        <!-- LEFT INFORMATION SECTION -->
+
+        <section class="login-information">
+
+            <div class="ai-badge">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Your Intelligent Marketing Partner
+
+            </div>
+
+            <h1>
+
+                Unlock the Power of
+
+                <span>Marketing Intelligence.</span>
+
+            </h1>
+
+            <p class="login-description">
+
+                Access your marketing intelligence workspace
+                and discover smarter ways to analyze performance,
+                understand customers, optimize campaigns and
+                accelerate business growth.
+
+            </p>
+
+            <div class="login-benefits">
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Advanced Marketing Analytics</h3>
+
+                        <p>
+                            Transform marketing data into meaningful insights.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>AI-Powered Predictions</h3>
+
+                        <p>
+                            Discover future trends and growth opportunities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Smarter Campaign Decisions</h3>
+
+                        <p>
+                            Improve performance and marketing efficiency.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT LOGIN FORM -->
+
+        <section class="login-card">
+
+            <div class="login-heading">
+
+                <div class="login-symbol">
+
+                    <i class="fa-solid fa-user-lock"></i>
+
+                </div>
+
+                <h2>Welcome Back</h2>
+
+                <p>Sign in to your MarketNova AI workspace.</p>
+
+            </div>
+
+            <!-- FORM NOTIFICATIONS -->
+
+            <div id="formMessage"
+                 class="form-message"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            
+<form id="loginForm"
+      method="POST"
+      action="{{ url_for('login') }}">
+
+    {{ form.hidden_tag() }}
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+        {% for category, message in messages %}
+
+            <div class="mn-login-alert {{ category }}"
+                 role="alert">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+
+                <!-- EMAIL ADDRESS -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email address"
+                               required autocomplete="username" maxlength="254" value="{{ form.email.data or '' }}">
+
+                    </div>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required autocomplete="current-password" maxlength="72" value="">
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                            <i class="fa-solid fa-eye"
+                               id="passwordIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- REMEMBER ME AND FORGOT PASSWORD -->
+
+                <div class="form-options">
+
+                    <label class="remember-me">
+
+                        <input type="checkbox"
+                               name="remember"
+                               id="remember">
+
+                        Remember me
+
+                    </label>
+
+                    <button type="button"
+                            class="forgot-password"
+                            id="forgotPassword">
+
+                        Forgot password?
+
+                    </button>
+
+                </div>
+
+                <!-- SIGN IN BUTTON -->
+
+                <!-- MARKETNOVA AI CAPTCHA SECURITY -->
+
+<div class="mn-captcha-box">
+
+    <div class="mn-captcha-heading">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+            <path d="m9 12 2 2 4-4"/>
+
+        </svg>
+
+        Security Verification
+
+    </div>
+
+    <img
+        id="captchaImage"
+        class="mn-captcha-image"
+        src="{{ url_for('captcha_image') }}"
+        data-url="{{ url_for('captcha_image') }}"
+        alt="Security CAPTCHA challenge"
+        width="300"
+        height="85"
+    >
+
+    <div class="mn-captcha-actions">
+
+        <button
+            type="button"
+            id="refreshCaptcha"
+            class="mn-captcha-refresh">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2">
+
+                <path d="M20 11a8 8 0 1 0-2 6"/>
+
+                <path d="M20 4v7h-7"/>
+
+            </svg>
+
+            Refresh CAPTCHA
+
+        </button>
+
+    </div>
+
+    <label
+        for="captchaInput"
+        class="mn-captcha-label">
+
+        Enter CAPTCHA Code
+
+    </label>
+
+    <input
+        type="text"
+        id="captchaInput"
+        name="captcha"
+        class="mn-captcha-input"
+        placeholder="Enter the CAPTCHA code"
+        maxlength="6"
+        minlength="6"
+        pattern="[A-Za-z0-9]{6}"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        required
+    >
+
+    <div class="mn-captcha-note">
+
+        Case-sensitive &bull; Valid for 3 minutes
+
+    </div>
+
+    <div
+        id="captchaStatus"
+        class="mn-captcha-status"
+        role="status">
+    </div>
+
+</div>
+
+
+
+<button type="submit"
+                        class="primary-btn sign-in-btn">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Sign In
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+            <!-- NEW OR DIVIDER -->
+
+            <div class="auth-divider">
+
+                OR
+
+            </div>
+
+            <!-- NEW REGISTRATION SECTION -->
+
+            <div class="registration-section">
+
+                <p>Don't have an account?</p>
+
+                <a href="/register"
+                   class="register-now-btn">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Register Now
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="login-footer">
+
+        &copy; 2026 MarketNova AI. All rights reserved.
+
+    </footer>
+
+</div>
+
+<script>
+
+    // =====================================
+    // SHOW AND HIDE PASSWORD
+    // =====================================
+
+    const password = document.getElementById(
+        "password"
+    );
+
+    const togglePassword = document.getElementById(
+        "togglePassword"
+    );
+
+    const passwordIcon = document.getElementById(
+        "passwordIcon"
+    );
+
+    togglePassword.addEventListener("click", function () {
+
+        const isHidden = password.type === "password";
+
+        password.type = isHidden ? "text" : "password";
+
+        passwordIcon.classList.toggle(
+            "fa-eye",
+            !isHidden
+        );
+
+        passwordIcon.classList.toggle(
+            "fa-eye-slash",
+            isHidden
+        );
+
+        togglePassword.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+
+        togglePassword.setAttribute(
+            "aria-pressed",
+            String(isHidden)
+        );
+
+    });
+
+
+    // =====================================
+    // INFORMATION MESSAGES
+    // =====================================
+
+    const formMessage = document.getElementById(
+        "formMessage"
+    );
+
+    function showMessage(message) {
+
+        formMessage.textContent = message;
+
+        formMessage.style.display = "block";
+
+    }
+
+
+    // =====================================
+    // TEMPORARY LOGIN DEMONSTRATION
+    // =====================================
+
+    
+
+
+    // =====================================
+    // TEMPORARY FORGOT PASSWORD MESSAGE
+    // =====================================
+
+    
+document.getElementById("forgotPassword")
+    .addEventListener("click", function () {
+
+        window.location.href =
+            "{{ url_for('forgot_password') }}";
+
+    });
+
+
+</script>
+
+<script>
+
+(function () {
+
+    const image = document.getElementById("captchaImage");
+
+    const refresh = document.getElementById("refreshCaptcha");
+
+    const input = document.getElementById("captchaInput");
+
+    const status = document.getElementById("captchaStatus");
+
+    image.addEventListener("load", function () {
+
+        refresh.disabled = false;
+
+        status.textContent = "";
+
+    });
+
+    image.addEventListener("error", function () {
+
+        refresh.disabled = false;
+
+        status.textContent =
+            "Unable to load CAPTCHA. Please refresh.";
+
+    });
+
+    refresh.addEventListener("click", function () {
+
+        refresh.disabled = true;
+
+        input.value = "";
+
+        status.textContent = "Generating new CAPTCHA...";
+
+        image.src =
+            image.dataset.url + "?t=" + Date.now();
+
+    });
+
+    input.addEventListener("input", function () {
+
+        input.value = input.value
+            .replace(/[^A-Za-z0-9]/g, "")
+            .slice(0, 6);
+
+    });
+
+})();
+
+</script>
+</body>
+
+</html>

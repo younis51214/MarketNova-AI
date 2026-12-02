@@ -1,0 +1,994 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Usage & Limits | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #081120;
+            --card: #111d30;
+            --border: #25344a;
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            background: #0c1728;
+            border-bottom: 1px solid var(--border);
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .navigation a:hover,
+        .navigation a:focus-visible {
+            color: var(--primary);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1350px;
+            margin: 45px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+        }
+
+        /* SUBSCRIPTION OVERVIEW */
+
+        .overview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: linear-gradient(
+                135deg,
+                #10253b,
+                #171c39
+            );
+            margin-bottom: 35px;
+        }
+
+        .plan-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .plan-name {
+            font-size: 34px;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .plan-description {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .primary-button {
+            background: linear-gradient(
+                135deg,
+                #0284c7,
+                #4f46e5
+            );
+            color: white;
+        }
+
+        .primary-button:hover {
+            filter: brightness(1.15);
+        }
+
+        .secondary-button {
+            border: 1px solid var(--border);
+            background: #152238;
+        }
+
+        .secondary-button:hover {
+            border-color: var(--primary);
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            margin: 30px 0 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* USAGE CARDS */
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .usage-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #12334a;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-active {
+            color: var(--success);
+            background: #12352b;
+        }
+
+        .status-locked {
+            color: var(--warning);
+            background: #392d16;
+        }
+
+        .status-limit {
+            color: var(--danger);
+            background: #3b2028;
+        }
+
+        .usage-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: var(--muted);
+            min-height: 48px;
+        }
+
+        .usage-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 12px;
+        }
+
+        .usage-value span {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .locked-value {
+            color: var(--warning);
+            font-size: 22px;
+        }
+
+        /* PROGRESS BARS */
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        progress {
+            appearance: none;
+            -webkit-appearance: none;
+            display: block;
+            width: 100%;
+            height: 9px;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #29374c;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #29374c;
+            border-radius: 20px;
+        }
+
+        progress::-webkit-progress-value {
+            background: linear-gradient(
+                90deg,
+                #0ea5e9,
+                #818cf8
+            );
+            border-radius: 20px;
+        }
+
+        progress::-moz-progress-bar {
+            background: #38bdf8;
+            border-radius: 20px;
+        }
+
+        .progress-warning::-webkit-progress-value {
+            background: var(--warning);
+        }
+
+        .progress-danger::-webkit-progress-value {
+            background: var(--danger);
+        }
+
+        .progress-warning::-moz-progress-bar {
+            background: var(--warning);
+        }
+
+        .progress-danger::-moz-progress-bar {
+            background: var(--danger);
+        }
+
+        .remaining {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--success);
+        }
+
+        .reset-time {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        .upgrade-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        /* USAGE HISTORY */
+
+        .history-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        th,
+        td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: normal;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #17243a;
+        }
+
+        .history-current {
+            color: var(--success);
+        }
+
+        .history-ended {
+            color: var(--muted);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* INFORMATION */
+
+        .information {
+            margin-top: 25px;
+            background: #102337;
+            border: 1px solid #20435c;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .information h3 {
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .information p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .bottom-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 25px;
+            margin-top: 50px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 5px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1050px) {
+
+            .usage-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .usage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .header {
+                padding: 18px;
+            }
+
+            .navigation {
+                gap: 15px;
+            }
+
+            .overview {
+                padding: 22px;
+            }
+
+            .usage-card {
+                padding: 20px;
+            }
+
+            .history-card {
+                padding: 15px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- WEBSITE HEADER -->
+
+    <header class="header">
+
+        <a href="/" class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.svg') }}"
+                 alt="MarketNova AI logo">
+
+            <div>
+                <h2>MarketNova AI</h2>
+                <p>Intelligence Beyond Data</p>
+            </div>
+
+        </a>
+
+        <nav class="navigation"
+             aria-label="Main navigation">
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/my-subscription">Subscription</a>
+
+            <a href="/pricing">Pricing</a>
+
+            <a href="/profile">Profile</a>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h1>Usage &amp; Limits</h1>
+
+            <p>
+                Monitor your intelligence resources,
+                subscription allowances and remaining usage.
+            </p>
+
+        </section>
+
+        <!-- CURRENT SUBSCRIPTION -->
+
+        <section class="overview">
+
+            <div>
+
+                <div class="plan-label">
+                    Current Subscription Plan
+                </div>
+
+                <div class="plan-name">
+                    {{ plan.plan_name | title }}
+                </div>
+
+                <div class="plan-description">
+
+                    {{ plan.available_feature_count }}
+                    of
+                    {{ plan.total_features }}
+                    intelligence features available
+
+                </div>
+
+            </div>
+
+            <div>
+
+                {% if plan.is_owner %}
+
+        <span class="status status-active">
+            Developer / Owner Access
+        </span>
+
+    {% elif plan.plan_name | lower != 'scale' %}
+
+                    <a href="/pricing"
+                       class="button primary-button">
+
+                        Upgrade Subscription
+
+                    </a>
+
+                {% else %}
+
+                    <a href="/my-subscription"
+                       class="button secondary-button">
+
+                        Manage Subscription
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- RESOURCE USAGE -->
+
+        <div class="section-heading">
+
+            <h2>Resource Usage</h2>
+
+            <p>
+                Current usage recorded for your account.
+            </p>
+
+        </div>
+
+        <section class="usage-grid">
+
+            {% for item in usage_cards %}
+
+                <article class="usage-card">
+
+                    <div class="card-heading">
+
+                        <div class="card-icon"
+                             aria-hidden="true">
+
+                            {% if item.resource == 'daily_analyses' %}
+
+                                DA
+
+                            {% elif item.resource == 'monthly_ai_requests' %}
+
+                                AI
+
+                            {% else %}
+
+                                RE
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if not item.available %}
+
+                            <span class="status status-locked">
+                                Not Included
+                            </span>
+
+                        {% elif item.limit_reached %}
+
+                            <span class="status status-limit">
+                                Limit Reached
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-active">
+                                Available
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <h3>{{ item.label }}</h3>
+
+                    <p class="description">
+                        {{ item.description }}
+                    </p>
+
+                    {% if item.unlimited %}
+
+        <div class="usage-value">
+            Unlimited
+        </div>
+
+        <p class="remaining">
+            {{ item.used }} recorded requests
+        </p>
+
+        <p class="description">
+            Authorized developer access.
+            Security rate limits remain active.
+        </p>
+
+    {% elif item.available %}
+
+                        <div class="usage-value">
+
+                            {{ "{:,}".format(item.used) }}
+
+                            <span>
+                                / {{ "{:,}".format(item.limit) }}
+                            </span>
+
+                        </div>
+
+                        <div class="progress-label">
+
+                            <span>Usage</span>
+
+                            <span>
+                                {{ item.percentage }}%
+                            </span>
+
+                        </div>
+
+                        <progress
+                            max="100"
+                            value="{{ item.percentage }}"
+                            aria-label="{{ item.label }} usage percentage"
+                            class="{% if item.percentage >= 100 %}progress-danger{% elif item.percentage >= 80 %}progress-warning{% endif %}">
+
+                            {{ item.percentage }}%
+
+                        </progress>
+
+                        <p class="remaining">
+
+                            {{ "{:,}".format(item.remaining) }}
+                            remaining
+
+                        </p>
+
+                        <div class="reset-time">
+
+                            <strong>Next Reset:</strong>
+
+                            <p>
+                                {{ item.reset_at or 'Unavailable' }}
+                            </p>
+
+                            <p>
+                                {{ item.period_type | title }}
+                                allowance · UTC
+                            </p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="usage-value locked-value">
+
+                            Upgrade Required
+
+                        </div>
+
+                        <p class="description">
+
+                            This resource is not included
+                            in your current subscription.
+
+                        </p>
+
+                        <a href="/pricing"
+                           class="upgrade-link">
+
+                            View Available Plans &rarr;
+
+                        </a>
+
+                    {% endif %}
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- USAGE HISTORY -->
+
+        <div class="section-heading">
+
+            <h2>Usage History</h2>
+
+            <p>
+                Your recent recorded resource usage periods.
+            </p>
+
+        </div>
+
+        <section class="history-card">
+
+            {% if usage_history %}
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Resource</th>
+
+                            <th scope="col">Period</th>
+
+                            <th scope="col">Used</th>
+
+                            <th scope="col">Start Date</th>
+
+                            <th scope="col">End Date</th>
+
+                            <th scope="col">Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in usage_history %}
+
+                            <tr>
+
+                                <td>
+
+                                    {{ resource_labels.get(
+                                        record.resource,
+                                        record.resource
+                                    ) }}
+
+                                </td>
+
+                                <td>
+                                    {{ record.period_type | title }}
+                                </td>
+
+                                <td>
+                                    {{ record.usage_count }}
+                                </td>
+
+                                <td>
+                                    {{ record.period_start }}
+                                </td>
+
+                                <td>
+                                    {{ record.period_end }}
+                                </td>
+
+                                <td>
+
+                                    {% if record.is_current_period %}
+
+                                        <span class="history-current">
+                                            Current
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="history-ended">
+                                            Completed
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <h3>No Usage History Yet</h3>
+
+                    <p>
+
+                        Your recorded intelligence usage
+                        will appear here when available.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- USAGE INFORMATION -->
+
+        <section class="information">
+
+            <h3>Understanding Your Usage Limits</h3>
+
+            <p>
+                Daily allowances reset at midnight UTC.
+            </p>
+
+            <p>
+                Monthly allowances reset at the beginning
+                of each calendar month in UTC.
+            </p>
+
+            <p>
+                Unused allowances do not carry forward
+                to the next usage period.
+            </p>
+
+            <p>
+                Usage counters reflect recorded activity.
+                Feature enforcement is being integrated
+                during development.
+            </p>
+
+            {% if plan.subscription_mode == 'test' %}
+
+                <p>
+                    Your current paid-plan access is provided
+                    through a simulated test subscription.
+                    No real payment has been charged.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="bottom-actions">
+
+            <a href="/dashboard"
+               class="button secondary-button">
+
+                Back to Dashboard
+
+            </a>
+
+            <a href="/my-subscription"
+               class="button secondary-button">
+
+                Manage Subscription
+
+            </a>
+
+            <a href="/pricing"
+               class="button primary-button">
+
+                Compare Plans
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        MarketNova AI &mdash; Intelligence Beyond Data
+
+    </footer>
+
+</body>
+
+</html>

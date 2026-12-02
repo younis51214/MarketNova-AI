@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex,nofollow">
+
+    <title>Upgrade Required | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #080f1e;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 5%;
+            border-bottom: 1px solid #223047;
+            background: #090e1a;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .brand-name span {
+            color: #a855f7;
+        }
+
+        .tagline {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .plan-badge {
+            background: #122438;
+            color: #22d3ee;
+            border: 1px solid #164e63;
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-size: 13px;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .upgrade-card {
+            padding: 40px;
+            border-radius: 24px;
+            background: #111c2e;
+            border: 1px solid #26354c;
+            text-align: center;
+        }
+
+        .lock-icon {
+            width: 85px;
+            height: 85px;
+            margin: auto;
+            display: grid;
+            place-items: center;
+            background: #292343;
+            border: 1px solid #635bdb;
+            border-radius: 24px;
+            color: #a78bfa;
+        }
+
+        .lock-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 25px 0 12px;
+        }
+
+        .description {
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .feature-name {
+            color: #22d3ee;
+            font-weight: 600;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .plan-card {
+            background: #0b1425;
+            border: 1px solid #29374e;
+            border-radius: 16px;
+            padding: 25px 15px;
+        }
+
+        .required-plan {
+            border-color: #8b5cf6;
+        }
+
+        .plan-title {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .plan-name {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 14px 0;
+        }
+
+        .required-plan .plan-name {
+            color: #a78bfa;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #22d3ee;
+        }
+
+        .benefits {
+            text-align: left;
+            background: #0b1425;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .benefits p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .benefits span {
+            color: #4ade80;
+            margin-right: 8px;
+        }
+
+        .button {
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .upgrade-button {
+            background: linear-gradient(
+                135deg, #0891b2, #7c3aed
+            );
+            color: white;
+        }
+
+        .back-button {
+            border: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .button:hover {
+            opacity: 0.85;
+        }
+
+        .button:focus-visible {
+            outline: 2px solid #22d3ee;
+            outline-offset: 4px;
+        }
+
+        .security-note {
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+
+            .upgrade-card {
+                padding: 25px 18px;
+            }
+
+            .plans {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            .tagline {
+                letter-spacing: 1px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a class="brand"
+       href="{{ url_for('dashboard') }}">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI Logo">
+
+        <div>
+
+            <div class="brand-name">
+                MarketNova <span>AI</span>
+            </div>
+
+            <div class="tagline">
+                INTELLIGENCE BEYOND DATA
+            </div>
+
+        </div>
+
+    </a>
+
+    <div class="plan-badge">
+        {{ current_plan | title }} Plan
+    </div>
+
+</header>
+
+<main>
+
+    <section class="upgrade-card">
+
+        <div class="lock-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 aria-hidden="true">
+
+                <rect x="4" y="10"
+                      width="16" height="12"
+                      rx="3"/>
+
+                <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+                <path d="M12 15v3"/>
+
+            </svg>
+
+        </div>
+
+        <h1>Unlock Premium Intelligence</h1>
+
+        <p class="description">
+
+            Your current subscription does not include
+
+            <span class="feature-name">
+                {{ feature_name }}
+            </span>.
+
+            Upgrade your plan to access this feature.
+
+        </p>
+
+        <div class="plans">
+
+            <div class="plan-card">
+
+                <div class="plan-title">
+                    CURRENT PLAN
+                </div>
+
+                <div class="plan-name">
+                    {{ current_plan | title }}
+                </div>
+
+                <div class="price">
+                    ${{ current_price }}/month
+                </div>
+
+            </div>
+
+            <div class="plan-card required-plan">
+
+                <div class="plan-title">
+                    REQUIRED PLAN
+                </div>
+
+                <div class="plan-name">
+                    {{ required_plan | title }}
+                </div>
+
+                <div class="price">
+                    ${{ required_price }}/month
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="benefits">
+
+            <h3>Features on the Required Plan</h3>
+
+            {% for benefit in plan_benefits %}
+
+            <p>
+                <span>✓</span>
+                {{ benefit }}
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+        <a class="button upgrade-button"
+           href="{{ url_for('pricing') }}">
+
+            Compare & Upgrade Plans
+
+        </a>
+
+        <a class="button back-button"
+           href="{{ url_for('dashboard') }}">
+
+            Back to Dashboard
+
+        </a>
+
+        <p class="security-note">
+
+            Feature permissions are verified securely
+            on the server.
+
+            Demo subscriptions do not grant real
+            production paid access.
+
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+
+    MarketNova AI | Intelligence Beyond Data
+
+</footer>
+
+</body>
+
+</html>

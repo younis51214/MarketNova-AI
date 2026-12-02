@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Payment Successful | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}"
+          type="image/svg+xml">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #e2e8f0;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #12304a,
+                    transparent 45%
+                ),
+                #080e1b;
+        }
+
+        header {
+            padding: 22px 6%;
+            border-bottom: 1px solid #233047;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand img {
+            width: 46px;
+            height: 46px;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand-name span {
+            color: #22d3ee;
+        }
+
+        .tagline {
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        main {
+            width: min(650px, 92%);
+            margin: 55px auto;
+        }
+
+        .payment-card {
+            padding: 38px;
+            background: #101a2c;
+            border: 1px solid #26364d;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px #00000040;
+        }
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 22px;
+            display: grid;
+            place-items: center;
+            color: #4ade80;
+            background: #22c55e18;
+            border: 1px solid #22c55e50;
+            border-radius: 50%;
+        }
+
+        .success-icon svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .description {
+            text-align: center;
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .test-badge {
+            display: table;
+            margin: 18px auto 25px;
+            padding: 8px 15px;
+            color: #fbbf24;
+            background: #f59e0b15;
+            border: 1px solid #f59e0b40;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .transaction-details {
+            padding: 20px;
+            background: #0b1424;
+            border: 1px solid #25344a;
+            border-radius: 16px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid #243248;
+            font-size: 14px;
+        }
+
+        .detail-row span {
+            color: #94a3b8;
+        }
+
+        .detail-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .transaction-id {
+            font-size: 12px;
+            color: #22d3ee;
+        }
+
+        .status {
+            color: #4ade80;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-top: 22px;
+        }
+
+        .total-amount {
+            font-size: 30px;
+            color: #22d3ee;
+            font-weight: 700;
+        }
+
+        .notice {
+            margin: 24px 0;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #164e63;
+            background: #08334440;
+            color: #a5f3fc;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .primary-button {
+            background: #0891b2;
+            color: #ffffff;
+        }
+
+        .primary-button:hover {
+            background: #0e7490;
+        }
+
+        .secondary-button {
+            color: #cbd5e1;
+            border: 1px solid #334155;
+        }
+
+        .secondary-button:hover {
+            background: #1e293b;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #22d3ee;
+            outline-offset: 4px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                margin: 25px auto;
+            }
+
+            .payment-card {
+                padding: 22px;
+            }
+
+            .transaction-details {
+                padding: 14px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .detail-row {
+                font-size: 12px;
+            }
+
+            .total-amount {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+
+
+<style id="mn-invoice-button-styles">
+
+    .mn-invoice-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .mn-invoice-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+        border: 1px solid #0891b2;
+        color: #22d3ee;
+        background: rgba(8, 145, 178, 0.10);
+    }
+
+    .mn-invoice-button:hover {
+        background: rgba(8, 145, 178, 0.22);
+        border-color: #22d3ee;
+    }
+
+    .mn-invoice-primary {
+        background: #0891b2;
+        color: #ffffff;
+    }
+
+    .mn-invoice-primary:hover {
+        background: #0e7490;
+        color: #ffffff;
+    }
+
+    .mn-invoice-button:focus-visible {
+        outline: 2px solid #22d3ee;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+
+        .mn-invoice-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <a class="brand" href="/">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.svg') }}"
+                alt="MarketNova AI logo">
+
+            <div>
+
+                <div class="brand-name">
+                    MarketNova <span>AI</span>
+                </div>
+
+                <div class="tagline">
+                    Intelligence Beyond Data
+                </div>
+
+            </div>
+
+        </a>
+
+    </header>
+
+    <main>
+
+        <section class="payment-card">
+
+            <div class="success-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M5 12l4 4L19 6"/>
+
+                </svg>
+
+            </div>
+
+            <h1>Payment Successful!</h1>
+
+            <p class="description">
+
+                Your simulated payment has been
+                completed successfully.
+
+            </p>
+
+            <div class="test-badge">
+
+                TEST TRANSACTION
+
+            </div>
+
+            <div class="transaction-details">
+
+                <div class="detail-row">
+
+                    <span>Transaction ID</span>
+
+                    <strong class="transaction-id">
+
+                        {{ transaction.transaction_id }}
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Subscription</span>
+
+                    <strong>
+
+                        {{ transaction.plan_name|title }} Plan
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Billing Cycle</span>
+
+                    <strong>
+
+                        {{ transaction.billing_cycle|title }}
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Original Amount</span>
+
+                    <strong>
+
+                        ${{ "%.2f"|format(transaction.original_amount) }}
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Discount</span>
+
+                    <strong>
+
+                        ${{ "%.2f"|format(transaction.discount_amount) }}
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Payment Method</span>
+
+                    <strong>Simulated Payment</strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Payment Status</span>
+
+                    <strong class="status">
+
+                        Successful (Test)
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Confirmation Date</span>
+
+                    <strong>
+
+                        {% if transaction.completed_at %}
+
+                            {{ transaction.completed_at.strftime('%d %b %Y, %H:%M') }} UTC
+
+                        {% else %}
+
+                            Not available
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+                <div class="total-row">
+
+                    <strong>Total Amount</strong>
+
+                    <div class="total-amount">
+
+                        ${{ "%.2f"|format(transaction.total_amount) }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="notice">
+
+                <strong>Test Environment</strong>
+
+                <br>
+
+                No real money has been deducted.
+                This transaction does not activate
+                a real paid subscription.
+
+            </div>
+
+            
+<div class="mn-invoice-actions">
+
+    <a class="mn-invoice-button mn-invoice-primary"
+       href="{{ url_for('invoice.view_invoice', transaction_id=transaction.transaction_id) }}">
+
+        View Invoice
+
+    </a>
+
+    <a class="mn-invoice-button"
+       href="{{ url_for('invoice.download_invoice', transaction_id=transaction.transaction_id) }}">
+
+        Download PDF
+
+    </a>
+
+</div>
+
+<a class="button primary-button"
+               href="{{ url_for('dashboard') }}">
+
+                Go to Dashboard
+
+            </a>
+
+            <a class="button secondary-button"
+               href="{{ url_for('pricing') }}">
+
+                View Subscription Plans
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        MarketNova AI | Secure Payment System
+
+    </footer>
+
+</body>
+
+</html>

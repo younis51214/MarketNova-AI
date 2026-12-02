@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>
+        Dataset Analyzer | MarketNova AI
+    </title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/dataset_analyzer.css') }}">
+
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/dataset_responsive.css') }}">
+
+
+    <script
+        src="{{ url_for('static', filename='js/modules/dataset_theme.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         APPLICATION LAYOUT
+    ====================================== -->
+
+    <div class="analyzer-app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="analyzer-sidebar"
+               id="analyzerSidebar">
+
+            <a href="/"
+               class="brand">
+
+                <img
+                    src="{{ url_for('static', filename='images/logo.svg') }}"
+                    alt="MarketNova AI">
+
+                <div class="brand-text">
+
+                    <strong>MarketNova AI</strong>
+
+                    <span>
+                        Intelligence Beyond Data
+                    </span>
+
+                </div>
+
+            </a>
+
+            <div class="sidebar-label">
+                WORKSPACE
+            </div>
+
+            <nav class="sidebar-navigation"
+                 aria-label="Workspace navigation">
+
+                <a href="/dashboard"
+                   class="navigation-link">
+
+                    <span class="nav-icon">▦</span>
+
+                    Dashboard
+
+                </a>
+
+                <a href="/dataset-analyzer"
+                   class="navigation-link active"
+                   aria-current="page">
+
+                    <span class="nav-icon">▤</span>
+
+                    Dataset Analyzer
+
+                </a>
+
+                <button type="button"
+                        class="navigation-link"
+                        data-tab="history">
+
+                    <span class="nav-icon">◷</span>
+
+                    Dataset History
+
+                </button>
+
+                <button type="button"
+                        class="navigation-link"
+                        data-tab="insights">
+
+                    <span class="nav-icon">✧</span>
+
+                    Business Insights
+
+                </button>
+
+                <button type="button"
+                        class="navigation-link"
+                        data-tab="exports">
+
+                    <span class="nav-icon">↓</span>
+
+                    Export Reports
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-label">
+                ACCOUNT
+            </div>
+
+            <nav class="sidebar-navigation"
+                 aria-label="Account navigation">
+
+                <a href="/profile"
+                   class="navigation-link">
+
+                    My Profile
+
+                </a>
+
+                <a href="/pricing"
+                   class="navigation-link">
+
+                    Subscription
+
+                </a>
+
+                <form action="/logout"
+                      method="POST">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="navigation-link">
+
+                        Sign Out
+
+                    </button>
+
+                </form>
+
+            </nav>
+
+            <!-- STORAGE INFORMATION -->
+
+            <div class="storage-card">
+
+                <div class="storage-heading">
+
+                    <span>Dataset Storage</span>
+
+                    <strong id="storagePercentage">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="storage-track">
+
+                    <div id="storageProgress"
+                         class="storage-progress">
+
+                    </div>
+
+                </div>
+
+                <p id="storageDescription">
+
+                    Storage information pending
+
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================
+             MAIN WORKSPACE
+        ================================== -->
+
+        <main class="analyzer-main">
+
+            <!-- TOP NAVIGATION -->
+
+            <header class="analyzer-header">
+
+                <div class="header-left">
+
+                    <button type="button"
+                            id="sidebarToggle"
+                            class="icon-button"
+                            aria-label="Toggle sidebar">
+
+                        ☰
+
+                    </button>
+
+                    <div class="breadcrumbs">
+
+                        Workspace
+
+                        <span>/</span>
+
+                        Intelligence
+
+                        <span>/</span>
+
+                        <strong>Dataset Analyzer</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <button type="button"
+                            id="themeToggle"
+                            class="icon-button"
+                            aria-label="Change theme">
+
+                        ☼
+
+                    </button>
+
+                    <a href="/profile"
+                       class="account-avatar">
+
+                        {{ account_initials | default('U') }}
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE INTRODUCTION -->
+
+            <section class="page-introduction">
+
+                <div>
+
+                    <span class="section-eyebrow">
+
+                        DATA INTELLIGENCE WORKSPACE
+
+                    </span>
+
+                    <h1>
+
+                        Intelligent Dataset Analyzer
+
+                    </h1>
+
+                    <p>
+
+                        Transform raw datasets into
+                        meaningful insights, interactive
+                        visualizations and smarter
+                        business decisions.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="newDatasetButton"
+                        class="primary-button">
+
+                    + New Dataset
+
+                </button>
+
+            </section>
+
+
+            <!-- GLOBAL STATUS MESSAGE -->
+
+            <div id="globalMessage"
+                 class="global-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+
+            </div>
+
+
+            <!-- =================================
+                 DATASET UPLOAD
+            ================================== -->
+
+            <section class="panel upload-panel"
+                     id="uploadSection">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>Upload Dataset</h2>
+
+                        <p>
+                            Import your business data
+                            to begin analysis.
+                        </p>
+
+                    </div>
+
+                    <span class="status-label">
+
+                        Private Workspace
+
+                    </span>
+
+                </div>
+
+                <form id="datasetUploadForm"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div id="dropZone"
+                         class="drop-zone">
+
+                        <div class="upload-icon">
+
+                            <svg viewBox="0 0 24 24"
+                                 width="48"
+                                 height="48"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.5">
+
+                                <path d="M12 16V4"/>
+
+                                <path d="m7 9 5-5 5 5"/>
+
+                                <path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>
+
+                            Drag and drop your dataset
+
+                        </h3>
+
+                        <p>
+
+                            CSV, XLSX and JSON files
+
+                        </p>
+
+                        <label for="datasetFile"
+                               class="primary-button">
+
+                            Browse Files
+
+                        </label>
+
+                        <input type="file"
+                               id="datasetFile"
+                               name="dataset"
+                               accept=".csv,.xlsx,.json"
+                               hidden>
+
+                        <span class="upload-limit">
+
+                            Maximum file size: 15 MB
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- SELECTED FILE -->
+
+                    <div id="selectedFileCard"
+                         class="selected-file-card"
+                         hidden>
+
+                        <div>
+
+                            <strong id="selectedFileName">
+                                No file selected
+                            </strong>
+
+                            <span id="selectedFileSize">
+                            </span>
+
+                        </div>
+
+                        <button type="button"
+                                id="removeSelectedFile"
+                                class="secondary-button">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DATASET NAME -->
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="datasetName">
+
+                                Dataset Name
+
+                            </label>
+
+                            <input type="text"
+                                   id="datasetName"
+                                   name="dataset_name"
+                                   maxlength="150"
+                                   placeholder="Marketing Campaign Analysis">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="datasetDescription">
+
+                                Description (Optional)
+
+                            </label>
+
+                            <input type="text"
+                                   id="datasetDescription"
+                                   name="description"
+                                   maxlength="500"
+                                   placeholder="Brief dataset description">
+
+                        </div>
+
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <span class="muted-text">
+
+                            Original datasets are preserved.
+
+                        </span>
+
+                        <button type="submit"
+                                id="uploadButton"
+                                class="primary-button"
+                                disabled>
+
+                            Upload & Analyze
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================
+                 LOADING STATE
+            ================================== -->
+
+            <section id="analysisLoading"
+                     class="panel loading-panel"
+                     role="status"
+                     hidden>
+
+                <div class="loading-spinner"></div>
+
+                <h3>Analyzing your dataset</h3>
+
+                <p id="loadingMessage">
+
+                    Preparing data intelligence engine...
+
+                </p>
+
+                <progress id="analysisProgress">
+
+                </progress>
+
+            </section>
+
+
+            <!-- =================================
+                 ANALYSIS RESULTS
+            ================================== -->
+
+            <section id="analysisWorkspace"
+                     hidden>
+
+                <div class="dataset-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+
+                            ACTIVE DATASET
+
+                        </span>
+
+                        <h2 id="activeDatasetName">
+
+                            Dataset Overview
+
+                        </h2>
+
+                        <p id="activeDatasetDetails">
+
+                            No dataset loaded
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            id="refreshAnalysisButton"
+                            class="secondary-button">
+
+                        Refresh Analysis
+
+                    </button>
+
+                </div>
+
+
+                <!-- KPI CARDS -->
+
+                <div class="metrics-grid">
+
+                    <article class="metric-card">
+
+                        <span>Total Records</span>
+
+                        <strong id="metricRows">—</strong>
+
+                        <small>Dataset rows</small>
+
+                    </article>
+
+                    <article class="metric-card">
+
+                        <span>Total Columns</span>
+
+                        <strong id="metricColumns">—</strong>
+
+                        <small>Available variables</small>
+
+                    </article>
+
+                    <article class="metric-card">
+
+                        <span>Data Quality</span>
+
+                        <strong id="metricQuality">—</strong>
+
+                        <small>Completeness and uniqueness</small>
+
+                    </article>
+
+                    <article class="metric-card">
+
+                        <span>Missing Values</span>
+
+                        <strong id="metricMissing">—</strong>
+
+                        <small>Incomplete data cells</small>
+
+                    </article>
+
+                    <article class="metric-card">
+
+                        <span>Duplicate Records</span>
+
+                        <strong id="metricDuplicates">—</strong>
+
+                        <small>Repeated observations</small>
+
+                    </article>
+
+                    <article class="metric-card">
+
+                        <span>Business Insights</span>
+
+                        <strong id="metricInsights">—</strong>
+
+                        <small>Generated recommendations</small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ANALYSIS TABS -->
+
+                <nav class="analysis-tabs"
+                     aria-label="Analysis sections">
+
+                    <button type="button"
+                            class="tab-button active"
+                            data-tab="overview">
+
+                        Overview
+
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            data-tab="eda">
+
+                        EDA
+
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            data-tab="cleaning">
+
+                        Data Cleaning
+
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            data-tab="statistics">
+
+                        Statistics
+
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            data-tab="visualizations">
+
+                        Visualizations
+
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            data-tab="insights">
+
+                        Business Insights
+
+                    </button>
+
+                    <button type="button"
+                            class="tab-button"
+                            data-tab="exports">
+
+                        Exports
+
+                    </button>
+
+                </nav>
+
+
+                <!-- OVERVIEW TAB -->
+
+                <section class="tab-panel"
+                         id="tab-overview">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <h2>Dataset Preview</h2>
+
+                            <span id="previewRowCount">
+
+                                Preview
+
+                            </span>
+
+                        </div>
+
+                        <div class="table-container">
+
+                            <table id="datasetPreviewTable">
+
+                                <thead></thead>
+
+                                <tbody></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Column Information</h2>
+
+                        <div class="table-container">
+
+                            <table id="columnInformationTable">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Column</th>
+
+                                        <th>Data Type</th>
+
+                                        <th>Missing</th>
+
+                                        <th>Unique Values</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDA TAB -->
+
+                <section class="tab-panel"
+                         id="tab-eda"
+                         hidden>
+
+                    <div class="panel">
+
+                        <h2>
+
+                            Exploratory Data Analysis
+
+                        </h2>
+
+                        <div id="edaSummary"></div>
+
+                        <div class="table-container">
+
+                            <table id="edaStatisticsTable">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Column</th>
+
+                                        <th>Mean</th>
+
+                                        <th>Median</th>
+
+                                        <th>Mode</th>
+
+                                        <th>Std. Dev.</th>
+
+                                        <th>Minimum</th>
+
+                                        <th>Maximum</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Missing Value Analysis</h2>
+
+                        <div id="missingValueAnalysis"></div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Outlier Detection</h2>
+
+                        <div id="outlierAnalysis"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DATA CLEANING TAB -->
+
+                <section class="tab-panel"
+                         id="tab-cleaning"
+                         hidden>
+
+                    <div class="panel">
+
+                        <h2>Intelligent Data Cleaning</h2>
+
+                        <p>
+
+                            Configure cleaning operations
+                            without changing the original file.
+
+                        </p>
+
+                        <form id="cleaningForm">
+
+                            <div class="cleaning-options">
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="remove_duplicates"
+                                           checked>
+
+                                    Remove duplicate records
+
+                                </label>
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="remove_empty_rows"
+                                           checked>
+
+                                    Remove empty rows
+
+                                </label>
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="remove_empty_columns"
+                                           checked>
+
+                                    Remove empty columns
+
+                                </label>
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="normalize_text"
+                                           checked>
+
+                                    Normalize text values
+
+                                </label>
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="normalize_column_names"
+                                           checked>
+
+                                    Standardize column names
+
+                                </label>
+
+                                <label>
+
+                                    <input type="checkbox"
+                                           name="handle_outliers">
+
+                                    Apply outlier treatment
+
+                                </label>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="numericStrategy">
+
+                                        Numeric Missing Values
+
+                                    </label>
+
+                                    <select id="numericStrategy"
+                                            name="numeric_missing_strategy">
+
+                                        <option value="median">
+                                            Median
+                                        </option>
+
+                                        <option value="mean">
+                                            Mean
+                                        </option>
+
+                                        <option value="mode">
+                                            Mode
+                                        </option>
+
+                                        <option value="zero">
+                                            Replace with Zero
+                                        </option>
+
+                                        <option value="drop">
+                                            Remove Rows
+                                        </option>
+
+                                        <option value="none">
+                                            Keep Unchanged
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="categoricalStrategy">
+
+                                        Categorical Missing Values
+
+                                    </label>
+
+                                    <select id="categoricalStrategy"
+                                            name="categorical_missing_strategy">
+
+                                        <option value="mode">
+                                            Most Frequent Value
+                                        </option>
+
+                                        <option value="unknown">
+                                            Replace with Unknown
+                                        </option>
+
+                                        <option value="drop">
+                                            Remove Rows
+                                        </option>
+
+                                        <option value="none">
+                                            Keep Unchanged
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    id="cleanDatasetButton"
+                                    class="primary-button">
+
+                                Clean Dataset
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="panel"
+                         id="cleaningResults"
+                         hidden>
+
+                        <h2>Cleaning Results</h2>
+
+                        <div id="cleaningComparison"></div>
+
+                        <div id="cleaningOperations"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS TAB -->
+
+                <section class="tab-panel"
+                         id="tab-statistics"
+                         hidden>
+
+                    <div class="panel">
+
+                        <h2>
+
+                            Advanced Statistical Analysis
+
+                        </h2>
+
+                        <div id="statisticalResults"></div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Confidence Intervals</h2>
+
+                        <div id="confidenceIntervalResults">
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Normality Testing</h2>
+
+                        <div id="normalityResults"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- VISUALIZATIONS TAB -->
+
+                <section class="tab-panel"
+                         id="tab-visualizations"
+                         hidden>
+
+                    <div class="charts-grid"
+                         id="visualizationGrid">
+
+                    </div>
+
+                </section>
+
+
+                <!-- BUSINESS INSIGHTS TAB -->
+
+                <section class="tab-panel"
+                         id="tab-insights"
+                         hidden>
+
+                    <div class="metrics-grid"
+                         id="businessMetrics">
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Business Recommendations</h2>
+
+                        <p>
+
+                            Rule-based recommendations
+                            generated from your dataset.
+
+                        </p>
+
+                        <div id="businessInsightsList">
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <h2>Campaign Performance</h2>
+
+                        <div id="campaignRankings">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EXPORT TAB -->
+
+                <section class="tab-panel"
+                         id="tab-exports"
+                         hidden>
+
+                    <div class="panel">
+
+                        <h2>Export Dataset & Reports</h2>
+
+                        <div class="export-grid">
+
+                            <button type="button"
+                                    class="export-card"
+                                    data-export="csv"
+                                    disabled>
+
+                                <strong>CSV Dataset</strong>
+
+                                <span>
+                                    Export processed records
+                                </span>
+
+                            </button>
+
+                            <button type="button"
+                                    class="export-card"
+                                    data-export="xlsx"
+                                    disabled>
+
+                                <strong>Excel Workbook</strong>
+
+                                <span>
+                                    Export structured data
+                                </span>
+
+                            </button>
+
+                            <button type="button"
+                                    class="export-card"
+                                    data-export="json"
+                                    disabled>
+
+                                <strong>JSON Report</strong>
+
+                                <span>
+                                    Export analysis results
+                                </span>
+
+                            </button>
+
+                            <button type="button"
+                                    class="export-card"
+                                    data-export="pdf"
+                                    disabled>
+
+                                <strong>PDF Report</strong>
+
+                                <span>
+                                    Planned business report
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =================================
+                 DATASET HISTORY
+            ================================== -->
+
+            <section class="panel history-panel"
+                     id="tab-history">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>Recent Datasets</h2>
+
+                        <p>
+
+                            Manage your previously
+                            uploaded datasets.
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            id="refreshHistoryButton"
+                            class="secondary-button">
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table id="datasetHistoryTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Dataset Name</th>
+
+                                <th>Format</th>
+
+                                <th>Size</th>
+
+                                <th>Records</th>
+
+                                <th>Status</th>
+
+                                <th>Uploaded</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="datasetHistoryBody">
+
+                            <tr>
+
+                                <td colspan="7"
+                                    class="empty-state">
+
+                                    Dataset history will
+                                    appear here.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="analyzer-footer">
+
+                <span>
+
+                    MarketNova AI
+
+                </span>
+
+                <span>
+
+                    Intelligence Beyond Data
+
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- DATASET ANALYZER JAVASCRIPT -->
+
+    
+<!-- MARKETNOVA_PLOTLY_EVENTS_V2 -->
+
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/modules/dataset_charts.css') }}">
+
+<script defer
+        src="{{ url_for('static',
+        filename='js/vendor/plotly.min.js') }}">
+</script>
+
+<script defer
+        src="{{ url_for('static',
+        filename='js/modules/dataset_charts.js') }}">
+</script>
+
+<script defer
+        src="{{ url_for('static',
+        filename='js/modules/dataset_chart_connector.js') }}">
+</script>
+
+<script
+        src="{{ url_for('static', filename='js/modules/dataset_analyzer.js') }}"
+        defer>
+
+    </script>
+
+</body>
+
+</html>

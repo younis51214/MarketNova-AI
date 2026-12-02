@@ -1,0 +1,2191 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Business Solutions | MarketNova AI
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================
+       MARKETNOVA BUSINESS SOLUTIONS
+    ========================================= */
+
+    .mn-solutions {
+        padding-bottom: 70px;
+    }
+
+    .ms-hero {
+        text-align: center;
+        padding: 85px 5% 60px;
+        background: radial-gradient(
+            ellipse at top,
+            rgba(71,123,255,.15),
+            transparent 65%
+        );
+    }
+
+    .ms-hero h1 {
+        font-size: clamp(36px,5vw,65px);
+        line-height: 1.15;
+        max-width: 1000px;
+        margin: 24px auto;
+    }
+
+    .ms-gradient {
+        background: linear-gradient(
+            90deg,#00bfff,#477bff,#a855f7
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .ms-hero p {
+        max-width: 780px;
+        margin: 20px auto;
+        line-height: 1.8;
+        color: var(--muted,#9cabc2);
+    }
+
+    .ms-container {
+        width: 90%;
+        max-width: 1450px;
+        margin: auto;
+    }
+
+    .ms-heading {
+        text-align: center;
+        margin: 40px auto;
+    }
+
+    .ms-heading h2 {
+        font-size: clamp(28px,4vw,44px);
+        margin-bottom: 15px;
+    }
+
+    .ms-heading p {
+        color: var(--muted,#9cabc2);
+        line-height: 1.8;
+    }
+
+    .ms-note {
+        padding: 18px 22px;
+        border: 1px solid rgba(71,123,255,.3);
+        background: rgba(71,123,255,.08);
+        border-radius: 14px;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+    /* BUSINESS SELECTOR */
+
+    .ms-selector {
+        display: grid;
+        grid-template-columns: repeat(6,minmax(0,1fr));
+        gap: 14px;
+        margin-bottom: 35px;
+    }
+
+    .ms-select-btn {
+        background: var(--surface,#101b2e);
+        color: inherit;
+        border: 1px solid var(--border,#20334d);
+        border-radius: 16px;
+        padding: 22px 10px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .ms-select-btn i {
+        display: block;
+        font-size: 25px;
+        color: #477bff;
+        margin-bottom: 12px;
+    }
+
+    .ms-select-btn:hover,
+    .ms-select-btn.active {
+        border-color: #477bff;
+        background: rgba(71,123,255,.13);
+    }
+
+    .ms-select-btn:focus-visible {
+        outline: 2px solid #477bff;
+        outline-offset: 4px;
+    }
+
+    /* BUSINESS CARD COLORS */
+
+    .ms-accent-cyan {
+        --accent: #00bfff;
+    }
+
+    .ms-accent-purple {
+        --accent: #a855f7;
+    }
+
+    .ms-accent-blue {
+        --accent: #477bff;
+    }
+
+    .ms-accent-green {
+        --accent: #00b99a;
+    }
+
+    .ms-accent-orange {
+        --accent: #ff9f43;
+    }
+
+    /* BUSINESS SOLUTION CARDS */
+
+    .ms-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 26px;
+    }
+
+    .ms-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 22px;
+        padding: 30px;
+        scroll-margin-top: 120px;
+        transition: .3s;
+    }
+
+    .ms-card:hover,
+    .ms-card:target {
+        border-color: var(--accent);
+        box-shadow: 0 10px 35px rgba(71,123,255,.12);
+    }
+
+    .ms-card[hidden] {
+        display: none !important;
+    }
+
+    .ms-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .ms-icon {
+        width: 65px;
+        height: 65px;
+        display: grid;
+        place-items: center;
+        background: rgba(71,123,255,.1);
+        color: var(--accent);
+        border-radius: 18px;
+        font-size: 28px;
+    }
+
+    .ms-label {
+        color: var(--accent);
+        border: 1px solid rgba(71,123,255,.3);
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 12px;
+    }
+
+    .ms-card h3 {
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    .ms-description {
+        color: var(--muted,#9cabc2);
+        line-height: 1.8;
+        margin-bottom: 22px;
+    }
+
+    .ms-subheading {
+        font-size: 15px;
+        margin: 15px 0;
+    }
+
+    .ms-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 18px;
+    }
+
+    .ms-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 10px;
+    }
+
+    .ms-list i {
+        color: #00b99a;
+        margin-top: 5px;
+    }
+
+    .ms-list a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .ms-list a:hover {
+        color: #477bff;
+        text-decoration: underline;
+    }
+
+    .ms-challenge {
+        padding: 17px;
+        border-radius: 12px;
+        background: rgba(255,159,67,.07);
+        border: 1px solid rgba(255,159,67,.2);
+        margin-bottom: 15px;
+    }
+
+    .ms-challenge strong {
+        display: block;
+        color: #ff9f43;
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    .ms-challenge p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .ms-benefit {
+        padding: 17px;
+        border-radius: 12px;
+        background: rgba(0,185,154,.07);
+        border: 1px solid rgba(0,185,154,.2);
+        margin-top: auto;
+        margin-bottom: 22px;
+    }
+
+    .ms-benefit strong {
+        display: block;
+        color: #00b99a;
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    .ms-benefit p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .ms-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .ms-reset {
+        text-align: center;
+        margin: 25px 0;
+    }
+
+    /* INTERACTIVE SOLUTION ADVISOR */
+
+    .ms-advisor {
+        margin-top: 80px;
+        padding: 35px;
+        border: 1px solid rgba(71,123,255,.3);
+        border-radius: 24px;
+        scroll-margin-top: 110px;
+        background: linear-gradient(
+            135deg,
+            rgba(71,123,255,.07),
+            rgba(168,85,247,.07)
+        );
+    }
+
+    .ms-advisor-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .ms-field {
+        margin-bottom: 20px;
+    }
+
+    .ms-field label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .ms-field select {
+        width: 100%;
+        padding: 14px;
+        background: var(--surface,#101b2e);
+        color: inherit;
+        border: 1px solid var(--border,#20334d);
+        border-radius: 10px;
+        font: inherit;
+    }
+
+    .ms-field select:focus {
+        outline: 2px solid #477bff;
+    }
+
+    .ms-result {
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 18px;
+        padding: 25px;
+        line-height: 1.8;
+    }
+
+    .ms-result h3 {
+        margin-bottom: 15px;
+    }
+
+    .ms-result p {
+        margin-bottom: 14px;
+    }
+
+    .ms-result ul {
+        padding-left: 20px;
+        margin-bottom: 18px;
+    }
+
+    .ms-result li {
+        margin-bottom: 8px;
+    }
+
+    .ms-result a {
+        color: #477bff;
+    }
+
+    .ms-result a.btn {
+        color: inherit;
+    }
+
+    .ms-plan {
+        color: #477bff;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .ms-result-note {
+        font-size: 13px;
+        color: var(--muted,#9cabc2);
+    }
+
+    /* BUSINESS PERFORMANCE METRICS */
+
+    .ms-metrics {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 20px;
+    }
+
+    .ms-metric {
+        padding: 25px;
+        text-align: center;
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 18px;
+    }
+
+    .ms-metric i {
+        font-size: 28px;
+        color: #477bff;
+        margin-bottom: 15px;
+    }
+
+    .ms-metric p {
+        color: var(--muted,#9cabc2);
+        font-size: 14px;
+        line-height: 1.7;
+        margin-top: 12px;
+    }
+
+    /* BUSINESS GROWTH WORKFLOW */
+
+    .ms-workflow {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .ms-step {
+        padding: 25px;
+        text-align: center;
+        background: var(--surface,#101b2e);
+        border: 1px solid var(--border,#20334d);
+        border-radius: 18px;
+    }
+
+    .ms-step-number {
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-weight: 700;
+        background: linear-gradient(
+            135deg,#477bff,#a855f7
+        );
+    }
+
+    .ms-step p {
+        margin-top: 12px;
+        color: var(--muted,#9cabc2);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* FINAL CALL TO ACTION */
+
+    .ms-cta {
+        text-align: center;
+        padding: 55px 25px;
+        margin-top: 70px;
+        border: 1px solid rgba(71,123,255,.3);
+        border-radius: 24px;
+        background: linear-gradient(
+            135deg,
+            rgba(71,123,255,.1),
+            rgba(168,85,247,.1)
+        );
+    }
+
+    .ms-cta h2 {
+        font-size: clamp(28px,4vw,44px);
+        margin-bottom: 18px;
+    }
+
+    .ms-cta p {
+        max-width: 700px;
+        margin: 15px auto 25px;
+        line-height: 1.8;
+    }
+
+    #business-solutions {
+        scroll-margin-top: 110px;
+    }
+
+    /* LIGHT MODE */
+
+    [data-theme="light"] .ms-card,
+    [data-theme="light"] .ms-select-btn,
+    [data-theme="light"] .ms-result,
+    [data-theme="light"] .ms-metric,
+    [data-theme="light"] .ms-step,
+    [data-theme="light"] .ms-field select {
+        background: #ffffff;
+        border-color: #dbe3f0;
+    }
+
+    [data-theme="light"] .ms-description,
+    [data-theme="light"] .ms-hero p,
+    [data-theme="light"] .ms-heading p,
+    [data-theme="light"] .ms-metric p,
+    [data-theme="light"] .ms-step p,
+    [data-theme="light"] .ms-result-note {
+        color: #52647d;
+    }
+
+    [data-theme="light"] .ms-select-btn.active {
+        background: #e8efff;
+        border-color: #477bff;
+    }
+
+    [data-theme="light"] .ms-challenge strong {
+        color: #a85a00;
+    }
+
+    [data-theme="light"] .ms-benefit strong {
+        color: #007d69;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width:1000px) {
+
+        .ms-selector {
+            grid-template-columns: repeat(3,minmax(0,1fr));
+        }
+
+        .ms-metrics,
+        .ms-workflow {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+
+    }
+
+    @media(max-width:700px) {
+
+        .ms-grid,
+        .ms-advisor-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .ms-selector {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+
+        .ms-card,
+        .ms-advisor {
+            padding: 22px;
+        }
+
+        .ms-hero {
+            padding: 55px 5% 40px;
+        }
+
+    }
+
+    @media(max-width:450px) {
+
+        .ms-metrics,
+        .ms-workflow {
+            grid-template-columns: 1fr;
+        }
+
+        .ms-card-actions {
+            flex-direction: column;
+        }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+        .ms-card,
+        .ms-select-btn {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+
+<div class="mn-solutions">
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="ms-hero">
+
+        <div class="ai-badge">
+
+            <i class="fa-solid fa-briefcase"></i>
+
+            Industry-Specific Marketing Intelligence
+
+        </div>
+
+        <h1>
+
+            Every Business Is Different.
+
+            <span class="ms-gradient">
+
+                Your Intelligence Should Be Too.
+
+            </span>
+
+        </h1>
+
+        <p>
+
+            Discover marketing intelligence solutions
+            designed around your industry, business goals,
+            customer needs and growth challenges.
+
+            Analyze performance, identify opportunities
+            and develop smarter business strategies
+            with MarketNova AI.
+
+        </p>
+
+        <div class="hero-buttons"
+             style="justify-content:center">
+
+            <a href="#business-solutions"
+               class="btn btn-primary btn-lg">
+
+                Explore Business Solutions
+
+                <i class="fa-solid fa-arrow-down"></i>
+
+            </a>
+
+            <a href="#solution-advisor"
+               class="btn btn-outline btn-lg">
+
+                <i class="fa-solid fa-robot"></i>
+
+                Find My Solution
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <div class="ms-container">
+
+        <!-- DEVELOPMENT NOTICE -->
+
+        <div class="ms-note">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <strong>Platform Development:</strong>
+
+            These solutions describe planned platform
+            capabilities. The interactive solution advisor
+            uses predefined recommendation rules,
+            not a live AI model.
+
+            Subscription prices are provisional.
+
+        </div>
+
+
+        <!-- =====================================
+             BUSINESS SOLUTION DATA
+        ====================================== -->
+
+        {% set businesses = [
+
+            {
+                "id": "ecommerce",
+                "name": "E-Commerce",
+                "icon": "cart-shopping",
+                "color": "cyan",
+                "plan": "Growth",
+                "description": "Understand online store performance, customer purchasing behavior and product demand.",
+                "challenge": "High advertising costs, abandoned carts, low conversion rates and customer retention challenges.",
+                "tools": [
+                    ("Revenue Leakage Detector", "revenue-leakage", 49),
+                    ("Customer Intelligence", "customers", 49),
+                    ("Predictive Intelligence", "predictions", 49),
+                    ("Marketing Budget Optimizer", "budget", 49),
+                    ("Smart Marketing Analytics", "analytics", 19)
+                ],
+                "benefit": "Identify sales opportunities, evaluate advertising efficiency and improve customer experiences."
+            },
+
+            {
+                "id": "agencies",
+                "name": "Marketing Agencies",
+                "icon": "bullhorn",
+                "color": "purple",
+                "plan": "Scale",
+                "description": "Organize marketing campaigns, client performance insights and reporting workflows.",
+                "challenge": "Managing multiple clients, repetitive reporting and campaign performance evaluation.",
+                "tools": [
+                    ("Intelligent Business Reports", "reports", 19),
+                    ("Competitor Intelligence", "competitors", 49),
+                    ("AI Content Studio", "content", 19),
+                    ("Smart Marketing Automation", "automation", 99),
+                    ("Marketing Budget Optimizer", "budget", 49)
+                ],
+                "benefit": "Reduce repetitive reporting work and provide more understandable client insights."
+            },
+
+            {
+                "id": "startups",
+                "name": "Startups",
+                "icon": "rocket",
+                "color": "blue",
+                "plan": "Growth",
+                "description": "Explore market opportunities, business ideas and sustainable customer acquisition strategies.",
+                "challenge": "Limited resources, uncertain demand and difficulty identifying market opportunities.",
+                "tools": [
+                    ("Business Opportunity Finder", "opportunities", 49),
+                    ("Business Growth Roadmap", "roadmap", 49),
+                    ("Competitor Intelligence", "competitors", 49),
+                    ("What-If Business Simulator", "simulator", 49),
+                    ("AI Marketing Advisor", "ai-assistant", 19)
+                ],
+                "benefit": "Evaluate business ideas and prioritize marketing experiments before committing resources."
+            },
+
+            {
+                "id": "businesses",
+                "name": "Small Businesses",
+                "icon": "store",
+                "color": "green",
+                "plan": "Starter",
+                "description": "Make marketing analytics and business education more accessible without unnecessary complexity.",
+                "challenge": "Limited marketing budgets, technical knowledge and time for research.",
+                "tools": [
+                    ("Smart Marketing Analytics", "analytics", 19),
+                    ("SEO Intelligence", "seo", 19),
+                    ("AI Marketing Advisor", "ai-assistant", 19),
+                    ("AI Content Studio", "content", 19),
+                    ("MarketNova AI Academy", "academy", 0)
+                ],
+                "benefit": "Understand essential marketing metrics and develop practical business improvement strategies."
+            },
+
+            {
+                "id": "enterprise",
+                "name": "Enterprise",
+                "icon": "building",
+                "color": "orange",
+                "plan": "Scale",
+                "description": "Explore advanced marketing intelligence workflows for larger organizations and professional teams.",
+                "challenge": "Complex datasets, multiple teams and inconsistent performance reporting.",
+                "tools": [
+                    ("Predictive Intelligence", "predictions", 49),
+                    ("Marketing Risk Detector", "risk", 49),
+                    ("Business Health Score", "health-score", 49),
+                    ("Smart Marketing Automation", "automation", 99),
+                    ("Intelligent Business Reports", "reports", 19)
+                ],
+                "benefit": "Support consistent reporting, coordinated decisions and structured performance analysis."
+            },
+
+            {
+                "id": "creators",
+                "name": "Content Creators",
+                "icon": "video",
+                "color": "purple",
+                "plan": "Starter",
+                "description": "Understand audience engagement and develop informed content marketing strategies.",
+                "challenge": "Inconsistent engagement, content planning and understanding audience preferences.",
+                "tools": [
+                    ("AI Content Studio", "content", 19),
+                    ("Smart Marketing Analytics", "analytics", 19),
+                    ("AI Marketing Advisor", "ai-assistant", 19),
+                    ("SEO Intelligence", "seo", 19),
+                    ("MarketNova AI Academy", "academy", 0)
+                ],
+                "benefit": "Plan relevant content, understand performance and explore audience growth strategies."
+            }
+
+        ] %}
+
+
+        <!-- =====================================
+             BUSINESS TYPE SELECTOR
+        ====================================== -->
+
+        <section id="business-solutions">
+
+            <div class="ms-heading">
+
+                <h2>
+
+                    Choose Your
+
+                    <span class="ms-gradient">
+
+                        Business Type
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Select an industry to explore its
+                    recommended marketing intelligence tools.
+
+                </p>
+
+            </div>
+
+
+            <div class="ms-selector">
+
+                {% for business in businesses %}
+
+                <button type="button"
+                        class="ms-select-btn"
+                        data-business="{{ business.id }}"
+                        aria-pressed="false">
+
+                    <i class="fa-solid fa-{{ business.icon }}"></i>
+
+                    {{ business.name }}
+
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="ms-reset">
+
+                <button type="button"
+                        id="msShowAll"
+                        class="btn btn-outline">
+
+                    <i class="fa-solid fa-table-cells-large"></i>
+
+                    Show All Solutions
+
+                </button>
+
+                <p id="msCount"
+                   aria-live="polite"
+                   style="margin-top:15px">
+
+                    Showing all 6 business solutions
+
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 BUSINESS SOLUTION CARDS
+            ================================== -->
+
+            <div class="ms-grid">
+
+                {% for business in businesses %}
+
+                <article class="ms-card ms-accent-{{ business.color }}"
+                         id="{{ business.id }}">
+
+                    <div class="ms-card-top">
+
+                        <div class="ms-icon">
+
+                            <i class="fa-solid fa-{{ business.icon }}"></i>
+
+                        </div>
+
+                        <span class="ms-label">
+
+                            Suggested: {{ business.plan }}
+
+                        </span>
+
+                    </div>
+
+
+                    <h3>{{ business.name }}</h3>
+
+                    <p class="ms-description">
+
+                        {{ business.description }}
+
+                    </p>
+
+
+                    <div class="ms-challenge">
+
+                        <strong>
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            Common Business Challenges
+
+                        </strong>
+
+                        <p>{{ business.challenge }}</p>
+
+                    </div>
+
+
+                    <h4 class="ms-subheading">
+
+                        Recommended Intelligence Tools
+
+                    </h4>
+
+
+                    <ul class="ms-list">
+
+                        {% for name, anchor, price in business.tools %}
+
+                        <li>
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <a href="/features#{{ anchor }}">
+
+                                {{ name }}
+
+                            </a>
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+
+                    <div class="ms-benefit">
+
+                        <strong>
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+
+                            Potential Business Value
+
+                        </strong>
+
+                        <p>{{ business.benefit }}</p>
+
+                    </div>
+
+
+                    <div class="ms-card-actions">
+
+                        <a href="/pricing"
+                           class="btn btn-primary">
+
+                            Compare Plans
+
+                        </a>
+
+                        <button type="button"
+                                class="btn btn-outline ms-advisor-btn"
+                                data-business="{{ business.id }}">
+
+                            Get Recommendation
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INTERACTIVE SOLUTION ADVISOR
+        ====================================== -->
+
+        <section class="ms-advisor"
+                 id="solution-advisor">
+
+            <div class="ms-heading">
+
+                <div class="ai-badge">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    Interactive Solution Advisor
+
+                </div>
+
+                <h2 style="margin-top:20px">
+
+                    Find Your
+
+                    <span class="ms-gradient">
+
+                        Marketing Solution
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Tell us about your business and receive
+                    a personalized rule-based recommendation.
+
+                </p>
+
+            </div>
+
+
+            <div class="ms-advisor-grid">
+
+                <form id="msAdvisorForm">
+
+                    <!-- BUSINESS TYPE -->
+
+                    <div class="ms-field">
+
+                        <label for="msBusiness">
+
+                            Business Type
+
+                        </label>
+
+                        <select id="msBusiness" required>
+
+                            <option value="">
+
+                                Select your business
+
+                            </option>
+
+                            {% for business in businesses %}
+
+                            <option value="{{ business.id }}">
+
+                                {{ business.name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BUSINESS GOAL -->
+
+                    <div class="ms-field">
+
+                        <label for="msGoal">
+
+                            Primary Business Goal
+
+                        </label>
+
+                        <select id="msGoal" required>
+
+                            <option value="">
+
+                                Select your goal
+
+                            </option>
+
+                            <option value="sales">
+
+                                Increase Sales
+
+                            </option>
+
+                            <option value="customers">
+
+                                Acquire More Customers
+
+                            </option>
+
+                            <option value="cost">
+
+                                Reduce Marketing Costs
+
+                            </option>
+
+                            <option value="content">
+
+                                Improve Content Performance
+
+                            </option>
+
+                            <option value="competition">
+
+                                Understand Competitors
+
+                            </option>
+
+                            <option value="automation">
+
+                                Automate Marketing Work
+
+                            </option>
+
+                            <option value="learning">
+
+                                Learn Marketing Intelligence
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MONTHLY SOFTWARE BUDGET -->
+
+                    <div class="ms-field">
+
+                        <label for="msBudget">
+
+                            Monthly Software Budget (USD)
+
+                        </label>
+
+                        <select id="msBudget" required>
+
+                            <option value="">
+
+                                Select your budget
+
+                            </option>
+
+                            <option value="0">
+
+                                Less than $19
+
+                            </option>
+
+                            <option value="19">
+
+                                $19 - $48
+
+                            </option>
+
+                            <option value="49">
+
+                                $49 - $98
+
+                            </option>
+
+                            <option value="99">
+
+                                $99 or more
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg"
+                            style="width:100%">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Generate Recommendation
+
+                    </button>
+
+
+                    <button type="reset"
+                            class="btn btn-outline"
+                            style="width:100%;margin-top:12px">
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Reset Advisor
+
+                    </button>
+
+                </form>
+
+
+                <!-- RECOMMENDATION OUTPUT -->
+
+                <div class="ms-result"
+                     id="msResult"
+                     aria-live="polite">
+
+                    <i class="fa-solid fa-lightbulb"
+                       style="font-size:35px;color:#477bff">
+
+                    </i>
+
+                    <h3 style="margin-top:18px">
+
+                        Your Personalized Recommendation
+
+                    </h3>
+
+                    <p>
+
+                        Select your business type, primary
+                        goal and monthly software budget.
+
+                    </p>
+
+                    <p>
+
+                        Your suggested subscription,
+                        recommended intelligence tools
+                        and marketing action plan
+                        will appear here.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             BUSINESS PERFORMANCE METRICS
+        ====================================== -->
+
+        <section style="margin-top:80px">
+
+            <div class="ms-heading">
+
+                <h2>
+
+                    Focus on
+
+                    <span class="ms-gradient">
+
+                        Measurable Results
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Important metrics businesses can use
+                    to evaluate marketing performance.
+
+                </p>
+
+            </div>
+
+
+            <div class="ms-metrics">
+
+                <article class="ms-metric">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h3>Revenue Growth</h3>
+
+                    <p>
+
+                        Compare revenue performance
+                        across different time periods.
+
+                    </p>
+
+                </article>
+
+
+                <article class="ms-metric">
+
+                    <i class="fa-solid fa-bullseye"></i>
+
+                    <h3>Conversion Rate</h3>
+
+                    <p>
+
+                        Measure the percentage of visitors
+                        completing a desired action.
+
+                    </p>
+
+                </article>
+
+
+                <article class="ms-metric">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h3>Acquisition Cost</h3>
+
+                    <p>
+
+                        Understand the average cost
+                        of acquiring a new customer.
+
+                    </p>
+
+                </article>
+
+
+                <article class="ms-metric">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <h3>Customer Retention</h3>
+
+                    <p>
+
+                        Evaluate how effectively your
+                        business retains existing customers.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             BUSINESS GROWTH WORKFLOW
+        ====================================== -->
+
+        <section style="margin-top:80px">
+
+            <div class="ms-heading">
+
+                <h2>
+
+                    Your Intelligent
+
+                    <span class="ms-gradient">
+
+                        Growth Journey
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    A structured approach to making
+                    better marketing decisions.
+
+                </p>
+
+            </div>
+
+
+            <div class="ms-workflow">
+
+                <article class="ms-step">
+
+                    <div class="ms-step-number">
+
+                        01
+
+                    </div>
+
+                    <h3>Define Your Goals</h3>
+
+                    <p>
+
+                        Identify your business objectives,
+                        target customers and challenges.
+
+                    </p>
+
+                </article>
+
+
+                <article class="ms-step">
+
+                    <div class="ms-step-number">
+
+                        02
+
+                    </div>
+
+                    <h3>Analyze Performance</h3>
+
+                    <p>
+
+                        Review marketing data and
+                        identify areas for improvement.
+
+                    </p>
+
+                </article>
+
+
+                <article class="ms-step">
+
+                    <div class="ms-step-number">
+
+                        03
+
+                    </div>
+
+                    <h3>Build Your Strategy</h3>
+
+                    <p>
+
+                        Develop practical marketing
+                        experiments and action plans.
+
+                    </p>
+
+                </article>
+
+
+                <article class="ms-step">
+
+                    <div class="ms-step-number">
+
+                        04
+
+                    </div>
+
+                    <h3>Measure and Optimize</h3>
+
+                    <p>
+
+                        Monitor results and improve
+                        your strategy using evidence.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FINAL CALL TO ACTION
+        ====================================== -->
+
+        <section class="ms-cta">
+
+            <h2>
+
+                Your Business.
+
+                <span class="ms-gradient">
+
+                    Your Growth Strategy.
+
+                </span>
+
+            </h2>
+
+            <p>
+
+                Explore the intelligence tools and proposed
+                subscription plans designed around your
+                business objectives.
+
+                Build your knowledge and make more
+                informed marketing decisions.
+
+            </p>
+
+            <div class="hero-buttons"
+                 style="justify-content:center">
+
+                <a href="/pricing"
+                   class="btn btn-primary btn-lg">
+
+                    Explore Pricing
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <a href="/register"
+                   class="btn btn-outline btn-lg">
+
+                    Create Account
+
+                </a>
+
+                <a href="/features"
+                   class="btn btn-outline btn-lg">
+
+                    Explore Features
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     BUSINESS SOLUTION DATA
+========================================== -->
+
+<script type="application/json" id="msBusinessData">
+    {{ businesses | tojson }}
+</script>
+
+
+<!-- =========================================
+     BUSINESS SOLUTION INTERACTION ENGINE
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const businesses = JSON.parse(
+        document.getElementById(
+            "msBusinessData"
+        ).textContent
+    );
+
+    const cards = document.querySelectorAll(
+        ".ms-card"
+    );
+
+    const buttons = document.querySelectorAll(
+        ".ms-select-btn"
+    );
+
+    const count = document.getElementById(
+        "msCount"
+    );
+
+    const businessInput = document.getElementById(
+        "msBusiness"
+    );
+
+    const goalInput = document.getElementById(
+        "msGoal"
+    );
+
+    const budgetInput = document.getElementById(
+        "msBudget"
+    );
+
+    const form = document.getElementById(
+        "msAdvisorForm"
+    );
+
+    const result = document.getElementById(
+        "msResult"
+    );
+
+    const initialResult = result.innerHTML;
+
+
+    /* =====================================
+       BUSINESS CATEGORY FILTER
+    ====================================== */
+
+    function showBusiness(id) {
+
+        let visible = 0;
+
+        cards.forEach(function(card) {
+
+            const match =
+                id === "all" || card.id === id;
+
+            card.hidden = !match;
+
+            if (match) {
+
+                visible++;
+
+            }
+
+        });
+
+        buttons.forEach(function(button) {
+
+            const active =
+                button.dataset.business === id;
+
+            button.classList.toggle(
+                "active", active
+            );
+
+            button.setAttribute(
+                "aria-pressed", String(active)
+            );
+
+        });
+
+        count.textContent =
+            "Showing " + visible + " of " +
+            cards.length + " business solutions";
+
+    }
+
+
+    buttons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            showBusiness(
+                button.dataset.business
+            );
+
+        });
+
+    });
+
+
+    document.getElementById("msShowAll")
+        .addEventListener("click", function() {
+
+            showBusiness("all");
+
+        });
+
+
+    /* =====================================
+       OPEN BUSINESS RECOMMENDATION ADVISOR
+    ====================================== */
+
+    document.querySelectorAll(".ms-advisor-btn")
+        .forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                businessInput.value =
+                    button.dataset.business;
+
+                document.getElementById(
+                    "solution-advisor"
+                ).scrollIntoView({
+
+                    behavior: "auto",
+
+                    block: "start"
+
+                });
+
+                goalInput.focus({
+
+                    preventScroll: true
+
+                });
+
+            });
+
+        });
+
+
+    /* =====================================
+       BUSINESS GOAL RECOMMENDATION RULES
+    ====================================== */
+
+    const goals = {
+
+        sales: {
+
+            plan: 49,
+
+            actions: [
+
+                "Review your conversion funnel.",
+
+                "Identify underperforming products or campaigns.",
+
+                "Compare revenue and acquisition costs.",
+
+                "Test one improvement and measure its results."
+
+            ]
+
+        },
+
+        customers: {
+
+            plan: 49,
+
+            actions: [
+
+                "Identify your target customer segments.",
+
+                "Compare customer acquisition channels.",
+
+                "Test relevant marketing campaigns.",
+
+                "Monitor customer acquisition costs."
+
+            ]
+
+        },
+
+        cost: {
+
+            plan: 49,
+
+            actions: [
+
+                "Review your campaign spending.",
+
+                "Compare cost per acquisition.",
+
+                "Evaluate budget allocation scenarios.",
+
+                "Investigate inefficient marketing channels."
+
+            ]
+
+        },
+
+        content: {
+
+            plan: 19,
+
+            actions: [
+
+                "Create a structured content calendar.",
+
+                "Review audience engagement.",
+
+                "Test different content formats.",
+
+                "Measure content performance regularly."
+
+            ]
+
+        },
+
+        competition: {
+
+            plan: 49,
+
+            actions: [
+
+                "Research public competitor information.",
+
+                "Compare pricing and market positioning.",
+
+                "Identify potential market gaps.",
+
+                "Develop a differentiated marketing strategy."
+
+            ]
+
+        },
+
+        automation: {
+
+            plan: 99,
+
+            actions: [
+
+                "Identify repetitive marketing tasks.",
+
+                "Define reporting and notification workflows.",
+
+                "Review integration requirements.",
+
+                "Test workflows before enabling automation."
+
+            ]
+
+        },
+
+        learning: {
+
+            plan: 0,
+
+            actions: [
+
+                "Learn essential marketing metrics.",
+
+                "Practice with demonstration datasets.",
+
+                "Study practical marketing strategies.",
+
+                "Apply your knowledge to a small project."
+
+            ]
+
+        }
+
+    };
+
+
+    /* =====================================
+       INDUSTRY-SPECIFIC STRATEGIES
+    ====================================== */
+
+    const industryActions = {
+
+        ecommerce:
+            "Review product conversion rates and cart abandonment.",
+
+        agencies:
+            "Create consistent performance reports for each client.",
+
+        startups:
+            "Validate customer demand before increasing marketing spending.",
+
+        businesses:
+            "Focus on affordable customer acquisition and retention strategies.",
+
+        enterprise:
+            "Define consistent marketing metrics across teams.",
+
+        creators:
+            "Compare audience engagement across content formats."
+
+    };
+
+
+    /* =====================================
+       SUBSCRIPTION PLAN CONFIGURATION
+    ====================================== */
+
+    const plans = {
+
+        0: "Free",
+
+        19: "Starter",
+
+        49: "Growth",
+
+        99: "Scale"
+
+    };
+
+
+    const planPrices = {
+
+        Free: 0,
+
+        Starter: 19,
+
+        Growth: 49,
+
+        Scale: 99
+
+    };
+
+
+    /* =====================================
+       SAFE RESULT GENERATION
+    ====================================== */
+
+    function addText(tag, text, className) {
+
+        const element = document.createElement(tag);
+
+        element.textContent = text;
+
+        if (className) {
+
+            element.className = className;
+
+        }
+
+        result.appendChild(element);
+
+        return element;
+
+    }
+
+
+    function addActionList(actions) {
+
+        const list = document.createElement("ul");
+
+        actions.forEach(function(action) {
+
+            const item = document.createElement("li");
+
+            item.textContent = action;
+
+            list.appendChild(item);
+
+        });
+
+        result.appendChild(list);
+
+    }
+
+
+    function addToolList(tools) {
+
+        const list = document.createElement("ul");
+
+        tools.forEach(function(tool) {
+
+            const item = document.createElement("li");
+
+            const link = document.createElement("a");
+
+            link.textContent = tool[0];
+
+            link.href = "/features#" + tool[1];
+
+            item.appendChild(link);
+
+            list.appendChild(item);
+
+        });
+
+        result.appendChild(list);
+
+    }
+
+
+    /* =====================================
+       GENERATE BUSINESS RECOMMENDATION
+    ====================================== */
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const business = businesses.find(function(item) {
+
+            return item.id === businessInput.value;
+
+        });
+
+        const goal = goals[goalInput.value];
+
+        const budget = Number(budgetInput.value);
+
+        if (
+            !business ||
+            !goal ||
+            budgetInput.value === "" ||
+            ![0,19,49,99].includes(budget)
+        ) {
+
+            return;
+
+        }
+
+
+        const idealPrice = goal.plan === 0
+            ? 0
+            : Math.max(
+                planPrices[business.plan],
+                goal.plan
+            );
+
+
+        const recommendedPrice = Math.min(
+
+            idealPrice,
+
+            budget
+
+        );
+
+
+        result.replaceChildren();
+
+
+        addText(
+
+            "h3",
+
+            business.name + " Recommendation"
+
+        );
+
+
+        addText(
+
+            "p",
+
+            "Suggested subscription:"
+
+        );
+
+
+        addText(
+
+            "p",
+
+            plans[recommendedPrice] +
+            " — $" + recommendedPrice + "/month",
+
+            "ms-plan"
+
+        );
+
+
+        /* BUDGET COMPATIBILITY CHECK */
+
+        if (recommendedPrice < idealPrice) {
+
+            addText(
+
+                "p",
+
+                "Your selected budget is below the ideal " +
+                plans[idealPrice] +
+                " plan. Some advanced tools may not be " +
+                "included in your suggested subscription."
+
+            );
+
+        }
+
+
+        /* PERSONALIZED BUSINESS STRATEGY */
+
+        addText(
+
+            "h4",
+
+            "Industry-Specific Strategy"
+
+        );
+
+        addText(
+
+            "p",
+
+            industryActions[business.id]
+
+        );
+
+
+        /* MARKETING ACTION PLAN */
+
+        addText(
+
+            "h4",
+
+            "Suggested Marketing Action Plan"
+
+        );
+
+        addActionList(goal.actions);
+
+
+        /* BUDGET-COMPATIBLE INTELLIGENCE TOOLS */
+
+        addText(
+
+            "h4",
+
+            "Recommended Intelligence Tools"
+
+        );
+
+
+        const availableTools = business.tools.filter(
+            function(tool) {
+
+                return tool[2] <= recommendedPrice;
+
+            }
+        );
+
+
+        if (availableTools.length > 0) {
+
+            addToolList(availableTools);
+
+        } else {
+
+            addToolList([
+
+                ["MarketNova AI Academy", "academy", 0]
+
+            ]);
+
+        }
+
+
+        /* TRANSPARENT RECOMMENDATION NOTICE */
+
+        addText(
+
+            "p",
+
+            "This recommendation is rule-based and uses " +
+            "proposed subscription plans. The listed tools " +
+            "are planned capabilities, not active services. " +
+            "Business results are not guaranteed.",
+
+            "ms-result-note"
+
+        );
+
+
+        /* SUBSCRIPTION LINK */
+
+        const link = document.createElement("a");
+
+        link.href = "/pricing";
+
+        link.className = "btn btn-primary";
+
+        link.textContent = "Compare Subscription Plans";
+
+        result.appendChild(link);
+
+    });
+
+
+    /* =====================================
+       RESET RECOMMENDATION ADVISOR
+    ====================================== */
+
+    form.addEventListener("reset", function() {
+
+        result.innerHTML = initialResult;
+
+    });
+
+
+    /* =====================================
+       HOMEPAGE AND NAVIGATION ANCHOR LINKS
+    ====================================== */
+
+    function handleHash() {
+
+        const id = window.location.hash.slice(1);
+
+        if (!id) {
+
+            return;
+
+        }
+
+        const target = document.getElementById(id);
+
+        if (!target) {
+
+            return;
+
+        }
+
+        if (target.classList.contains("ms-card")) {
+
+            showBusiness("all");
+
+        }
+
+        target.scrollIntoView({
+
+            behavior: "auto",
+
+            block: "start"
+
+        });
+
+    }
+
+
+    window.addEventListener(
+
+        "hashchange",
+
+        handleHash
+
+    );
+
+
+    showBusiness("all");
+
+    handleHash();
+
+});
+
+</script>
+
+{% endblock %}

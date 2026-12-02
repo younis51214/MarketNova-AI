@@ -1,0 +1,617 @@
+
+/* ==========================================
+   MARKETNOVA AI
+   RESPONSIVE DESIGN AND THEME SYSTEM
+========================================== */
+
+
+/* ==========================================
+   LIGHT THEME VARIABLES
+========================================== */
+
+html[data-theme="light"] {
+
+    color-scheme: light;
+
+    --background: #f1f5f9;
+    --sidebar: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #eaf1f8;
+    --input-background: #f8fafc;
+
+    --primary: #0e7490;
+    --primary-dark: #0891b2;
+    --secondary: #7c3aed;
+
+    --success: #15803d;
+    --warning: #a16207;
+    --danger: #b91c1c;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --border: #dbe3ed;
+
+    --shadow: 0 8px 30px rgba(
+        15, 23, 42, 0.06
+    );
+
+}
+
+
+/* ==========================================
+   LIGHT THEME IMPROVEMENTS
+========================================== */
+
+html[data-theme="light"] .analyzer-main {
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            rgba(99, 102, 241, 0.06),
+            transparent 45%
+        ),
+
+        var(--background);
+
+}
+
+html[data-theme="light"] .drop-zone {
+
+    background: linear-gradient(
+
+        135deg,
+
+        rgba(6, 182, 212, 0.06),
+
+        rgba(139, 92, 246, 0.04)
+
+    );
+
+}
+
+html[data-theme="light"] .global-message.error {
+
+    color: #b91c1c;
+
+}
+
+html[data-theme="light"] .metric-card {
+
+    background: var(--surface);
+
+}
+
+html[data-theme="light"] * {
+
+    scrollbar-color: #cbd5e1 transparent;
+
+}
+
+html[data-theme="light"]
+::-webkit-scrollbar-thumb {
+
+    background: #cbd5e1;
+
+}
+
+
+/* ==========================================
+   SMOOTH THEME TRANSITIONS
+========================================== */
+
+body,
+.analyzer-main,
+.analyzer-sidebar,
+.panel,
+.metric-card,
+.chart-card,
+.storage-card,
+.analysis-tabs,
+.navigation-link,
+.form-group input,
+.form-group select,
+.secondary-button,
+.insight-card,
+.export-card {
+
+    transition:
+
+        background-color 180ms ease,
+
+        color 180ms ease,
+
+        border-color 180ms ease,
+
+        box-shadow 180ms ease,
+
+        transform 180ms ease;
+
+}
+
+
+/* ==========================================
+   SIDEBAR OVERLAY
+========================================== */
+
+.sidebar-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+
+    z-index: 99;
+
+}
+
+
+/* ==========================================
+   LARGE DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1600px) {
+
+    :root {
+
+        --sidebar-width: 280px;
+
+    }
+
+    .analyzer-main {
+
+        padding-left: 42px;
+
+        padding-right: 42px;
+
+    }
+
+    .metrics-grid {
+
+        grid-template-columns: repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    }
+
+}
+
+
+/* ==========================================
+   STANDARD LAPTOP SCREENS
+========================================== */
+
+@media (min-width: 901px)
+and (max-width: 1200px) {
+
+    :root {
+
+        --sidebar-width: 235px;
+
+    }
+
+    .analyzer-sidebar {
+
+        padding: 22px 14px;
+
+    }
+
+    .brand-text strong {
+
+        font-size: 17px;
+
+    }
+
+    .brand img {
+
+        width: 38px;
+
+        height: 38px;
+
+    }
+
+    .analyzer-main {
+
+        padding-left: 20px;
+
+        padding-right: 20px;
+
+    }
+
+    .metric-card {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET AND MOBILE SIDEBAR
+========================================== */
+
+@media (max-width: 900px) {
+
+    :root {
+
+        --sidebar-width: 265px;
+
+    }
+
+    .analyzer-sidebar {
+
+        position: fixed;
+
+        top: 0;
+
+        bottom: 0;
+
+        left: 0;
+
+        width: min(
+            var(--sidebar-width),
+            85vw
+        );
+
+        height: 100dvh;
+
+        border-right: 1px solid var(--border);
+
+        border-bottom: none;
+
+        transform: translateX(-105%);
+
+        visibility: hidden;
+
+        transition:
+
+            transform 250ms ease,
+
+            visibility 250ms ease;
+
+        box-shadow: var(--shadow);
+
+    }
+
+    body.sidebar-open .analyzer-sidebar {
+
+        transform: translateX(0);
+
+        visibility: visible;
+
+    }
+
+    body.sidebar-open .sidebar-overlay {
+
+        display: block;
+
+    }
+
+    body.sidebar-open {
+
+        overflow: hidden;
+
+    }
+
+    .analyzer-main {
+
+        margin-left: 0;
+
+        padding-left: 22px;
+
+        padding-right: 22px;
+
+    }
+
+    #sidebarToggle {
+
+        display: grid;
+
+    }
+
+    .analyzer-header {
+
+        min-height: 72px;
+
+    }
+
+    .storage-card {
+
+        margin-top: auto;
+
+    }
+
+    .charts-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE PHONE SCREENS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .analyzer-main {
+
+        padding-left: 14px;
+
+        padding-right: 14px;
+
+    }
+
+    .analyzer-header {
+
+        min-height: 66px;
+
+        gap: 8px;
+
+    }
+
+    .header-left {
+
+        gap: 10px;
+
+    }
+
+    .breadcrumbs {
+
+        display: none;
+
+    }
+
+    .header-actions {
+
+        gap: 8px;
+
+    }
+
+    .page-introduction {
+
+        padding-top: 25px;
+
+        padding-bottom: 20px;
+
+    }
+
+    .page-introduction h1 {
+
+        font-size: 27px;
+
+    }
+
+    .page-introduction p {
+
+        font-size: 13px;
+
+    }
+
+    .page-introduction > button {
+
+        width: 100%;
+
+    }
+
+    .panel {
+
+        padding: 16px;
+
+        border-radius: 12px;
+
+    }
+
+    .drop-zone {
+
+        min-height: 230px;
+
+        padding: 22px 12px;
+
+    }
+
+    .drop-zone h3 {
+
+        font-size: 16px;
+
+    }
+
+    .upload-icon {
+
+        width: 60px;
+
+        height: 60px;
+
+    }
+
+    .upload-icon svg {
+
+        width: 36px;
+
+        height: 36px;
+
+    }
+
+    .form-grid,
+    .cleaning-options,
+    .export-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .metrics-grid {
+
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+        gap: 10px;
+
+    }
+
+    .metric-card {
+
+        padding: 14px;
+
+        min-height: 120px;
+
+        border-radius: 12px;
+
+    }
+
+    .metric-card strong {
+
+        font-size: 24px;
+
+    }
+
+    .metric-card span {
+
+        font-size: 11px;
+
+    }
+
+    .metric-card small {
+
+        font-size: 10px;
+
+    }
+
+    .upload-actions {
+
+        width: 100%;
+
+    }
+
+    .upload-actions button {
+
+        width: 100%;
+
+    }
+
+    .dataset-heading h2 {
+
+        font-size: 22px;
+
+    }
+
+    .dataset-heading button {
+
+        width: 100%;
+
+    }
+
+    .analysis-tabs {
+
+        gap: 4px;
+
+        padding: 5px;
+
+    }
+
+    .tab-button {
+
+        padding: 10px 12px;
+
+    }
+
+    .chart-card {
+
+        padding: 10px;
+
+    }
+
+    .chart-container {
+
+        min-height: 300px;
+
+    }
+
+    th,
+    td {
+
+        padding: 11px 12px;
+
+    }
+
+    .selected-file-card {
+
+        flex-wrap: wrap;
+
+    }
+
+    .analyzer-footer {
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .metrics-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .page-introduction h1 {
+
+        font-size: 23px;
+
+    }
+
+    .panel {
+
+        padding: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   END OF RESPONSIVE DESIGN SYSTEM
+========================================== */

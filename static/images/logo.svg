@@ -1,0 +1,24 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90">
+    <defs>
+        <linearGradient id="novaGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00d9ff"/>
+            <stop offset="50%" stop-color="#477bff"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+        </linearGradient>
+    </defs>
+    <path d="M12 72 L25 23 L45 44 L65 23 L78 72"
+          fill="none"
+          stroke="url(#novaGradient)"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+    <path d="M75 3 L79 13 L89 17 L79 21 L75 31 L71 21 L61 17 L71 13 Z"
+          fill="#00d9ff"/>
+    <path d="M31 65 L45 53 L59 65"
+          fill="none"
+          stroke="url(#novaGradient)"
+          stroke-width="4"
+          stroke-linecap="round"
+          opacity="0.7"/>
+</svg>

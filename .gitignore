@@ -1,0 +1,37 @@
+venv/
+__pycache__/
+.env
+instance/
+*.db
+*.pyc
+.vscode/
+# Private configuration
+.env
+.env.*
+!.env.example
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+backups/
+
+# Dependencies
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Development files
+.vscode/
+*.log
+captcha_test.png
+platform_audit_result.txt
+security_audit_results.txt
+renewal_backend.txt
+renewal_integration_source.txt
+

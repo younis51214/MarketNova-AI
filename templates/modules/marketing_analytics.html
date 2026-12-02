@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>Smart Marketing Analytics | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/plotly.min.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/marketing_analytics.js') }}">
+    </script>
+
+
+<!-- MARKETNOVA_DATASET_CONNECTOR_ASSETS_V1 -->
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/dataset_connector.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/dataset_connector.js') }}">
+</script>
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a href="/" class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.svg') }}"
+                 alt="MarketNova AI">
+
+            <div>
+                <strong>MarketNova AI</strong>
+                <small>Intelligence Beyond Data</small>
+            </div>
+
+        </a>
+
+        <nav>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/dataset-analyzer">Datasets</a>
+
+            <a href="/usage-limits">Usage & Limits</a>
+
+            <a href="/my-subscription">Subscription</a>
+
+            <a href="/profile">Profile</a>
+
+        </nav>
+
+    </header>
+
+    <main class="workspace">
+
+        <section class="hero">
+
+            <span class="eyebrow">
+                MARKETNOVA INTELLIGENCE
+            </span>
+
+            <h1>Smart Marketing Analytics</h1>
+
+            <p>
+                Transform marketing data into measurable
+                performance insights and actionable recommendations.
+            </p>
+
+            <span id="engineStatus"
+                  class="status"
+                  role="status">
+                Checking intelligence engine...
+            </span>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Marketing Data</h2>
+
+                    <p>
+                        Enter figures from the same reporting
+                        period and currency.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="sampleButton"
+                        class="secondary">
+                    Load Sample Data
+                </button>
+
+            </div>
+
+            <form id="analyticsForm">
+
+                <div class="input-grid">
+
+                    <label>
+
+                        Total Revenue
+
+                        <input type="number"
+                               name="revenue"
+                               min="0"
+                               max="1000000000000"
+                               step="0.01"
+                               placeholder="25000">
+
+                    </label>
+
+                    <label>
+
+                        Marketing Spend
+
+                        <input type="number"
+                               name="marketing_spend"
+                               min="0"
+                               max="1000000000000"
+                               step="0.01"
+                               placeholder="5000">
+
+                    </label>
+
+                    <label>
+
+                        Impressions
+
+                        <input type="number"
+                               name="impressions"
+                               min="0"
+                               max="1000000000000"
+                               step="1"
+                               placeholder="100000">
+
+                    </label>
+
+                    <label>
+
+                        Clicks
+
+                        <input type="number"
+                               name="clicks"
+                               min="0"
+                               max="1000000000000"
+                               step="1"
+                               placeholder="4500">
+
+                    </label>
+
+                    <label>
+
+                        Conversions
+
+                        <input type="number"
+                               name="conversions"
+                               min="0"
+                               max="1000000000000"
+                               step="1"
+                               placeholder="350">
+
+                    </label>
+
+                    <label>
+
+                        Acquired Customers
+
+                        <input type="number"
+                               name="customers"
+                               min="0"
+                               max="1000000000000"
+                               step="1"
+                               placeholder="300">
+
+                    </label>
+
+                </div>
+
+                <div class="actions">
+
+                    <button type="submit"
+                            id="analyzeButton"
+                            class="primary">
+
+                        Generate Intelligence
+
+                    </button>
+
+                    <button type="reset"
+                            class="secondary">
+
+                        Clear Data
+
+                    </button>
+
+                </div>
+
+                <small class="muted">
+                    Each analysis uses one daily analysis allowance.
+                    Monetary results use your input currency.
+                </small>
+
+            </form>
+
+        </section>
+
+        <div id="message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <section id="results" hidden>
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Performance Overview</h2>
+
+                    <p id="analysisTime"></p>
+
+                </div>
+
+            </div>
+
+            <div id="metricsGrid"
+                 class="metrics-grid">
+            </div>
+
+            <div class="analysis-grid">
+
+                <article class="panel">
+
+                    <h2>Marketing Health Score</h2>
+
+                    <div id="healthGauge"
+                         class="health-gauge">
+
+                        <strong id="healthScore">--</strong>
+
+                        <small>OUT OF 100</small>
+
+                    </div>
+
+                    <h3 id="healthStatus"
+                        class="center">
+                    </h3>
+
+                    <p id="healthCoverage"
+                       class="center muted">
+                    </p>
+
+                    <div id="healthComponents"></div>
+
+                </article>
+
+                <article class="panel">
+
+                    <h2>Financial Performance</h2>
+
+                    <div id="performanceChart"
+                         class="chart">
+                    </div>
+
+                </article>
+
+            </div>
+
+            <section class="panel">
+
+                <h2>Intelligent Recommendations</h2>
+
+                <p class="muted">
+                    Rule-based recommendations generated
+                    from your marketing metrics.
+                </p>
+
+                <div id="recommendations"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Analysis Notes</h2>
+
+                <ul id="limitations"></ul>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        MarketNova AI — Intelligence Beyond Data
+
+    </footer>
+
+</body>
+
+</html>

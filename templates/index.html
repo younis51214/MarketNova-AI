@@ -1,0 +1,940 @@
+{# MARKETNOVA_NAVIGATION_REPAIR_V1 #}
+
+{% extends "base.html" %}
+
+{% block title %}
+MarketNova AI | Intelligence Beyond Data
+{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================
+     PREMIUM HERO SECTION
+=========================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="ai-badge">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            Next-Generation Marketing Intelligence
+        </div>
+
+        <h1>
+            Turn Marketing Data Into
+            <span>Predictable Growth.</span>
+        </h1>
+
+        <h2>
+            Analyze. Predict. Optimize. Grow.
+        </h2>
+
+        <p>
+            Transform complex marketing data into actionable
+            insights. Discover business opportunities, understand
+            your customers, optimize campaigns and make smarter
+            decisions with MarketNova AI.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ '/intelligence-tools' if current_user.is_authenticated else '/register' }}"
+           class="btn btn-primary btn-lg">
+                {{ 'Explore Intelligence Tools' if current_user.is_authenticated else 'Get Started Free' }}
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="/dashboard" class="btn btn-outline btn-lg">
+                <i class="fa-solid fa-chart-line"></i>
+                {{ 'Open Dashboard' if current_user.is_authenticated else 'Explore Dashboard' }}
+            </a>
+
+        </div>
+
+        <div class="hero-benefits">
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Intelligent Analytics
+            </span>
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Predictive Insights
+            </span>
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Business Optimization
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         INTERACTIVE DASHBOARD PREVIEW
+    ======================================= -->
+
+    <div class="dashboard-preview">
+
+        <div class="preview-header">
+
+            <h3>
+                <i class="fa-solid fa-chart-simple"></i>
+                Marketing Intelligence
+            </h3>
+
+            <span class="demo-badge">
+                Demo Data
+            </span>
+
+        </div>
+
+        <div class="preview-stats">
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-dollar-sign cyan"></i>
+
+                <p>Revenue</p>
+
+                <h3>$128.4K</h3>
+
+                <span class="positive">
+                    +18.6%
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-users purple"></i>
+
+                <p>Engagement</p>
+
+                <h3>92.4K</h3>
+
+                <span class="positive">
+                    +20.4%
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-bullseye green"></i>
+
+                <p>Conversion</p>
+
+                <h3>3.76%</h3>
+
+                <span class="positive">
+                    +12.1%
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-arrow-trend-up blue"></i>
+
+                <p>ROAS</p>
+
+                <h3>4.32x</h3>
+
+                <span class="positive">
+                    +15.3%
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+
+            <h3 class="animated-chart-title">
+
+                <span class="live-dot"></span>
+
+                <span class="gradient-title">
+                    Marketing Performance Trends
+                </span>
+
+                <span class="trend-status">
+                    DEMO
+                </span>
+
+            </h3>
+
+            <div class="chart-wrapper">
+
+                <canvas id="performanceChart"
+                        role="img"
+                        aria-label="Illustrative marketing performance chart">
+                </canvas>
+
+            </div>
+
+        </div>
+
+        <div class="preview-insight">
+
+            <i class="fa-solid fa-robot"></i>
+
+            <div>
+
+                <strong>
+                    AI Business Advisor — Sample Insight
+                </strong>
+
+                <p>
+                    Revenue and conversion trends are improving
+                    in this sample dataset. Review campaign
+                    efficiency before increasing your budget.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PLATFORM CAPABILITIES
+=========================================== -->
+
+<section class="section container">
+
+    <div class="section-heading reveal">
+
+        <span>INTELLIGENCE BEYOND DATA</span>
+
+        <h2>
+            More Than a
+            <span class="gradient-text">
+                Marketing Dashboard
+            </span>
+        </h2>
+
+        <p>
+            Our platform is designed around four essential
+            stages of intelligent business growth.
+        </p>
+
+    </div>
+
+    <div class="pricing-grid">
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon cyan">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+
+            <h3>01. Analyze</h3>
+
+            <p class="text-muted">
+                Understand your marketing performance,
+                customer behavior and business data.
+            </p>
+
+        </article>
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon purple">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h3>02. Predict</h3>
+
+            <p class="text-muted">
+                Explore future trends using statistical
+                analysis and machine learning.
+            </p>
+
+        </article>
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon blue">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+
+            <h3>03. Optimize</h3>
+
+            <p class="text-muted">
+                Identify inefficient campaigns and
+                opportunities to improve marketing spending.
+            </p>
+
+        </article>
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon green">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+
+            <h3>04. Grow</h3>
+
+            <p class="text-muted">
+                Build informed growth strategies
+                using measurable business insights.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     ADVANCED PLATFORM FEATURES
+=========================================== -->
+
+<section class="features" id="features">
+
+    <div class="section-heading reveal">
+
+        <span>POWERFUL INTELLIGENCE TOOLS</span>
+
+        <h2>
+            Everything You Need to
+            <span class="gradient-text">
+                Market Smarter
+            </span>
+        </h2>
+
+        <p>
+            Explore the capabilities of our
+            intelligent marketing platform.
+        </p>
+
+    </div>
+
+    {% set features = [
+
+        ("chart-line", "cyan",
+         "Smart Marketing Analytics",
+         "Analyze revenue, traffic, conversions and campaign performance.",
+         "analytics"),
+
+        ("robot", "purple",
+         "AI Marketing Assistant",
+         "Receive personalized marketing guidance and strategic recommendations.",
+         "ai-assistant"),
+
+        ("brain", "blue",
+         "Predictive Intelligence",
+         "Explore future sales, demand and marketing performance.",
+         "predictions"),
+
+        ("crosshairs", "green",
+         "Competitor Intelligence",
+         "Research competitors and identify market opportunities.",
+         "competitors"),
+
+        ("wand-magic-sparkles", "purple",
+         "AI Content Studio",
+         "Develop campaign ideas, advertisements and marketing content.",
+         "content"),
+
+        ("wallet", "orange",
+         "Budget Optimizer",
+         "Evaluate marketing budgets and spending efficiency.",
+         "budget"),
+
+        ("file-csv", "green",
+         "Intelligent Dataset Analyzer",
+         "Upload CSV and Excel datasets to discover meaningful insights.",
+         "datasets"),
+
+        ("magnifying-glass-chart", "cyan",
+         "SEO Intelligence",
+         "Evaluate website optimization and search visibility.",
+         "seo"),
+
+        ("users", "blue",
+         "Customer Intelligence",
+         "Understand customer segments, behavior and preferences.",
+         "customers"),
+
+        ("lightbulb", "orange",
+         "Business Opportunity Finder",
+         "Identify potential growth opportunities and market gaps.",
+         "opportunities"),
+
+        ("calculator", "purple",
+         "What-If Business Simulator",
+         "Explore how different marketing decisions could affect results.",
+         "simulator"),
+
+        ("file-export", "green",
+         "Intelligent Reports",
+         "Create understandable business reports for decision-making.",
+         "reports")
+
+    ] %}
+
+    <div class="feature-grid">
+
+        {% for icon, color, name, description, anchor in features %}
+
+        <article class="feature-card reveal">
+
+            <div class="feature-icon {{ color }}">
+                <i class="fa-solid fa-{{ icon }}"></i>
+            </div>
+
+            <h3>{{ name }}</h3>
+
+            <p>{{ description }}</p>
+
+            <a href="/features#{{ anchor }}"
+               class="card-link">
+
+                Learn More
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="hero-buttons"
+         style="justify-content:center">
+
+        <a href="/features"
+           class="btn btn-primary btn-lg">
+
+            Explore All Features
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     BUSINESS SOLUTIONS
+=========================================== -->
+
+<section class="solutions" id="solutions">
+
+    <div class="section-heading reveal">
+
+        <span>BUILT FOR YOUR BUSINESS</span>
+
+        <h2>
+            Intelligent Solutions for
+            <span class="gradient-text">
+                Every Business
+            </span>
+        </h2>
+
+        <p>
+            Marketing intelligence designed for different
+            industries, business sizes and growth objectives.
+        </p>
+
+    </div>
+
+    {% set solutions = [
+
+        ("cart-shopping", "E-Commerce",
+         "Understand product performance and customer behavior.",
+         "ecommerce"),
+
+        ("bullhorn", "Marketing Agencies",
+         "Organize campaign insights and client performance.",
+         "agencies"),
+
+        ("rocket", "Startups",
+         "Discover opportunities and develop growth strategies.",
+         "startups"),
+
+        ("building", "Small Businesses",
+         "Make informed decisions with accessible analytics.",
+         "businesses"),
+
+        ("globe", "Enterprise",
+         "Explore advanced business intelligence workflows.",
+         "enterprise"),
+
+        ("video", "Content Creators",
+         "Understand audience engagement and content performance.",
+         "creators")
+
+    ] %}
+
+    <div class="solution-grid">
+
+        {% for icon, name, description, anchor in solutions %}
+
+        <article class="solution-card reveal">
+
+            <i class="fa-solid fa-{{ icon }}"></i>
+
+            <h3>{{ name }}</h3>
+
+            <p>{{ description }}</p>
+
+            <a href="/solutions#{{ anchor }}"
+               class="card-link">
+
+                Explore Solution
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     SUBSCRIPTION PLAN PREVIEW
+=========================================== -->
+
+<section class="section container" id="pricing">
+
+    <div class="section-heading reveal">
+
+        <span>FLEXIBLE SUBSCRIPTION PLANS</span>
+
+        <h2>
+            Invest in
+            <span class="gradient-text">
+                Smarter Growth
+            </span>
+        </h2>
+
+        <p>
+            Proposed subscription plans for individuals,
+            businesses and professional marketing teams.
+            Pricing and features are subject to development.
+        </p>
+
+    </div>
+
+    {% set plans = [
+
+        ("Free", "0",
+         "Explore marketing intelligence.",
+         ["Demo analytics",
+          "Basic learning resources",
+          "Platform exploration"]),
+
+        ("Starter", "19",
+         "For individuals and small businesses.",
+         ["Marketing dashboard",
+          "Dataset analysis",
+          "AI marketing guidance",
+          "Basic reports"]),
+
+        ("Growth", "49",
+         "For growing businesses and marketers.",
+         ["Everything in Starter",
+          "Predictive intelligence",
+          "Competitor research",
+          "Budget optimization",
+          "Business growth roadmap"]),
+
+        ("Scale", "99",
+         "For professional teams and agencies.",
+         ["Everything in Growth",
+          "Multiple workspaces",
+          "Advanced automation",
+          "Team collaboration",
+          "Advanced integrations"])
+
+    ] %}
+
+    <div class="pricing-grid">
+
+        {% for name, price, description, items in plans %}
+
+        <article class="pricing-card reveal
+                        {% if name == 'Growth' %}featured{% endif %}">
+
+            <h3 class="plan-name">{{ name }}</h3>
+
+            <div class="plan-price">
+
+                ${{ price }}
+
+                <small>/month</small>
+
+            </div>
+
+            <p class="plan-description">
+                {{ description }}
+            </p>
+
+            <ul class="plan-features">
+
+                {% for item in items %}
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    {{ item }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            <a href="/pricing"
+               class="btn {% if name == 'Growth' %}btn-primary{% else %}btn-outline{% endif %}">
+
+                View Plan
+
+            </a>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     MARKETNOVA AI ACADEMY
+=========================================== -->
+
+<section class="section container">
+
+    <div class="section-heading reveal">
+
+        <span>LEARN. APPLY. SUCCEED.</span>
+
+        <h2>
+            MarketNova
+            <span class="gradient-text">
+                AI Academy
+            </span>
+        </h2>
+
+        <p>
+            Our vision is to help users understand intelligent
+            marketing strategies, not simply provide tools.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card reveal">
+
+            <div class="feature-icon purple">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <h3>Marketing Education</h3>
+
+            <p>
+                Learn digital marketing fundamentals,
+                business analytics and intelligent strategies.
+            </p>
+
+            <a href="/resources#academy" class="card-link">
+                Explore Academy
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </article>
+
+        <article class="feature-card reveal">
+
+            <div class="feature-icon cyan">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <h3>Practical Growth Guides</h3>
+
+            <p>
+                Discover practical approaches to customer
+                acquisition, retention and campaign optimization.
+            </p>
+
+            <a href="/resources#guides" class="card-link">
+                Explore Guides
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </article>
+
+        <article class="feature-card reveal">
+
+            <div class="feature-icon green">
+                <i class="fa-solid fa-circle-play"></i>
+            </div>
+
+            <h3>Step-by-Step Tutorials</h3>
+
+            <p>
+                Learn how to interpret marketing data
+                and use intelligent business tools.
+            </p>
+
+            <a href="/resources#tutorials" class="card-link">
+                Explore Tutorials
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     ABOUT MARKETNOVA AI
+=========================================== -->
+
+<section class="about" id="about">
+
+    <div class="section-heading reveal">
+
+        <span>OUR MISSION</span>
+
+        <h2>
+            Intelligence
+            <span class="gradient-text">
+                Beyond Data.
+            </span>
+        </h2>
+
+        <p>
+            MarketNova AI is being developed to make
+            marketing intelligence more accessible,
+            understandable and actionable.
+            Our goal is to combine data analytics,
+            artificial intelligence, machine learning
+            and practical business education within
+            one unified platform.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon cyan">
+                <i class="fa-solid fa-eye"></i>
+            </div>
+
+            <h3>Explainable Intelligence</h3>
+
+            <p class="text-muted">
+                Understand the reasoning behind
+                marketing recommendations.
+            </p>
+
+        </article>
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon purple">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3>Security by Design</h3>
+
+            <p class="text-muted">
+                Our development roadmap prioritizes
+                responsible data handling and account security.
+            </p>
+
+        </article>
+
+        <article class="glass-card reveal">
+
+            <div class="feature-icon green">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <h3>Measurable Decisions</h3>
+
+            <p class="text-muted">
+                Focus on meaningful business metrics
+                rather than unsupported growth promises.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FREQUENTLY ASKED QUESTIONS
+=========================================== -->
+
+<section class="section container">
+
+    <div class="section-heading reveal">
+
+        <span>HAVE QUESTIONS?</span>
+
+        <h2>
+            Frequently Asked
+            <span class="gradient-text">Questions</span>
+        </h2>
+
+    </div>
+
+    {% set questions = [
+
+        ("What is MarketNova AI?",
+         "MarketNova AI is a marketing intelligence platform being developed to combine analytics, AI, predictive modeling and business education."),
+
+        ("Who is MarketNova AI designed for?",
+         "The platform is designed for marketers, small businesses, startups, agencies, e-commerce businesses and professional teams."),
+
+        ("Can I upload my own marketing datasets?",
+         "Registered users can upload supported CSV and Excel datasets for statistical analysis and visualization."),
+
+        ("Does MarketNova AI guarantee business growth?",
+         "No. Marketing intelligence supports informed decisions, but business results depend on many external factors."),
+
+        ("Is MarketNova AI currently available?",
+         "The platform is currently in development. The homepage dashboard contains illustrative demo data."),
+
+        ("Can I purchase a subscription now?",
+         "Not yet. Subscription plans are proposed, and payment functionality will be implemented and tested later.")
+
+    ] %}
+
+    <div style="max-width:900px; margin:auto">
+
+        {% for question, answer in questions %}
+
+        <article class="glass-card reveal"
+                 style="margin-bottom:14px; padding:20px">
+
+            <button type="button"
+                    class="faq-question"
+                    aria-expanded="false"
+                    aria-controls="faq-{{ loop.index }}"
+                    style="display:flex;
+                           justify-content:space-between;
+                           align-items:center;
+                           gap:15px;
+                           width:100%;
+                           background:none;
+                           border:none;
+                           text-align:left;
+                           font-weight:600">
+
+                {{ question }}
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+            <div id="faq-{{ loop.index }}"
+                 class="text-muted"
+                 style="padding-top:15px"
+                 hidden>
+
+                {{ answer }}
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FINAL CALL TO ACTION
+=========================================== -->
+
+<section class="section container">
+
+    <div class="glass-card reveal"
+         style="text-align:center; padding:55px 25px">
+
+        <div class="section-heading"
+             style="margin-bottom:25px">
+
+            <span>YOUR NEXT INTELLIGENT MOVE</span>
+
+            <h2>
+                Ready to Build a
+                <span class="gradient-text">
+                    Smarter Business?
+                </span>
+            </h2>
+
+            <p>
+                Explore the future of intelligent marketing
+                with MarketNova AI.
+            </p>
+
+        </div>
+
+        <div class="hero-buttons"
+             style="justify-content:center">
+
+            <a href="{{ '/dashboard' if current_user.is_authenticated else '/register' }}"
+           class="btn btn-primary btn-lg">
+
+                {{ 'Go to Dashboard' if current_user.is_authenticated else 'Create Your Account' }}
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            <a href="/contact"
+               class="btn btn-outline btn-lg">
+
+                <i class="fa-solid fa-headset"></i>
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+        defer></script>
+
+{% endblock %}

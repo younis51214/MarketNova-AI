@@ -1,0 +1,49 @@
+/* MARKETNOVA AI - INTERACTIVE DATA VISUALIZATION */
+
+.mn-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+.mn-chart-card {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: #111827;
+    color: #f1f5f9;
+}
+
+.mn-chart-card h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.mn-chart-plot {
+    width: 100%;
+    min-height: 340px;
+    overflow: hidden;
+}
+
+.mn-chart-message {
+    padding: 20px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.mn-chart-card:focus-within {
+    border-color: #38bdf8;
+}
+
+@media (max-width: 850px) {
+    .mn-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mn-chart-plot {
+        min-height: 300px;
+    }
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token"
+          content="{{ csrf_token() }}">
+
+    <title>Marketing Advisor | MarketNova AI</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_advisor.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/marketing_advisor.js') }}">
+    </script>
+
+
+<!-- MARKETNOVA_DATASET_CONNECTOR_ASSETS_V1 -->
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/dataset_connector.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/dataset_connector.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="/" class="brand">
+
+        <img src="{{ url_for('static', filename='images/logo.svg') }}"
+             alt="MarketNova AI">
+
+        <div>
+            <strong>MarketNova AI</strong>
+            <small>Intelligence Beyond Data</small>
+        </div>
+
+    </a>
+
+    <nav>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/marketing-analytics">Analytics</a>
+
+        <a href="/dataset-analyzer">Datasets</a>
+
+        <a href="/usage-limits">Usage & Limits</a>
+
+        <a href="/profile">Profile</a>
+
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <span class="eyebrow">
+            MARKETNOVA MARKETING INTELLIGENCE
+        </span>
+
+        <h1>Marketing Advisor</h1>
+
+        <p>
+            Discover performance issues, improvement
+            opportunities and practical marketing strategies.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Business Performance Data</h2>
+
+                <p>Enter metrics from the same reporting period.</p>
+
+            </div>
+
+            <button id="sampleButton"
+                    class="secondary"
+                    type="button">
+
+                Load Sample Data
+
+            </button>
+
+        </div>
+
+        <form id="advisorForm">
+
+            <div class="input-grid">
+
+                {% for name, label, step in [
+
+                    ('revenue', 'Revenue', '0.01'),
+
+                    ('marketing_spend', 'Marketing Spend', '0.01'),
+
+                    ('impressions', 'Impressions', '1'),
+
+                    ('clicks', 'Clicks', '1'),
+
+                    ('conversions', 'Conversions', '1'),
+
+                    ('customers', 'Acquired Customers', '1')
+
+                ] %}
+
+                <label>
+
+                    {{ label }}
+
+                    <input type="number"
+                           name="{{ name }}"
+                           min="0"
+                           max="1000000000000"
+                           step="{{ step }}">
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="actions">
+
+                <button class="primary"
+                        id="generateButton"
+                        type="submit">
+
+                    Generate Marketing Strategy
+
+                </button>
+
+                <button class="secondary"
+                        type="reset">
+
+                    Clear Data
+
+                </button>
+
+            </div>
+
+            <p class="muted">
+
+                Each request uses one monthly advisor allowance.
+                Recommendations use rule-based marketing benchmarks.
+
+            </p>
+
+        </form>
+
+    </section>
+
+    <div id="message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="advisorResults" hidden>
+
+        <h2>Strategic Performance Overview</h2>
+
+        <div class="metrics-grid"
+             id="advisorSummary">
+        </div>
+
+        <section class="panel">
+
+            <h2>Personalized Recommendations</h2>
+
+            <div id="advisorRecommendations"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Analysis Limitations</h2>
+
+            <ul id="advisorLimitations"></ul>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+
+    MarketNova AI — Intelligence Beyond Data
+
+</footer>
+
+</body>
+
+</html>

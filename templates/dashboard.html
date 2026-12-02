@@ -1,0 +1,4575 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | MarketNova AI
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    /* =========================================
+       MARKETNOVA AI - PREMIUM DASHBOARD
+    ========================================= */
+
+    .mn-dashboard {
+        --d-bg: #080e1b;
+        --d-panel: #111b2d;
+        --d-border: #243249;
+        --d-text: #edf3ff;
+        --d-muted: #94a3b8;
+        --d-blue: #477bff;
+        --d-cyan: #38bdf8;
+        --d-purple: #a78bfa;
+        --d-green: #34d399;
+        --d-orange: #fbbf24;
+
+        display: grid;
+        grid-template-columns: 245px minmax(0,1fr);
+        background: var(--d-bg);
+        color: var(--d-text);
+        min-height: 90vh;
+        font-size: 14px;
+    }
+
+    .mn-dashboard * {
+        box-sizing: border-box;
+    }
+
+    .mn-dashboard button,
+    .mn-dashboard input,
+    .mn-dashboard select {
+        font: inherit;
+    }
+
+    .mn-dashboard button {
+        cursor: pointer;
+    }
+
+    .mn-dashboard [hidden] {
+        display: none !important;
+    }
+
+    .mn-dashboard a {
+        text-decoration: none;
+    }
+
+    .mn-dashboard button:focus-visible,
+    .mn-dashboard a:focus-visible,
+    .mn-dashboard input:focus-visible,
+    .mn-dashboard select:focus-visible {
+        outline: 2px solid var(--d-blue);
+        outline-offset: 3px;
+    }
+
+    /* =========================================
+       SIDEBAR
+    ========================================= */
+
+    .md-sidebar {
+        background: var(--d-panel);
+        border-right: 1px solid var(--d-border);
+        padding: 24px 15px;
+        min-width: 0;
+    }
+
+    .md-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 5px 8px 28px;
+    }
+
+    .md-brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .md-brand h3 {
+        font-size: 17px;
+        white-space: nowrap;
+        margin: 0 0 5px;
+    }
+
+    .md-brand p {
+        color: var(--d-muted);
+        font-size: 10px;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .md-workspace {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--d-border);
+        padding: 13px;
+        border-radius: 12px;
+        margin-bottom: 28px;
+    }
+
+    .md-workspace-icon {
+        width: 35px;
+        height: 35px;
+        background: rgba(71,123,255,.15);
+        color: var(--d-cyan);
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        flex-shrink: 0;
+    }
+
+    .md-workspace strong {
+        font-size: 12px;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .md-workspace small {
+        color: var(--d-muted);
+        font-size: 10px;
+    }
+
+    .md-nav-heading {
+        color: var(--d-muted);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        padding: 12px 12px;
+        margin-top: 10px;
+    }
+
+    .md-navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .md-navigation a {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        color: var(--d-muted);
+        padding: 13px 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        transition: background .2s, color .2s;
+        white-space: nowrap;
+    }
+
+    .md-navigation a i {
+        width: 20px;
+        text-align: center;
+        flex-shrink: 0;
+        font-size: 15px;
+    }
+
+    .md-navigation a:hover {
+        background: rgba(71,123,255,.08);
+        color: var(--d-text);
+    }
+
+    .md-navigation a.md-active {
+        color: var(--d-cyan);
+        background: rgba(71,123,255,.16);
+        box-shadow: inset 3px 0 var(--d-blue);
+    }
+
+    .md-sidebar-bottom {
+        margin-top: 35px;
+        padding: 18px;
+        border: 1px solid rgba(167,139,250,.25);
+        background: rgba(167,139,250,.06);
+        border-radius: 14px;
+    }
+
+    .md-sidebar-bottom i {
+        color: var(--d-purple);
+        font-size: 23px;
+        margin-bottom: 12px;
+    }
+
+    .md-sidebar-bottom h4 {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .md-sidebar-bottom p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--d-muted);
+        margin-bottom: 15px;
+    }
+
+    /* =========================================
+       MAIN WORKSPACE
+    ========================================= */
+
+    .md-main {
+        min-width: 0;
+        padding: 25px 30px 45px;
+    }
+
+    .md-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--d-border);
+        margin-bottom: 30px;
+    }
+
+    .md-toolbar-left,
+    .md-toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .md-icon-button {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--d-border);
+        background: var(--d-panel);
+        color: var(--d-muted);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .md-icon-button:hover {
+        color: var(--d-cyan);
+        border-color: var(--d-blue);
+    }
+
+    .md-breadcrumb {
+        font-size: 12px;
+        color: var(--d-muted);
+    }
+
+    .md-breadcrumb strong {
+        color: var(--d-text);
+    }
+
+    .md-search-button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 15px;
+        background: var(--d-panel);
+        border: 1px solid var(--d-border);
+        border-radius: 10px;
+        color: var(--d-muted);
+        font-size: 12px;
+    }
+
+    .md-avatar {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(
+            135deg,#477bff,#8b5cf6
+        );
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        border: 0;
+    }
+
+    .md-dot {
+        position: absolute;
+        top: 7px;
+        right: 7px;
+        width: 7px;
+        height: 7px;
+        background: #f87171;
+        border-radius: 50%;
+    }
+
+    .md-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .md-heading h1 {
+        font-size: clamp(27px,3vw,38px);
+        letter-spacing: -1px;
+        line-height: 1.3;
+        margin: 0 0 10px;
+    }
+
+    .md-heading p {
+        color: var(--d-muted);
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .md-heading-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .md-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 17px;
+        border-radius: 10px;
+        border: 1px solid var(--d-border);
+        background: var(--d-panel);
+        color: var(--d-text);
+        font-size: 12px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .md-button:hover {
+        border-color: var(--d-blue);
+    }
+
+    .md-primary {
+        background: linear-gradient(
+            135deg,#477bff,#7257e8
+        );
+        border-color: transparent;
+        color: #ffffff;
+    }
+
+    .md-primary:hover {
+        filter: brightness(1.12);
+    }
+
+    .md-select,
+    .md-input {
+        border: 1px solid var(--d-border);
+        background: var(--d-panel);
+        color: var(--d-text);
+        border-radius: 10px;
+        padding: 12px;
+        min-width: 0;
+    }
+
+    .md-select option {
+        background: var(--d-panel);
+        color: var(--d-text);
+    }
+
+    .md-input::placeholder {
+        color: var(--d-muted);
+    }
+
+    .md-demo-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        border: 1px solid rgba(56,189,248,.2);
+        background: rgba(56,189,248,.05);
+        border-radius: 12px;
+        padding: 15px 18px;
+        margin-bottom: 25px;
+        font-size: 12px;
+        line-height: 1.8;
+        color: var(--d-muted);
+    }
+
+    .md-demo-notice i {
+        color: var(--d-cyan);
+        margin-top: 4px;
+    }
+
+    /* =========================================
+       KPI CARDS
+    ========================================= */
+
+    .md-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .md-kpi {
+        background: var(--d-panel);
+        border: 1px solid var(--d-border);
+        border-radius: 16px;
+        padding: 21px;
+        min-width: 0;
+        transition: transform .2s, border-color .2s;
+    }
+
+    .md-kpi:hover {
+        transform: translateY(-4px);
+        border-color: var(--d-blue);
+    }
+
+    .md-kpi-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .md-kpi-top span {
+        color: var(--d-muted);
+        font-size: 12px;
+    }
+
+    .md-kpi-icon {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: rgba(71,123,255,.1);
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .md-cyan {
+        color: var(--d-cyan);
+    }
+
+    .md-purple {
+        color: var(--d-purple);
+    }
+
+    .md-green {
+        color: var(--d-green);
+    }
+
+    .md-orange {
+        color: var(--d-orange);
+    }
+
+    .md-kpi-value {
+        display: block;
+        font-size: clamp(23px,2.3vw,32px);
+        font-weight: 700;
+        letter-spacing: -.8px;
+        margin-bottom: 15px;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    .md-kpi-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .md-kpi-change {
+        color: var(--d-green);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .md-kpi-caption {
+        color: var(--d-muted);
+        font-size: 10px;
+        margin-top: 7px;
+    }
+
+    .md-sparkline {
+        width: 65px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    /* =========================================
+       GENERAL PANELS
+    ========================================= */
+
+    .md-panel {
+        background: var(--d-panel);
+        border: 1px solid var(--d-border);
+        border-radius: 17px;
+        padding: 24px;
+        min-width: 0;
+    }
+
+    .md-panel-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+    }
+
+    .md-panel-header h2 {
+        font-size: 17px;
+        margin: 0 0 8px;
+    }
+
+    .md-panel-header p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--d-muted);
+        margin: 0;
+    }
+
+    .md-analytics-grid {
+        display: grid;
+        grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+        gap: 22px;
+        margin-bottom: 24px;
+    }
+
+    .md-chart-container {
+        position: relative;
+        width: 100%;
+        min-height: 290px;
+    }
+
+    #mdRevenueChart {
+        display: block;
+        width: 100%;
+        height: 290px;
+    }
+
+    .md-chart-legend {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 22px;
+        margin-top: 18px;
+        font-size: 11px;
+        color: var(--d-muted);
+    }
+
+    .md-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .md-legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .md-bg-cyan {
+        background: #38bdf8;
+    }
+
+    .md-bg-purple {
+        background: #a78bfa;
+    }
+
+    .md-bg-green {
+        background: #34d399;
+    }
+
+    .md-bg-orange {
+        background: #fbbf24;
+    }
+
+    .md-chart-tooltip {
+        position: absolute;
+        pointer-events: none;
+        background: var(--d-panel);
+        border: 1px solid var(--d-border);
+        color: var(--d-text);
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 11px;
+        line-height: 1.9;
+        box-shadow: 0 8px 25px rgba(0,0,0,.2);
+        z-index: 3;
+    }
+
+    /* =========================================
+       BUSINESS HEALTH SCORE
+    ========================================= */
+
+    .md-health-ring {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 20px;
+        position: relative;
+    }
+
+    .md-health-ring svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .md-health-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .md-health-center strong {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .md-health-center span {
+        font-size: 11px;
+        color: var(--d-muted);
+    }
+
+    .md-health-status {
+        text-align: center;
+        color: var(--d-green);
+        font-weight: 600;
+        margin-bottom: 24px;
+        font-size: 13px;
+    }
+
+    .md-health-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-top: 1px solid var(--d-border);
+        font-size: 12px;
+    }
+
+    .md-health-row span {
+        color: var(--d-muted);
+    }
+
+    /* =========================================
+       TRAFFIC AND AI INSIGHTS
+    ========================================= */
+
+    .md-secondary-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 22px;
+        margin-bottom: 24px;
+    }
+
+    .md-traffic-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+    }
+
+    .md-donut {
+        width: 155px;
+        height: 155px;
+        border-radius: 50%;
+        background: conic-gradient(
+            #38bdf8 0% 42%,
+            #a78bfa 42% 70%,
+            #34d399 70% 90%,
+            #fbbf24 90% 100%
+        );
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+    }
+
+    .md-donut-center {
+        width: 113px;
+        height: 113px;
+        border-radius: 50%;
+        background: var(--d-panel);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .md-donut-center strong {
+        font-size: 23px;
+    }
+
+    .md-donut-center span {
+        font-size: 11px;
+        color: var(--d-muted);
+        margin-top: 5px;
+    }
+
+    .md-traffic-list {
+        flex: 1;
+        min-width: 135px;
+    }
+
+    .md-traffic-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        padding: 12px 0;
+    }
+
+    .md-insight-panel {
+        background:
+            radial-gradient(
+                ellipse at top right,
+                rgba(139,92,246,.15),
+                transparent 70%
+            ),
+            var(--d-panel);
+    }
+
+    .md-insight {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--d-border);
+    }
+
+    .md-insight:last-of-type {
+        border-bottom: 0;
+    }
+
+    .md-insight-icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        background: rgba(71,123,255,.1);
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    .md-insight h4 {
+        font-size: 13px;
+        margin: 0 0 7px;
+    }
+
+    .md-insight p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--d-muted);
+        margin: 0;
+    }
+
+    /* =========================================
+       CAMPAIGN TABLE
+    ========================================= */
+
+    .md-campaign-panel {
+        margin-bottom: 24px;
+        scroll-margin-top: 110px;
+    }
+
+    .md-table-wrap {
+        overflow-x: auto;
+    }
+
+    .md-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .md-table th {
+        padding: 15px;
+        color: var(--d-muted);
+        background: rgba(128,128,128,.05);
+        border-bottom: 1px solid var(--d-border);
+        font-weight: 600;
+    }
+
+    .md-table td {
+        padding: 19px 15px;
+        border-bottom: 1px solid var(--d-border);
+    }
+
+    .md-table tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .md-table tbody tr:hover {
+        background: rgba(71,123,255,.04);
+    }
+
+    .md-table th button {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        font-weight: 600;
+    }
+
+    .md-campaign-name {
+        font-weight: 600;
+    }
+
+    .md-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .md-status-active {
+        color: var(--d-green);
+        background: rgba(52,211,153,.1);
+    }
+
+    .md-status-paused {
+        color: var(--d-orange);
+        background: rgba(251,191,36,.1);
+    }
+
+    .md-status-completed {
+        color: var(--d-cyan);
+        background: rgba(56,189,248,.1);
+    }
+
+    .md-table-footer {
+        margin-top: 15px;
+        font-size: 12px;
+        color: var(--d-muted);
+    }
+
+    /* =========================================
+       AI INTELLIGENCE CENTER
+    ========================================= */
+
+    .md-tools-panel {
+        margin-bottom: 24px;
+        scroll-margin-top: 110px;
+    }
+
+    .md-tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 16px;
+    }
+
+    .md-tool {
+        padding: 20px;
+        border: 1px solid var(--d-border);
+        border-radius: 13px;
+        color: var(--d-text);
+        transition: .2s;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .md-tool:hover {
+        border-color: var(--d-blue);
+        background: rgba(71,123,255,.05);
+        transform: translateY(-3px);
+    }
+
+    .md-tool-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: rgba(167,139,250,.1);
+        color: var(--d-purple);
+        font-size: 19px;
+        margin-bottom: 17px;
+    }
+
+    .md-tool h3 {
+        font-size: 14px;
+        margin: 0 0 10px;
+        line-height: 1.5;
+    }
+
+    .md-tool p {
+        color: var(--d-muted);
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0 0 17px;
+    }
+
+    .md-tool-link {
+        color: var(--d-cyan);
+        font-size: 11px;
+        margin-top: auto;
+    }
+
+    /* =========================================
+       ACTIVITY TIMELINE
+    ========================================= */
+
+    .md-activity {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 17px 0;
+        border-bottom: 1px solid var(--d-border);
+    }
+
+    .md-activity:last-child {
+        border-bottom: 0;
+    }
+
+    .md-activity-icon {
+        width: 37px;
+        height: 37px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: rgba(71,123,255,.1);
+        color: var(--d-cyan);
+        flex-shrink: 0;
+    }
+
+    .md-activity-content {
+        flex: 1;
+    }
+
+    .md-activity h4 {
+        font-size: 13px;
+        margin: 0 0 7px;
+    }
+
+    .md-activity p,
+    .md-activity time {
+        color: var(--d-muted);
+        font-size: 11px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* =========================================
+       MODAL WINDOWS
+    ========================================= */
+
+    .md-dialog {
+        width: min(550px,92vw);
+        max-height: 80vh;
+        overflow-y: auto;
+        border: 1px solid var(--d-border);
+        background: var(--d-panel);
+        color: var(--d-text);
+        border-radius: 18px;
+        padding: 25px;
+        margin: auto;
+    }
+
+    .md-dialog::backdrop {
+        background: rgba(0,0,0,.65);
+        backdrop-filter: blur(5px);
+    }
+
+    .md-dialog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .md-dialog-header h2 {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .md-dialog p {
+        color: var(--d-muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .md-dialog .md-input {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .md-search-results {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .md-search-result {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        border: 1px solid var(--d-border);
+        border-radius: 10px;
+        color: var(--d-text);
+        padding: 15px;
+        font-size: 13px;
+    }
+
+    .md-search-result:hover {
+        border-color: var(--d-blue);
+    }
+
+    .md-search-result i {
+        color: var(--d-purple);
+    }
+
+    .md-toast {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        max-width: min(350px,90vw);
+        background: var(--d-panel);
+        color: var(--d-text);
+        border: 1px solid var(--d-blue);
+        border-radius: 12px;
+        padding: 16px 22px;
+        box-shadow: 0 10px 40px rgba(0,0,0,.25);
+        font-size: 13px;
+        z-index: 9999;
+    }
+
+    /* =========================================
+       COLLAPSIBLE SIDEBAR
+    ========================================= */
+
+    .mn-dashboard.md-collapsed {
+        grid-template-columns: 76px minmax(0,1fr);
+    }
+
+    .md-collapsed .md-brand {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .md-collapsed .md-brand-text,
+    .md-collapsed .md-workspace,
+    .md-collapsed .md-nav-heading,
+    .md-collapsed .md-navigation span,
+    .md-collapsed .md-sidebar-bottom {
+        display: none;
+    }
+
+    .md-collapsed .md-navigation a {
+        justify-content: center;
+        padding: 15px 8px;
+    }
+
+    .mn-dashboard:fullscreen {
+        overflow-y: auto;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* =========================================
+       LIGHT MODE
+    ========================================= */
+
+    [data-theme="light"] .mn-dashboard {
+        --d-bg: #f3f6fc;
+        --d-panel: #ffffff;
+        --d-border: #dce4f0;
+        --d-text: #17243a;
+        --d-muted: #64748b;
+        --d-blue: #3563df;
+        --d-cyan: #007fae;
+        --d-purple: #7952cc;
+        --d-green: #087f60;
+        --d-orange: #a46b00;
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
+
+    @media(max-width:1300px) {
+
+        .md-kpi-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+
+        .md-tools-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+
+    }
+
+    @media(max-width:1050px) {
+
+        .md-analytics-grid,
+        .md-secondary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .md-main {
+            padding: 22px;
+        }
+
+        .md-breadcrumb {
+            display: none;
+        }
+
+    }
+
+    @media(max-width:800px) {
+
+        .mn-dashboard {
+            grid-template-columns: 76px minmax(0,1fr);
+        }
+
+        .md-sidebar {
+            padding: 18px 10px;
+        }
+
+        .md-brand {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .md-brand-text,
+        .md-workspace,
+        .md-nav-heading,
+        .md-navigation span,
+        .md-sidebar-bottom {
+            display: none;
+        }
+
+        .md-navigation a {
+            justify-content: center;
+        }
+
+        .mn-dashboard.md-collapsed {
+            grid-template-columns: 1fr;
+        }
+
+        .md-collapsed .md-sidebar {
+            display: none;
+        }
+
+        .md-search-button span {
+            display: none;
+        }
+
+    }
+
+    @media(max-width:550px) {
+
+        .md-main {
+            padding: 15px;
+        }
+
+        .md-kpi-grid,
+        .md-tools-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .md-panel,
+        .md-kpi {
+            padding: 17px;
+        }
+
+        .md-toolbar-left,
+        .md-toolbar-right {
+            gap: 7px;
+        }
+
+        .md-icon-button,
+        .md-avatar {
+            width: 33px;
+            height: 33px;
+        }
+
+        .md-search-button {
+            padding: 9px;
+        }
+
+        .md-heading-actions {
+            width: 100%;
+        }
+
+        .md-heading-actions > * {
+            flex: 1;
+        }
+
+        .md-campaign-panel .md-input {
+            width: 100%;
+        }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+        .mn-dashboard * {
+            transition: none !important;
+        }
+
+        .md-kpi:hover,
+        .md-tool:hover {
+            transform: none;
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================
+     AI TOOL CONFIGURATION
+========================================= -->
+
+{% set tools = [
+
+    ["analytics", "chart-line",
+     "Smart Marketing Analytics",
+     "Explore marketing performance and business metrics."],
+
+    ["ai-assistant", "brain",
+     "AI Marketing Advisor",
+     "Discover intelligent marketing recommendations."],
+
+    ["predictions", "chart-simple",
+     "Predictive Intelligence",
+     "Explore forecasting and predictive analytics."],
+
+    ["competitors", "crosshairs",
+     "Competitor Intelligence",
+     "Understand competitive business positioning."],
+
+    ["health-score", "heart-pulse",
+     "Business Health Score",
+     "Explore business performance indicators."],
+
+    ["revenue-leakage", "money-bill-trend-up",
+     "Revenue Leakage Detector",
+     "Identify potential revenue loss opportunities."],
+
+    ["budget", "wallet",
+     "Marketing Budget Optimizer",
+     "Explore efficient marketing budget allocation."],
+
+    ["datasets", "database",
+     "Intelligent Dataset Analyzer",
+     "Discover data analysis and EDA capabilities."],
+
+    ["content", "pen-nib",
+     "AI Content Studio",
+     "Explore intelligent content creation tools."],
+
+    ["customers", "users",
+     "Customer Intelligence",
+     "Understand customer behavior and segmentation."],
+
+    ["seo", "magnifying-glass",
+     "SEO Intelligence",
+     "Explore search optimization opportunities."],
+
+    ["simulator", "flask",
+     "What-If Business Simulator",
+     "Explore alternative business scenarios."],
+
+    ["reports", "file-lines",
+     "Intelligent Business Reports",
+     "Discover professional reporting capabilities."],
+
+    ["roadmap", "route",
+     "Business Growth Roadmap",
+     "Explore structured business growth planning."],
+
+    ["risk", "shield-halved",
+     "Marketing Risk Detector",
+     "Understand potential marketing risks."],
+
+    ["opportunities", "lightbulb",
+     "Business Opportunity Finder",
+     "Discover potential growth opportunities."],
+
+    ["automation", "gears",
+     "Smart Marketing Automation",
+     "Explore automated marketing workflows."],
+
+    ["academy", "graduation-cap",
+     "MarketNova AI Academy",
+     "Learn marketing, analytics and artificial intelligence."]
+
+] %}
+
+
+<div class="mn-dashboard" id="mnDashboard">
+
+    <!-- =====================================
+         ORIGINAL BRANDING AND SIDEBAR
+    ====================================== -->
+
+    <aside class="md-sidebar">
+
+        <a href="/" class="md-brand"
+           aria-label="MarketNova AI homepage">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.svg') }}"
+                alt="MarketNova AI logo">
+
+            <div class="md-brand-text">
+
+                <h3>MarketNova AI</h3>
+
+                <p>Intelligence Beyond Data</p>
+
+            </div>
+
+        </a>
+
+        <div class="md-workspace">
+
+            <div class="md-workspace-icon">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+            </div>
+
+            <div>
+
+                <strong>Business Workspace</strong>
+
+                <small>Demonstration Mode</small>
+
+            </div>
+
+        </div>
+
+        <div class="md-nav-heading">
+            WORKSPACE
+        </div>
+
+        <nav class="md-navigation">
+
+            <a href="#mdOverview"
+               class="md-active"
+               title="Overview">
+
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+
+            </a>
+
+            <a href="#mdAnalytics"
+               title="Analytics">
+
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+
+            </a>
+
+            <a href="/features#ai-assistant"
+               title="AI Advisor">
+
+                <i class="fa-solid fa-brain"></i>
+                <span>AI Advisor</span>
+
+            </a>
+
+            <a href="/features#predictions"
+               title="Predictions">
+
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Predictions</span>
+
+            </a>
+
+            <a href="/features#datasets"
+               title="Datasets">
+
+                <i class="fa-solid fa-database"></i>
+                <span>Datasets</span>
+
+            </a>
+
+            <a href="#mdCampaigns"
+               title="Campaigns">
+
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Campaigns</span>
+
+            </a>
+
+        </nav>
+
+        <div class="md-nav-heading">
+            BUSINESS INTELLIGENCE
+        </div>
+
+        <nav class="md-navigation">
+
+            <a href="/features#customers"
+               title="Customers">
+
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+
+            </a>
+
+            <a href="/features#competitors"
+               title="Competitors">
+
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Competitors</span>
+
+            </a>
+
+            <a href="/features#budget"
+               title="Budget Optimizer">
+
+                <i class="fa-solid fa-wallet"></i>
+                <span>Budget Optimizer</span>
+
+            </a>
+
+            <a href="#mdTools"
+               title="All Intelligence Tools">
+
+                <i class="fa-solid fa-layer-group"></i>
+                <span>All Intelligence Tools</span>
+
+            </a>
+
+            <a href="/features#reports"
+               title="Reports">
+
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+
+            </a>
+
+            <a href="/features#automation"
+               title="Automation">
+
+                <i class="fa-solid fa-gears"></i>
+                <span>Automation</span>
+
+            </a>
+
+        </nav>
+
+        <div class="md-nav-heading">
+            SUPPORT
+        </div>
+
+        <nav class="md-navigation">
+
+            <a href="/resources"
+               title="AI Academy">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>AI Academy</span>
+
+            </a>
+
+            <a href="/contact"
+               title="Help Center">
+
+                <i class="fa-solid fa-headset"></i>
+                <span>Help Center</span>
+
+            </a>
+
+            <a href="/pricing"
+               title="Subscription Plans">
+
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Subscription Plans</span>
+
+            </a>
+
+<a href="{{ url_for('subscription_management.manage_subscription') }}"
+               title="My Subscription">
+
+                <i class="fa-solid fa-credit-card"></i>
+                <span>My Subscription</span>
+
+            </a>
+<a href="{{ url_for('payment_history.history') }}"
+               title="Payment History">
+
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Payment History</span>
+
+            </a>
+
+        </nav>
+
+        <div class="md-sidebar-bottom">
+
+            <i class="fa-solid fa-rocket"></i>
+
+            <h4>Unlock More Intelligence</h4>
+
+            <p>
+                Explore advanced marketing and
+                business intelligence capabilities.
+            </p>
+
+            <a href="/pricing"
+               class="md-button md-primary">
+
+                Explore Plans
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN DASHBOARD
+    ====================================== -->
+
+    <main class="md-main" id="mdOverview">
+
+<!-- MARKETNOVA_HISTORY_NAVIGATION_V1 -->
+
+<section style="
+    margin:24px 0;
+    padding:24px;
+    border:1px solid #334155;
+    border-radius:18px;
+    background:linear-gradient(135deg,#111d32,#0b1324);
+    color:#e2e8f0;
+">
+
+    <div style="
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap:wrap;
+        gap:20px;
+    ">
+
+        <div>
+
+            <span style="
+                color:#67e8f9;
+                font-size:12px;
+                letter-spacing:2px;
+            ">
+
+                INTELLIGENCE WORKSPACE
+
+            </span>
+
+            <h2 style="margin:10px 0;">
+
+                Analysis History
+
+            </h2>
+
+            <p style="color:#94a3b8;">
+
+                Review your saved forecasts and marketing
+                intelligence results.
+
+            </p>
+
+        </div>
+
+        <a href="/analysis-history"
+           style="
+               background:#0369a1;
+               color:white;
+               padding:14px 22px;
+               border-radius:10px;
+               text-decoration:none;
+               font-weight:600;
+           ">
+
+            View Analysis History
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- MARKETNOVA_HUB_NAVIGATION_V1 -->
+
+<section style="
+    margin:20px;
+    padding:24px;
+    border:1px solid #334155;
+    border-radius:16px;
+    background:linear-gradient(120deg,#101d35,#20143d);
+    color:#f1f5f9;
+">
+
+    <small style="
+        color:#67e8f9;
+        letter-spacing:2px;
+    ">
+        MARKETNOVA INTELLIGENCE
+    </small>
+
+    <h2 style="margin:12px 0;">
+        Intelligence Tools Workspace
+    </h2>
+
+    <p style="
+        color:#94a3b8;
+        margin-bottom:20px;
+    ">
+        Explore marketing analytics, predictive intelligence,
+        strategic recommendations and business tools.
+    </p>
+
+    <a href="/intelligence-tools"
+       style="
+           display:inline-block;
+           padding:12px 20px;
+           background:linear-gradient(120deg,#0369a1,#6d28d9);
+           border-radius:9px;
+           color:white;
+           text-decoration:none;
+           font-weight:600;
+       ">
+
+        Explore Intelligence Tools &rarr;
+
+    </a>
+
+</section>
+
+<!-- MARKETNOVA_HUB_NAVIGATION_END -->
+
+
+<style id="mn-usage-navigation-style">
+
+    .mn-usage-navigation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 24px;
+        margin: 24px 0;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        background: linear-gradient(
+            135deg,
+            #10253b,
+            #171c39
+        );
+        color: #f1f5f9;
+    }
+
+    .mn-usage-information {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .mn-usage-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: #12334a;
+        border-radius: 12px;
+        font-size: 25px;
+    }
+
+    .mn-usage-information h3 {
+        font-size: 19px;
+        color: #f1f5f9;
+        margin: 0 0 5px;
+    }
+
+    .mn-usage-information p {
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .mn-usage-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        background: linear-gradient(
+            135deg,
+            #0369a1,
+            #4f46e5
+        );
+        color: #ffffff !important;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .mn-usage-button:hover {
+        filter: brightness(1.15);
+    }
+
+    .mn-usage-button:focus-visible {
+        outline: 2px solid #38bdf8;
+        outline-offset: 4px;
+    }
+
+    @media (max-width: 650px) {
+
+        .mn-usage-navigation {
+            padding: 18px;
+        }
+
+        .mn-usage-button {
+            width: 100%;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .mn-usage-button {
+            transition: none;
+        }
+
+    }
+
+</style>
+
+
+<!-- MARKETNOVA_USAGE_NAVIGATION_START -->
+
+<section class="mn-usage-navigation">
+
+    <div class="mn-usage-information">
+
+        <div class="mn-usage-icon">
+            &#128202;
+        </div>
+
+        <div>
+
+            <h3>Usage &amp; Limits</h3>
+
+            <p>
+                Monitor your resource usage,
+                remaining allowances and subscription limits.
+            </p>
+
+        </div>
+
+    </div>
+
+    <a href="/usage-limits"
+       class="mn-usage-button">
+
+        View Usage Dashboard &rarr;
+
+    </a>
+
+</section>
+
+<!-- MARKETNOVA_USAGE_NAVIGATION_END -->
+
+
+
+<!-- MARKETNOVA DEMO SUBSCRIPTION CARD -->
+
+{% if current_user.is_authenticated %}
+
+<section style="
+    margin: 20px;
+    padding: 22px;
+    background: #101c30;
+    border: 1px solid #0891b2;
+    border-radius: 14px;
+    color: #e2e8f0;
+">
+
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    ">
+
+        <div>
+
+            <div style="
+                color: #94a3b8;
+                font-size: 12px;
+                letter-spacing: 1px;
+            ">
+                CURRENT DEMO PLAN
+            </div>
+
+            <h2 style="
+                color: #22d3ee;
+                margin: 6px 0;
+                font-size: 25px;
+            ">
+
+                {{ demo_plan | default('free') | title }} Plan
+
+            </h2>
+
+            {% if demo_subscription_active %}
+
+                <p style="
+                    color: #4ade80;
+                    font-size: 13px;
+                ">
+                    Active Demo Subscription
+                </p>
+
+                <p style="
+                    color: #94a3b8;
+                    font-size: 13px;
+                ">
+
+                    {{ demo_remaining_days }} days remaining
+
+                </p>
+
+            {% else %}
+
+                <p style="
+                    color: #94a3b8;
+                    font-size: 13px;
+                ">
+                    Free demo access
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <a href="{{ url_for('subscription_management.manage_subscription') }}"
+           style="
+                display: inline-block;
+                background: #0891b2;
+                color: #ffffff;
+                padding: 11px 20px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 600;
+           ">
+
+            Manage Subscription
+
+        </a>
+
+    </div>
+
+    <p style="
+        margin-top: 15px;
+        color: #94a3b8;
+        font-size: 11px;
+    ">
+
+        Demo subscription only.
+        No real payment or paid access is granted.
+
+    </p>
+
+</section>
+
+{% endif %}
+
+<!-- END MARKETNOVA DEMO SUBSCRIPTION CARD -->
+
+
+
+        <!-- TOP TOOLBAR -->
+
+        <div class="md-toolbar">
+
+            <div class="md-toolbar-left">
+
+                <button type="button"
+                        class="md-icon-button"
+                        id="mdSidebarToggle"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="true"
+                        title="Toggle sidebar">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div class="md-breadcrumb">
+
+                    Workspace /
+
+                    <strong>Overview</strong>
+
+                </div>
+
+            </div>
+
+            <div class="md-toolbar-right">
+
+                <button type="button"
+                        class="md-search-button"
+                        id="mdOpenSearch"
+                        aria-label="Search intelligence tools">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <span>Search tools...</span>
+
+                </button>
+
+                <button type="button"
+                        class="md-icon-button"
+                        id="mdFullscreen"
+                        aria-label="Toggle fullscreen"
+                        title="Fullscreen">
+
+                    <i class="fa-solid fa-expand"></i>
+
+                </button>
+
+                <button type="button"
+                        class="md-icon-button"
+                        id="mdNotifications"
+                        aria-label="Notifications"
+                        title="Notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="md-dot"
+                          id="mdNotificationDot"></span>
+
+                </button>
+
+                <button type="button"
+                        class="md-avatar"
+                        id="mdProfile"
+                        aria-label="Guest profile"
+                        title="Guest profile">{{ account_initials }}</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="md-heading">
+
+            <div>
+
+                <h1>Marketing Intelligence</h1>
+
+                <p>
+
+                    Welcome to your business
+                    intelligence workspace.
+
+                </p>
+
+            </div>
+
+            <div class="md-heading-actions">
+
+                <select class="md-select"
+                        id="mdDateRange"
+                        aria-label="Select reporting period">
+
+                    <option value="7">
+                        Last 7 Days
+                    </option>
+
+                    <option value="30" selected>
+                        Last 30 Days
+                    </option>
+
+                    <option value="90">
+                        Last 90 Days
+                    </option>
+
+                </select>
+
+                <button type="button"
+                        class="md-button md-primary"
+                        id="mdExport">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Export Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="md-demo-notice">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <div>
+
+                <strong>Demonstration Workspace</strong>
+
+                — All financial figures, campaigns,
+                health scores and insights are
+                illustrative sample data.
+                No live business account is connected.
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             EXECUTIVE KPI CARDS
+        ================================== -->
+
+        {% set metrics = [
+
+            ["revenue", "Total Revenue",
+             "$84,560", "+18.6%",
+             "wallet", "cyan"],
+
+            ["customers", "Total Customers",
+             "12,840", "+12.4%",
+             "users", "purple"],
+
+            ["roi", "Marketing ROI",
+             "285%", "+24.8%",
+             "chart-line", "green"],
+
+            ["conversion", "Conversion Rate",
+             "5.82%", "+1.2 pp",
+             "bullseye", "orange"]
+
+        ] %}
+
+        <section class="md-kpi-grid"
+                 aria-label="Business performance indicators">
+
+            {% for metric in metrics %}
+
+            <article class="md-kpi">
+
+                <div class="md-kpi-top">
+
+                    <span>{{ metric[1] }}</span>
+
+                    <div class="md-kpi-icon md-{{ metric[5] }}">
+
+                        <i class="fa-solid fa-{{ metric[4] }}"></i>
+
+                    </div>
+
+                </div>
+
+                <strong class="md-kpi-value"
+                        id="md-kpi-{{ metric[0] }}">
+
+                    {{ metric[2] }}
+
+                </strong>
+
+                <div class="md-kpi-bottom">
+
+                    <div>
+
+                        <div class="md-kpi-change">
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+
+                            <span id="md-change-{{ metric[0] }}">
+
+                                {{ metric[3] }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="md-kpi-caption">
+
+                            vs. previous period
+
+                        </div>
+
+                    </div>
+
+                    <svg class="md-sparkline md-{{ metric[5] }}"
+                         viewBox="0 0 80 35"
+                         aria-hidden="true">
+
+                        <path
+                            d="M2 30 L15 22 L28 25 L41 13 L54 18 L66 7 L78 3"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                    </svg>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- =================================
+             REVENUE AND BUSINESS HEALTH
+        ================================== -->
+
+        <section class="md-analytics-grid"
+                 id="mdAnalytics">
+
+            <article class="md-panel">
+
+                <div class="md-panel-header">
+
+                    <div>
+
+                        <h2>Revenue Analytics</h2>
+
+                        <p>
+
+                            Revenue and marketing expenditure
+
+                        </p>
+
+                    </div>
+
+                    <select class="md-select"
+                            id="mdChartMode"
+                            aria-label="Chart display mode">
+
+                        <option value="both">
+                            Both Metrics
+                        </option>
+
+                        <option value="revenue">
+                            Revenue
+                        </option>
+
+                        <option value="expenses">
+                            Expenditure
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="md-chart-container"
+                     id="mdChartContainer">
+
+                    <canvas id="mdRevenueChart"
+                            role="img"
+                            aria-label="Illustrative revenue and expenditure chart">
+
+                        Sample revenue and expenditure data
+                        are available through Export Report.
+
+                    </canvas>
+
+                    <div class="md-chart-tooltip"
+                         id="mdChartTooltip"
+                         hidden></div>
+
+                </div>
+
+                <div class="md-chart-legend">
+
+                    <div class="md-legend-item">
+
+                        <span class="md-legend-dot md-bg-cyan"></span>
+
+                        Revenue
+
+                    </div>
+
+                    <div class="md-legend-item">
+
+                        <span class="md-legend-dot md-bg-purple"></span>
+
+                        Marketing Expenditure
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- BUSINESS HEALTH -->
+
+            <article class="md-panel">
+
+                <div class="md-panel-header">
+
+                    <div>
+
+                        <h2>Business Health</h2>
+
+                        <p>Illustrative performance score</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-heart-pulse md-green"></i>
+
+                </div>
+
+                <div class="md-health-ring">
+
+                    <svg viewBox="0 0 160 160"
+                         aria-hidden="true">
+
+                        <circle
+                            cx="80"
+                            cy="80"
+                            r="65"
+                            fill="none"
+                            stroke="var(--d-border)"
+                            stroke-width="12"/>
+
+                        <circle
+                            id="mdHealthArc"
+                            cx="80"
+                            cy="80"
+                            r="65"
+                            fill="none"
+                            stroke="#34d399"
+                            stroke-width="12"
+                            stroke-linecap="round"
+                            stroke-dasharray="359.4 408.4"
+                            transform="rotate(-90 80 80)"/>
+
+                    </svg>
+
+                    <div class="md-health-center">
+
+                        <strong id="mdHealthScore">88</strong>
+
+                        <span>OUT OF 100</span>
+
+                    </div>
+
+                </div>
+
+                <div class="md-health-status"
+                     id="mdHealthStatus">
+
+                    Strong Performance
+
+                </div>
+
+                <div class="md-health-row">
+
+                    <span>Revenue Growth</span>
+
+                    <strong class="md-green"
+                            id="mdHealthRevenue">
+
+                        92/100
+
+                    </strong>
+
+                </div>
+
+                <div class="md-health-row">
+
+                    <span>Customer Retention</span>
+
+                    <strong class="md-cyan"
+                            id="mdHealthCustomers">
+
+                        86/100
+
+                    </strong>
+
+                </div>
+
+                <div class="md-health-row">
+
+                    <span>Marketing Efficiency</span>
+
+                    <strong class="md-purple"
+                            id="mdHealthMarketing">
+
+                        90/100
+
+                    </strong>
+
+                </div>
+
+                <div class="md-health-row">
+
+                    <span>Risk Management</span>
+
+                    <strong class="md-orange"
+                            id="mdHealthRisk">
+
+                        84/100
+
+                    </strong>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             TRAFFIC SOURCES AND INSIGHTS
+        ================================== -->
+
+        <section class="md-secondary-grid">
+
+            <article class="md-panel">
+
+                <div class="md-panel-header">
+
+                    <div>
+
+                        <h2>Traffic Sources</h2>
+
+                        <p>Visitor acquisition channels</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-chart-pie md-cyan"></i>
+
+                </div>
+
+                <div class="md-traffic-layout">
+
+                    <div class="md-donut">
+
+                        <div class="md-donut-center">
+
+                            <strong id="mdVisitors">
+
+                                48.2K
+
+                            </strong>
+
+                            <span>Total Visitors</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="md-traffic-list">
+
+                        <div class="md-traffic-row">
+
+                            <div class="md-legend-item">
+
+                                <span class="md-legend-dot md-bg-cyan"></span>
+
+                                Organic Search
+
+                            </div>
+
+                            <strong>42%</strong>
+
+                        </div>
+
+                        <div class="md-traffic-row">
+
+                            <div class="md-legend-item">
+
+                                <span class="md-legend-dot md-bg-purple"></span>
+
+                                Social Media
+
+                            </div>
+
+                            <strong>28%</strong>
+
+                        </div>
+
+                        <div class="md-traffic-row">
+
+                            <div class="md-legend-item">
+
+                                <span class="md-legend-dot md-bg-green"></span>
+
+                                Paid Ads
+
+                            </div>
+
+                            <strong>20%</strong>
+
+                        </div>
+
+                        <div class="md-traffic-row">
+
+                            <div class="md-legend-item">
+
+                                <span class="md-legend-dot md-bg-orange"></span>
+
+                                Email
+
+                            </div>
+
+                            <strong>10%</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- EXAMPLE INTELLIGENCE INSIGHTS -->
+
+            <article class="md-panel md-insight-panel">
+
+                <div class="md-panel-header">
+
+                    <div>
+
+                        <h2>
+
+                            <i class="fa-solid fa-wand-magic-sparkles md-purple"></i>
+
+                            Intelligence Insights
+
+                        </h2>
+
+                        <p>Example recommendations, not live AI</p>
+
+                    </div>
+
+                </div>
+
+                <div class="md-insight">
+
+                    <div class="md-insight-icon md-green">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Growth Opportunity</h4>
+
+                        <p>
+
+                            Review high-performing acquisition
+                            channels before increasing campaign budgets.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="md-insight">
+
+                    <div class="md-insight-icon md-orange">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Cost Optimization</h4>
+
+                        <p>
+
+                            Compare acquisition costs across
+                            campaigns to identify inefficient spending.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="md-insight">
+
+                    <div class="md-insight-icon md-purple">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Customer Retention</h4>
+
+                        <p>
+
+                            Explore repeat purchase behavior
+                            and customer retention strategies.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a href="/features#ai-assistant"
+                   class="md-button md-primary">
+
+                    Explore AI Advisor
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             CAMPAIGN PERFORMANCE TABLE
+        ================================== -->
+
+        <section class="md-panel md-campaign-panel"
+                 id="mdCampaigns">
+
+            <div class="md-panel-header">
+
+                <div>
+
+                    <h2>Campaign Performance</h2>
+
+                    <p>
+
+                        Search and compare sample campaigns
+
+                    </p>
+
+                </div>
+
+                <input type="search"
+                       class="md-input"
+                       id="mdCampaignSearch"
+                       placeholder="Search campaigns..."
+                       aria-label="Search campaigns">
+
+            </div>
+
+            <div class="md-table-wrap">
+
+                <table class="md-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+
+                                <button data-sort="name">
+
+                                    Campaign
+                                    <i class="fa-solid fa-sort"></i>
+
+                                </button>
+
+                            </th>
+
+                            <th>Channel</th>
+
+                            <th>
+
+                                <button data-sort="spend">
+
+                                    Spend
+                                    <i class="fa-solid fa-sort"></i>
+
+                                </button>
+
+                            </th>
+
+                            <th>
+
+                                <button data-sort="revenue">
+
+                                    Revenue
+                                    <i class="fa-solid fa-sort"></i>
+
+                                </button>
+
+                            </th>
+
+                            <th>
+
+                                <button data-sort="conversions">
+
+                                    Conversions
+                                    <i class="fa-solid fa-sort"></i>
+
+                                </button>
+
+                            </th>
+
+                            <th>
+
+                                <button data-sort="roas">
+
+                                    ROAS
+                                    <i class="fa-solid fa-sort"></i>
+
+                                </button>
+
+                            </th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="mdCampaignBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="md-table-footer"
+                 id="mdCampaignCount"
+                 aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- =================================
+             ALL 18 INTELLIGENCE TOOLS
+        ================================== -->
+
+        <section class="md-panel md-tools-panel"
+                 id="mdTools">
+
+            <div class="md-panel-header">
+
+                <div>
+
+                    <h2>AI Intelligence Center</h2>
+
+                    <p>
+
+                        Explore all 18 platform capabilities.
+                        Most intelligence engines are planned.
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="md-button"
+                        id="mdShowTools">
+
+                    Show All 18 Tools
+
+                    <i class="fa-solid fa-arrow-down"></i>
+
+                </button>
+
+            </div>
+
+            <div class="md-tools-grid">
+
+                {% for tool in tools %}
+
+                <a
+                    href="{% if tool[0] == 'academy' %}/resources{% else %}/features#{{ tool[0] }}{% endif %}"
+                    class="md-tool"
+                    data-tool="{{ tool[2] }}"
+                    data-description="{{ tool[3] }}"
+                    {% if loop.index > 6 %}hidden{% endif %}>
+
+                    <div class="md-tool-icon">
+
+                        <i class="fa-solid fa-{{ tool[1] }}"></i>
+
+                    </div>
+
+                    <h3>{{ tool[2] }}</h3>
+
+                    <p>{{ tool[3] }}</p>
+
+                    <span class="md-tool-link">
+
+                        {% if tool[0] == "academy" %}
+
+                        Open Academy
+
+                        {% else %}
+
+                        Explore Feature
+
+                        {% endif %}
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RECENT ACTIVITY
+        ================================== -->
+
+        <section class="md-panel">
+
+            <div class="md-panel-header">
+
+                <div>
+
+                    <h2>Workspace Activity</h2>
+
+                    <p>Current dashboard session</p>
+
+                </div>
+
+                <i class="fa-solid fa-clock-rotate-left md-cyan"></i>
+
+            </div>
+
+            <div id="mdActivityList"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         GLOBAL SEARCH DIALOG
+    ====================================== -->
+
+    <dialog class="md-dialog"
+            id="mdSearchDialog"
+            aria-labelledby="mdSearchTitle">
+
+        <div class="md-dialog-header">
+
+            <h2 id="mdSearchTitle">
+
+                Search Intelligence Tools
+
+            </h2>
+
+            <button type="button"
+                    class="md-icon-button md-close-dialog"
+                    aria-label="Close search">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <input type="search"
+               id="mdGlobalSearch"
+               class="md-input"
+               placeholder="Search analytics, AI, datasets..."
+               aria-label="Search all tools">
+
+        <div class="md-search-results"
+             id="mdSearchResults"></div>
+
+    </dialog>
+
+
+    <!-- NOTIFICATION DIALOG -->
+
+    <dialog class="md-dialog"
+            id="mdNotificationDialog"
+            aria-labelledby="mdNotificationTitle">
+
+        <div class="md-dialog-header">
+
+            <h2 id="mdNotificationTitle">
+
+                Notifications
+
+            </h2>
+
+            <button type="button"
+                    class="md-icon-button md-close-dialog"
+                    aria-label="Close notifications">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="md-insight">
+
+            <div class="md-insight-icon md-cyan">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+            <div>
+
+                <h4>Welcome to MarketNova AI</h4>
+
+                <p>Your demonstration workspace is ready.</p>
+
+            </div>
+
+        </div>
+
+        <div class="md-insight">
+
+            <div class="md-insight-icon md-purple">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+            <div>
+
+                <h4>AI Academy Available</h4>
+
+                <p>
+
+                    Explore learning modules,
+                    quizzes and marketing calculators.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="md-button md-primary"
+                id="mdReadNotifications">
+
+            Mark All as Read
+
+        </button>
+
+    </dialog>
+
+
+    <!-- GUEST PROFILE DIALOG -->
+
+    <dialog class="md-dialog"
+            id="mdProfileDialog"
+            aria-labelledby="mdProfileTitle">
+
+        <div class="md-dialog-header">
+
+            <h2 id="mdProfileTitle">
+
+                Guest Workspace
+
+            </h2>
+
+            <button type="button"
+                    class="md-icon-button md-close-dialog"
+                    aria-label="Close profile">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <p>
+
+            You are viewing the demonstration dashboard.
+            Secure user authentication and personal
+            workspace management will be connected
+            during backend development.
+
+        </p>
+
+        <div class="md-heading-actions">
+
+            <a href="/login"
+               class="md-button md-primary">
+
+                Login Page
+
+            </a>
+
+            <a href="/register"
+               class="md-button">
+
+                Registration Page
+
+            </a>
+
+        </div>
+
+    </dialog>
+
+
+    <div class="md-toast"
+         id="mdToast"
+         role="status"
+         aria-live="polite"
+         hidden></div>
+
+</div>
+
+
+<!-- =========================================
+     DASHBOARD JAVASCRIPT ENGINE
+========================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const dashboard = document.getElementById(
+        "mnDashboard"
+    );
+
+    const dateRange = document.getElementById(
+        "mdDateRange"
+    );
+
+    const chartMode = document.getElementById(
+        "mdChartMode"
+    );
+
+    const canvas = document.getElementById(
+        "mdRevenueChart"
+    );
+
+    const ctx = canvas.getContext("2d");
+
+    const tooltip = document.getElementById(
+        "mdChartTooltip"
+    );
+
+    const currency = new Intl.NumberFormat("en-US", {
+
+        style: "currency",
+
+        currency: "USD",
+
+        maximumFractionDigits: 0
+
+    });
+
+    const number = new Intl.NumberFormat("en-US");
+
+    let toastTimer;
+
+    let chartPoints = [];
+
+
+    /* =====================================
+       DEMONSTRATION DATA
+    ====================================== */
+
+    const demoData = {
+
+        "7": {
+
+            labels: [
+                "Day 1", "Day 2", "Day 3",
+                "Day 4", "Day 5", "Day 6", "Day 7"
+            ],
+
+            revenue: [
+                2100, 2600, 2300,
+                3200, 2900, 3800, 4350
+            ],
+
+            expenses: [
+                700, 850, 760,
+                980, 890, 1100, 1200
+            ],
+
+            customers: 2840,
+
+            roi: 240,
+
+            conversion: 4.92,
+
+            visitors: "11.8K",
+
+            health: [85,82,88,81],
+
+            changes: [
+                "+8.4%", "+6.2%",
+                "+12.1%", "+0.6 pp"
+            ]
+
+        },
+
+        "30": {
+
+            labels: [
+                "Days 1-5", "6-10", "11-15",
+                "16-20", "21-25", "26-30"
+            ],
+
+            revenue: [
+                8500, 11200, 10400,
+                15600, 17800, 21060
+            ],
+
+            expenses: [
+                3000, 3400, 2900,
+                4200, 4300, 5000
+            ],
+
+            customers: 12840,
+
+            roi: 285,
+
+            conversion: 5.82,
+
+            visitors: "48.2K",
+
+            health: [92,86,90,84],
+
+            changes: [
+                "+18.6%", "+12.4%",
+                "+24.8%", "+1.2 pp"
+            ]
+
+        },
+
+        "90": {
+
+            labels: [
+                "Days 1-15", "16-30", "31-45",
+                "46-60", "61-75", "76-90"
+            ],
+
+            revenue: [
+                24500, 32000, 28600,
+                41000, 48200, 56000
+            ],
+
+            expenses: [
+                8500, 9600, 9200,
+                12000, 13800, 15000
+            ],
+
+            customers: 36420,
+
+            roi: 310,
+
+            conversion: 6.15,
+
+            visitors: "142.6K",
+
+            health: [94,89,92,87],
+
+            changes: [
+                "+24.2%", "+19.8%",
+                "+31.5%", "+1.8 pp"
+            ]
+
+        }
+
+    };
+
+
+    /* =====================================
+       CAMPAIGN DATA
+    ====================================== */
+
+    const campaigns = [
+
+        {
+            name: "Search Growth Campaign",
+            channel: "Google Search",
+            spend: 4200,
+            revenue: 18900,
+            conversions: 315,
+            status: "Active"
+        },
+
+        {
+            name: "Social Awareness",
+            channel: "Social Media",
+            spend: 2800,
+            revenue: 9800,
+            conversions: 164,
+            status: "Active"
+        },
+
+        {
+            name: "Customer Retention",
+            channel: "Email",
+            spend: 900,
+            revenue: 7200,
+            conversions: 120,
+            status: "Completed"
+        },
+
+        {
+            name: "Brand Discovery",
+            channel: "Display Ads",
+            spend: 1800,
+            revenue: 3600,
+            conversions: 60,
+            status: "Paused"
+        },
+
+        {
+            name: "Product Launch",
+            channel: "Paid Social",
+            spend: 3500,
+            revenue: 14700,
+            conversions: 245,
+            status: "Active"
+        },
+
+        {
+            name: "Remarketing Campaign",
+            channel: "Search Ads",
+            spend: 1500,
+            revenue: 8400,
+            conversions: 140,
+            status: "Active"
+        }
+
+    ].map(function(campaign) {
+
+        return {
+
+            ...campaign,
+
+            roas: campaign.revenue / campaign.spend
+
+        };
+
+    });
+
+    let sortKey = "revenue";
+
+    let sortDirection = -1;
+
+
+    /* =====================================
+       TOAST NOTIFICATIONS
+    ====================================== */
+
+    function showToast(message) {
+
+        const toast = document.getElementById(
+            "mdToast"
+        );
+
+        toast.textContent = message;
+
+        toast.hidden = false;
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function() {
+
+            toast.hidden = true;
+
+        }, 3500);
+
+    }
+
+
+    /* =====================================
+       ACTIVITY HISTORY
+    ====================================== */
+
+    function addActivity(title, description) {
+
+        const list = document.getElementById(
+            "mdActivityList"
+        );
+
+        const row = document.createElement("div");
+
+        row.className = "md-activity";
+
+        const icon = document.createElement("div");
+
+        icon.className = "md-activity-icon";
+
+        const symbol = document.createElement("i");
+
+        symbol.className = "fa-solid fa-clock";
+
+        icon.appendChild(symbol);
+
+        const content = document.createElement("div");
+
+        content.className = "md-activity-content";
+
+        const heading = document.createElement("h4");
+
+        heading.textContent = title;
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = description;
+
+        const time = document.createElement("time");
+
+        time.textContent = new Date().toLocaleTimeString();
+
+        content.append(heading, paragraph);
+
+        row.append(icon, content, time);
+
+        list.prepend(row);
+
+        while (list.children.length > 8) {
+
+            list.lastElementChild.remove();
+
+        }
+
+    }
+
+
+    /* =====================================
+       UPDATE KPI CARDS
+    ====================================== */
+
+    function updateMetrics() {
+
+        const data = demoData[dateRange.value];
+
+        const totalRevenue = data.revenue.reduce(
+
+            function(total, value) {
+
+                return total + value;
+
+            },
+
+            0
+
+        );
+
+        document.getElementById(
+            "md-kpi-revenue"
+        ).textContent = currency.format(totalRevenue);
+
+        document.getElementById(
+            "md-kpi-customers"
+        ).textContent = number.format(data.customers);
+
+        document.getElementById(
+            "md-kpi-roi"
+        ).textContent = data.roi + "%";
+
+        document.getElementById(
+            "md-kpi-conversion"
+        ).textContent = data.conversion.toFixed(2) + "%";
+
+        [
+
+            "revenue",
+
+            "customers",
+
+            "roi",
+
+            "conversion"
+
+        ].forEach(function(key, index) {
+
+            document.getElementById(
+
+                "md-change-" + key
+
+            ).textContent = data.changes[index];
+
+        });
+
+        document.getElementById(
+            "mdVisitors"
+        ).textContent = data.visitors;
+
+        const score = Math.round(
+
+            data.health.reduce(function(a,b) {
+
+                return a + b;
+
+            }, 0) / data.health.length
+
+        );
+
+        document.getElementById(
+            "mdHealthScore"
+        ).textContent = score;
+
+        document.getElementById(
+            "mdHealthArc"
+        ).setAttribute(
+
+            "stroke-dasharray",
+
+            (408.4 * score / 100) + " 408.4"
+
+        );
+
+        document.getElementById(
+            "mdHealthStatus"
+        ).textContent = score >= 85
+
+            ? "Strong Performance"
+
+            : "Good Performance";
+
+        [
+
+            "mdHealthRevenue",
+
+            "mdHealthCustomers",
+
+            "mdHealthMarketing",
+
+            "mdHealthRisk"
+
+        ].forEach(function(id, index) {
+
+            document.getElementById(
+                id
+            ).textContent = data.health[index] + "/100";
+
+        });
+
+    }
+
+
+    /* =====================================
+       RESPONSIVE CANVAS CHART
+    ====================================== */
+
+    function drawChart() {
+
+        if (!ctx) {
+
+            return;
+
+        }
+
+        const data = demoData[dateRange.value];
+
+        const width = canvas.clientWidth;
+
+        const height = 290;
+
+        if (width < 50) {
+
+            return;
+
+        }
+
+        const ratio = window.devicePixelRatio || 1;
+
+        canvas.width = Math.round(width * ratio);
+
+        canvas.height = Math.round(height * ratio);
+
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+
+        ctx.clearRect(0,0,width,height);
+
+        const styles = getComputedStyle(dashboard);
+
+        const muted = styles.getPropertyValue(
+            "--d-muted"
+        ).trim();
+
+        const border = styles.getPropertyValue(
+            "--d-border"
+        ).trim();
+
+        const left = 52;
+
+        const right = 15;
+
+        const top = 20;
+
+        const bottom = 38;
+
+        const plotWidth = width - left - right;
+
+        const plotHeight = height - top - bottom;
+
+        if (plotWidth <= 0) {
+
+            return;
+
+        }
+
+        const largest = Math.max(
+
+            ...data.revenue,
+
+            ...data.expenses
+
+        );
+
+        const maxValue = Math.ceil(
+
+            largest / 5000
+
+        ) * 5000;
+
+
+        function xPosition(index) {
+
+            return left + index * (
+
+                plotWidth / (data.labels.length - 1)
+
+            );
+
+        }
+
+
+        function yPosition(value) {
+
+            return top + plotHeight -
+
+                value / maxValue * plotHeight;
+
+        }
+
+
+        /* GRID LINES */
+
+        ctx.font = "11px Arial";
+
+        ctx.fillStyle = muted;
+
+        ctx.textAlign = "right";
+
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= 4; i++) {
+
+            const value = maxValue * i / 4;
+
+            const y = yPosition(value);
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = border;
+
+            ctx.setLineDash([4,4]);
+
+            ctx.moveTo(left,y);
+
+            ctx.lineTo(width-right,y);
+
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            ctx.fillText(
+
+                "$" + (value / 1000).toFixed(
+
+                    value % 1000 === 0 ? 0 : 1
+
+                ) + "k",
+
+                left - 9,
+
+                y
+
+            );
+
+        }
+
+
+        /* X AXIS LABELS */
+
+        ctx.textAlign = "center";
+
+        ctx.textBaseline = "top";
+
+        data.labels.forEach(function(label,index) {
+
+            if (
+
+                width < 420 &&
+
+                index % 2 !== 0 &&
+
+                index !== data.labels.length - 1
+
+            ) {
+
+                return;
+
+            }
+
+            ctx.fillText(
+
+                label,
+
+                xPosition(index),
+
+                height - bottom + 13
+
+            );
+
+        });
+
+
+        /* DRAW SERIES */
+
+        function drawSeries(values,color,fillArea) {
+
+            if (fillArea) {
+
+                const gradient = ctx.createLinearGradient(
+
+                    0,top,0,height-bottom
+
+                );
+
+                gradient.addColorStop(
+
+                    0,"rgba(56,189,248,.22)"
+
+                );
+
+                gradient.addColorStop(
+
+                    1,"rgba(56,189,248,0)"
+
+                );
+
+                ctx.beginPath();
+
+                values.forEach(function(value,index) {
+
+                    const x = xPosition(index);
+
+                    const y = yPosition(value);
+
+                    if (index === 0) {
+
+                        ctx.moveTo(x,y);
+
+                    } else {
+
+                        ctx.lineTo(x,y);
+
+                    }
+
+                });
+
+                ctx.lineTo(
+
+                    xPosition(values.length-1),
+
+                    height-bottom
+
+                );
+
+                ctx.lineTo(left,height-bottom);
+
+                ctx.closePath();
+
+                ctx.fillStyle = gradient;
+
+                ctx.fill();
+
+            }
+
+            ctx.beginPath();
+
+            ctx.strokeStyle = color;
+
+            ctx.lineWidth = 2.5;
+
+            ctx.lineJoin = "round";
+
+            ctx.lineCap = "round";
+
+            values.forEach(function(value,index) {
+
+                const x = xPosition(index);
+
+                const y = yPosition(value);
+
+                if (index === 0) {
+
+                    ctx.moveTo(x,y);
+
+                } else {
+
+                    ctx.lineTo(x,y);
+
+                }
+
+            });
+
+            ctx.stroke();
+
+            values.forEach(function(value,index) {
+
+                ctx.beginPath();
+
+                ctx.fillStyle = color;
+
+                ctx.arc(
+
+                    xPosition(index),
+
+                    yPosition(value),
+
+                    3,
+
+                    0,
+
+                    Math.PI * 2
+
+                );
+
+                ctx.fill();
+
+            });
+
+        }
+
+
+        if (chartMode.value !== "expenses") {
+
+            drawSeries(data.revenue,"#38bdf8",true);
+
+        }
+
+        if (chartMode.value !== "revenue") {
+
+            drawSeries(data.expenses,"#a78bfa",false);
+
+        }
+
+
+        chartPoints = data.labels.map(
+
+            function(label,index) {
+
+                return {
+
+                    x: xPosition(index),
+
+                    label: label,
+
+                    revenue: data.revenue[index],
+
+                    expenses: data.expenses[index]
+
+                };
+
+            }
+
+        );
+
+    }
+
+
+    /* =====================================
+       CHART HOVER TOOLTIP
+    ====================================== */
+
+    canvas.addEventListener("pointermove",function(event) {
+
+        if (!chartPoints.length) {
+
+            return;
+
+        }
+
+        const rect = canvas.getBoundingClientRect();
+
+        const mouseX = event.clientX - rect.left;
+
+        const point = chartPoints.reduce(
+
+            function(nearest,current) {
+
+                return Math.abs(current.x-mouseX) <
+
+                    Math.abs(nearest.x-mouseX)
+
+                    ? current
+
+                    : nearest;
+
+            }
+
+        );
+
+        tooltip.replaceChildren();
+
+        const heading = document.createElement("strong");
+
+        heading.textContent = point.label;
+
+        tooltip.appendChild(heading);
+
+        if (chartMode.value !== "expenses") {
+
+            const revenue = document.createElement("div");
+
+            revenue.textContent =
+
+                "Revenue: " +
+
+                currency.format(point.revenue);
+
+            tooltip.appendChild(revenue);
+
+        }
+
+        if (chartMode.value !== "revenue") {
+
+            const expenses = document.createElement("div");
+
+            expenses.textContent =
+
+                "Expenditure: " +
+
+                currency.format(point.expenses);
+
+            tooltip.appendChild(expenses);
+
+        }
+
+        tooltip.hidden = false;
+
+        tooltip.style.left = Math.max(
+
+            0,
+
+            Math.min(
+
+                point.x + 10,
+
+                canvas.clientWidth - tooltip.offsetWidth
+
+            )
+
+        ) + "px";
+
+        tooltip.style.top = "12px";
+
+    });
+
+    canvas.addEventListener("pointerleave",function() {
+
+        tooltip.hidden = true;
+
+    });
+
+
+    /* =====================================
+       DATE RANGE AND CHART FILTERS
+    ====================================== */
+
+    dateRange.addEventListener("change",function() {
+
+        updateMetrics();
+
+        drawChart();
+
+        tooltip.hidden = true;
+
+        addActivity(
+
+            "Reporting period changed",
+
+            "Selected last " + dateRange.value + " days."
+
+        );
+
+    });
+
+    chartMode.addEventListener("change",function() {
+
+        tooltip.hidden = true;
+
+        drawChart();
+
+    });
+
+
+    /* =====================================
+       CAMPAIGN TABLE ENGINE
+    ====================================== */
+
+    const campaignSearch = document.getElementById(
+        "mdCampaignSearch"
+    );
+
+
+    function getFilteredCampaigns() {
+
+        const search = campaignSearch.value
+
+            .trim()
+
+            .toLowerCase();
+
+        return campaigns.filter(function(campaign) {
+
+            return [
+
+                campaign.name,
+
+                campaign.channel,
+
+                campaign.status
+
+            ].join(" ").toLowerCase().includes(search);
+
+        }).sort(function(a,b) {
+
+            if (typeof a[sortKey] === "string") {
+
+                return a[sortKey].localeCompare(
+
+                    b[sortKey]
+
+                ) * sortDirection;
+
+            }
+
+            return (
+
+                a[sortKey] - b[sortKey]
+
+            ) * sortDirection;
+
+        });
+
+    }
+
+
+    function renderCampaigns() {
+
+        const body = document.getElementById(
+            "mdCampaignBody"
+        );
+
+        body.replaceChildren();
+
+        const filtered = getFilteredCampaigns();
+
+        filtered.forEach(function(campaign) {
+
+            const row = document.createElement("tr");
+
+            const values = [
+
+                campaign.name,
+
+                campaign.channel,
+
+                currency.format(campaign.spend),
+
+                currency.format(campaign.revenue),
+
+                number.format(campaign.conversions),
+
+                campaign.roas.toFixed(2) + "x"
+
+            ];
+
+            values.forEach(function(value,index) {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value;
+
+                if (index === 0) {
+
+                    cell.className = "md-campaign-name";
+
+                }
+
+                row.appendChild(cell);
+
+            });
+
+            const statusCell = document.createElement("td");
+
+            const status = document.createElement("span");
+
+            status.className =
+
+                "md-status md-status-" +
+
+                campaign.status.toLowerCase();
+
+            status.textContent = campaign.status;
+
+            statusCell.appendChild(status);
+
+            row.appendChild(statusCell);
+
+            body.appendChild(row);
+
+        });
+
+        if (filtered.length === 0) {
+
+            const row = document.createElement("tr");
+
+            const cell = document.createElement("td");
+
+            cell.colSpan = 7;
+
+            cell.textContent = "No matching campaigns found.";
+
+            row.appendChild(cell);
+
+            body.appendChild(row);
+
+        }
+
+        document.getElementById(
+            "mdCampaignCount"
+        ).textContent =
+
+            "Showing " + filtered.length +
+
+            " of " + campaigns.length +
+
+            " sample campaigns. Campaign data is independent of the overview date filter.";
+
+    }
+
+
+    campaignSearch.addEventListener(
+
+        "input",
+
+        renderCampaigns
+
+    );
+
+
+    document.querySelectorAll(
+        ".md-table [data-sort]"
+    ).forEach(function(button) {
+
+        button.addEventListener("click",function() {
+
+            const key = button.dataset.sort;
+
+            if (sortKey === key) {
+
+                sortDirection *= -1;
+
+            } else {
+
+                sortKey = key;
+
+                sortDirection = key === "name" ? 1 : -1;
+
+            }
+
+            document.querySelectorAll(
+                ".md-table th"
+            ).forEach(function(header) {
+
+                header.removeAttribute("aria-sort");
+
+            });
+
+            button.closest("th").setAttribute(
+
+                "aria-sort",
+
+                sortDirection === 1
+
+                    ? "ascending"
+
+                    : "descending"
+
+            );
+
+            renderCampaigns();
+
+        });
+
+    });
+
+
+    /* =====================================
+       SIDEBAR COLLAPSE
+    ====================================== */
+
+    document.getElementById(
+        "mdSidebarToggle"
+    ).addEventListener("click",function() {
+
+        const collapsed = dashboard.classList.toggle(
+
+            "md-collapsed"
+
+        );
+
+        this.setAttribute(
+
+            "aria-expanded",
+
+            String(!collapsed)
+
+        );
+
+        requestAnimationFrame(drawChart);
+
+    });
+
+
+    /* =====================================
+       FULLSCREEN WORKSPACE
+    ====================================== */
+
+    document.getElementById(
+        "mdFullscreen"
+    ).addEventListener("click",async function() {
+
+        try {
+
+            if (!document.fullscreenElement) {
+
+                if (!dashboard.requestFullscreen) {
+
+                    throw new Error("Fullscreen unavailable");
+
+                }
+
+                await dashboard.requestFullscreen();
+
+            } else {
+
+                await document.exitFullscreen();
+
+            }
+
+        } catch(error) {
+
+            showToast(
+
+                "Fullscreen is unavailable in this browser."
+
+            );
+
+        }
+
+    });
+
+    document.addEventListener(
+
+        "fullscreenchange",
+
+        function() {
+
+            const icon = document.querySelector(
+
+                "#mdFullscreen i"
+
+            );
+
+            icon.className = document.fullscreenElement
+
+                ? "fa-solid fa-compress"
+
+                : "fa-solid fa-expand";
+
+            drawChart();
+
+        }
+
+    );
+
+
+    /* =====================================
+       TOOL GRID EXPANSION
+    ====================================== */
+
+    const toolCards = Array.from(
+
+        document.querySelectorAll(".md-tool")
+
+    );
+
+    let showAllTools = false;
+
+    document.getElementById(
+        "mdShowTools"
+    ).addEventListener("click",function() {
+
+        showAllTools = !showAllTools;
+
+        toolCards.forEach(function(card,index) {
+
+            card.hidden = !showAllTools && index >= 6;
+
+        });
+
+        this.textContent = showAllTools
+
+            ? "Show Fewer Tools"
+
+            : "Show All 18 Tools";
+
+    });
+
+
+    /* =====================================
+       GLOBAL TOOL SEARCH
+    ====================================== */
+
+    const searchDialog = document.getElementById(
+        "mdSearchDialog"
+    );
+
+    const globalSearch = document.getElementById(
+        "mdGlobalSearch"
+    );
+
+
+    function renderSearchResults() {
+
+        const query = globalSearch.value
+
+            .trim()
+
+            .toLowerCase();
+
+        const results = document.getElementById(
+            "mdSearchResults"
+        );
+
+        results.replaceChildren();
+
+        const matches = toolCards.filter(function(card) {
+
+            return (
+
+                card.dataset.tool + " " +
+
+                card.dataset.description
+
+            ).toLowerCase().includes(query);
+
+        });
+
+        matches.forEach(function(card) {
+
+            const link = document.createElement("a");
+
+            link.className = "md-search-result";
+
+            link.href = card.getAttribute("href");
+
+            const icon = document.createElement("i");
+
+            icon.className = "fa-solid fa-arrow-right";
+
+            const text = document.createElement("span");
+
+            text.textContent = card.dataset.tool;
+
+            link.append(icon,text);
+
+            results.appendChild(link);
+
+        });
+
+        if (matches.length === 0) {
+
+            const message = document.createElement("p");
+
+            message.textContent = "No matching tools found.";
+
+            results.appendChild(message);
+
+        }
+
+    }
+
+
+    function openSearch() {
+
+        globalSearch.value = "";
+
+        renderSearchResults();
+
+        if (!searchDialog.open) {
+
+            searchDialog.showModal();
+
+        }
+
+        globalSearch.focus();
+
+    }
+
+    document.getElementById(
+        "mdOpenSearch"
+    ).addEventListener("click",openSearch);
+
+    globalSearch.addEventListener(
+
+        "input",
+
+        renderSearchResults
+
+    );
+
+
+    /* =====================================
+       NOTIFICATIONS AND PROFILE
+    ====================================== */
+
+    document.getElementById(
+        "mdNotifications"
+    ).addEventListener("click",function() {
+
+        document.getElementById(
+
+            "mdNotificationDialog"
+
+        ).showModal();
+
+    });
+
+    document.getElementById(
+        "mdReadNotifications"
+    ).addEventListener("click",function() {
+
+        document.getElementById(
+
+            "mdNotificationDot"
+
+        ).hidden = true;
+
+        this.disabled = true;
+
+        this.textContent = "All Notifications Read";
+
+        showToast("Notifications marked as read.");
+
+    });
+
+    document.getElementById(
+        "mdProfile"
+    ).addEventListener("click",function() {
+
+        document.getElementById(
+
+            "mdProfileDialog"
+
+        ).showModal();
+
+    });
+
+    document.querySelectorAll(
+        ".md-close-dialog"
+    ).forEach(function(button) {
+
+        button.addEventListener("click",function() {
+
+            button.closest("dialog").close();
+
+        });
+
+    });
+
+
+    /* =====================================
+       CSV REPORT EXPORT
+    ====================================== */
+
+    function csvValue(value) {
+
+        return '"' +
+
+            String(value).replace(/"/g,'""') +
+
+            '"';
+
+    }
+
+
+    document.getElementById(
+        "mdExport"
+    ).addEventListener("click",function() {
+
+        const data = demoData[dateRange.value];
+
+        const rows = [
+
+            ["MarketNova AI Demonstration Report"],
+
+            ["Reporting Period",dateRange.value + " days"],
+
+            ["Data Type","Illustrative sample data"],
+
+            [],
+
+            ["Metric","Value"],
+
+            [
+
+                "Total Revenue USD",
+
+                data.revenue.reduce(
+
+                    function(a,b) {
+
+                        return a+b;
+
+                    },0
+
+                )
+
+            ],
+
+            ["Customers",data.customers],
+
+            ["Illustrative ROI Percent",data.roi],
+
+            ["Conversion Rate Percent",data.conversion],
+
+            [],
+
+            ["Period","Revenue USD","Expenditure USD"]
+
+        ];
+
+        data.labels.forEach(function(label,index) {
+
+            rows.push([
+
+                label,
+
+                data.revenue[index],
+
+                data.expenses[index]
+
+            ]);
+
+        });
+
+        rows.push([]);
+
+        rows.push([
+
+            "Sample campaigns - independent of date filter"
+
+        ]);
+
+        rows.push([
+
+            "Campaign",
+
+            "Channel",
+
+            "Spend USD",
+
+            "Revenue USD",
+
+            "Conversions",
+
+            "ROAS",
+
+            "Status"
+
+        ]);
+
+        getFilteredCampaigns().forEach(function(campaign) {
+
+            rows.push([
+
+                campaign.name,
+
+                campaign.channel,
+
+                campaign.spend,
+
+                campaign.revenue,
+
+                campaign.conversions,
+
+                campaign.roas.toFixed(2),
+
+                campaign.status
+
+            ]);
+
+        });
+
+        const content = rows.map(function(row) {
+
+            return row.map(csvValue).join(",");
+
+        }).join("\r\n");
+
+        const blob = new Blob(
+
+            ["\uFEFF" + content],
+
+            {type:"text/csv;charset=utf-8"}
+
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+
+            "marketnova-demo-report-" +
+
+            dateRange.value + "-days.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(function() {
+
+            URL.revokeObjectURL(url);
+
+        },1000);
+
+        addActivity(
+
+            "Report export requested",
+
+            "Demonstration CSV report generated."
+
+        );
+
+        showToast("CSV report generated.");
+
+    });
+
+
+    /* =====================================
+       RESPONSIVE CHART AND THEME OBSERVER
+    ====================================== */
+
+    if (typeof ResizeObserver !== "undefined") {
+
+        const observer = new ResizeObserver(function() {
+
+            drawChart();
+
+        });
+
+        observer.observe(
+
+            document.getElementById("mdChartContainer")
+
+        );
+
+    } else {
+
+        window.addEventListener("resize",drawChart);
+
+    }
+
+    const themeObserver = new MutationObserver(function() {
+
+        drawChart();
+
+    });
+
+    themeObserver.observe(document.documentElement,{
+
+        attributes: true,
+
+        attributeFilter: ["data-theme"]
+
+    });
+
+    themeObserver.observe(document.body,{
+
+        attributes: true,
+
+        attributeFilter: ["data-theme"]
+
+    });
+
+
+    /* =====================================
+       INITIALIZE DASHBOARD
+    ====================================== */
+
+    updateMetrics();
+
+    renderCampaigns();
+
+    drawChart();
+
+    addActivity(
+
+        "Dashboard opened",
+
+        "MarketNova AI demonstration workspace initialized."
+
+    );
+
+});
+
+</script>
+
+{% endblock %}
