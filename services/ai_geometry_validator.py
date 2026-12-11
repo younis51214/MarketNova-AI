@@ -43,10 +43,10 @@ class AIGeometryValidator:
             raise ValueError("Invalid numeric value.")
 
         if not minimum <= value <= maximum:
-            raise ValueError("Non-finite numeric value.")
-
-        if not minimum <= value <= maximum:
             raise ValueError("Numeric value out of range.")
+
+        if not math.isfinite(value):
+            raise ValueError("Non-finite numeric value.")
 
         return round(float(value), 4)
 
@@ -67,13 +67,19 @@ class AIGeometryValidator:
         if not isinstance(value, str):
             raise ValueError("Invalid text value.")
 
+        if len(value) > maximum * 2:
+            raise ValueError("Text exceeds maximum size.")
+
+        if any(
+            ord(char) < 32 and char not in "\n\r\t"
+            for char in value
+        ):
+            raise ValueError("Invalid text characters.")
+
         value = " ".join(value.split())
 
         if not value or len(value) > maximum:
             raise ValueError("Invalid text length.")
-
-        if any(ord(char) < 32 for char in value):
-            raise ValueError("Invalid text characters.")
 
         return value
 
@@ -87,6 +93,160 @@ class AIGeometryValidator:
             raise ValueError("Invalid hexadecimal color.")
 
         return value.upper()
+
+    @classmethod
+    def validate_parameters(cls, shape, parameters):
+
+        if not isinstance(parameters, dict):
+            raise ValueError("Invalid shape parameters.")
+
+        if shape == "partial_arc":
+
+            allowed = {
+                "start_angle",
+                "arc_angle",
+                "tube_radius"
+            }
+
+            if set(parameters) - allowed:
+                raise ValueError("Invalid arc parameters.")
+
+            return {
+                "start_angle": cls.number(
+                    parameters.get("start_angle", 0),
+                    -360, 360
+                ),
+                "arc_angle": cls.number(
+                    parameters.get("arc_angle", 180),
+                    10, 350
+                ),
+                "tube_radius": cls.number(
+                    parameters.get("tube_radius", 0.06),
+                    0.01, 0.25
+                )
+            }
+
+        if shape == "curved_tube":
+
+            allowed = {"points", "radius"}
+
+            if set(parameters) - allowed:
+                raise ValueError("Invalid tube parameters.")
+
+            points = parameters.get("points")
+
+            if (
+                not isinstance(points, list)
+                or not 2 <= len(points) <= cls.MAX_POINTS
+            ):
+                raise ValueError("Invalid curve points.")
+
+            points = [
+                cls.vector(point, -1, 1)
+                for point in points
+            ]
+
+            for first, second in zip(points, points[1:]):
+
+                if math.dist(first, second) < 0.001:
+                    raise ValueError("Duplicate curve points.")
+
+            return {
+                "points": points,
+                "radius": cls.number(
+                    parameters.get("radius", 0.05),
+                    0.01, 0.25
+                )
+            }
+
+        if shape == "tapered_cylinder":
+
+            allowed = {
+                "top_radius",
+                "bottom_radius"
+            }
+
+            if set(parameters) - allowed:
+                raise ValueError("Invalid cylinder parameters.")
+
+            return {
+                "top_radius": cls.number(
+                    parameters.get("top_radius", 0.35),
+                    0.01, 1
+                ),
+                "bottom_radius": cls.number(
+                    parameters.get("bottom_radius", 0.5),
+                    0.01, 1
+                )
+            }
+
+        if shape in {"rounded_box", "rounded_panel"}:
+
+            if set(parameters) - {"radius"}:
+                raise ValueError("Invalid rounding parameters.")
+
+            return {
+                "radius": cls.number(
+                    parameters.get("radius", 0.12),
+                    0.01, 0.45
+                )
+            }
+
+        if shape == "lathe":
+
+            if set(parameters) - {"profile"}:
+                raise ValueError("Invalid profile parameters.")
+
+            profile = parameters.get("profile")
+
+            if (
+                not isinstance(profile, list)
+                or not 3 <= len(profile) <= cls.MAX_POINTS
+            ):
+                raise ValueError("Invalid lathe profile.")
+
+            validated = []
+
+            for point in profile:
+
+                if (
+                    not isinstance(point, list)
+                    or len(point) != 2
+                ):
+                    raise ValueError("Invalid profile point.")
+
+                validated.append([
+                    cls.number(point[0], 0, 1),
+                    cls.number(point[1], -1, 1)
+                ])
+
+            if max(p[0] for p in validated) < 0.01:
+                raise ValueError("Profile has no width.")
+
+            for first, second in zip(
+                validated, validated[1:]
+            ):
+                if second[1] < first[1]:
+                    raise ValueError(
+                        "Profile must progress upward."
+                    )
+
+                if math.dist(first, second) < 0.001:
+                    raise ValueError(
+                        "Duplicate profile points."
+                    )
+
+            if validated[-1][1] - validated[0][1] < 0.01:
+                raise ValueError("Profile has no height.")
+
+            return {"profile": validated}
+
+        if parameters:
+            raise ValueError(
+                "Unexpected parameters for geometry shape."
+            )
+
+        return {}
 
     @classmethod
     def validate_component(cls, component):
@@ -110,7 +270,10 @@ class AIGeometryValidator:
 
         shape = component.get("shape")
 
-        if not isinstance(shape, str) or shape not in cls.SHAPES:
+        if (
+            not isinstance(shape, str)
+            or shape not in cls.SHAPES
+        ):
             raise ValueError("Unsupported geometry shape.")
 
         material = component.get("material", "plastic")
@@ -129,27 +292,50 @@ class AIGeometryValidator:
             "shape": shape,
             "position": cls.vector(
                 component.get("position", [0, 0, 0]),
-                -20,
-                20
+                -20, 20
             ),
             "rotation": cls.vector(
                 component.get("rotation", [0, 0, 0]),
-                -360,
-                360
+                -360, 360
             ),
             "size": cls.vector(
                 component.get("size"),
-                0.01,
-                20
+                0.01, 20
             ),
             "color": cls.color(
                 component.get("color", "#202020")
             ),
             "material": material,
             "parameters": cls.validate_parameters(
-                shape, component.get("parameters", {})
+                shape,
+                component.get("parameters", {})
             )
         }
+
+    @classmethod
+    def validate_structure(cls, components):
+
+        names = set()
+
+        for component in components:
+
+            name = component["name"].casefold()
+
+            if name in names:
+                raise ValueError(
+                    "Duplicate component names."
+                )
+
+            names.add(name)
+
+            size = component["size"]
+
+            if max(size) / min(size) > 500:
+                raise ValueError(
+                    "Excessive component proportions."
+                )
+
+        return True
 
     @classmethod
     def validate(cls, design):
@@ -179,21 +365,7 @@ class AIGeometryValidator:
             for component in components
         ]
 
-        names = set()
-
-        for component in validated:
-
-            name = component["name"].casefold()
-
-            if name in names:
-                raise ValueError("Duplicate component names.")
-
-            names.add(name)
-
-            size = component["size"]
-
-            if max(size) / min(size) > 500:
-                raise ValueError("Excessive component proportions.")
+        cls.validate_structure(validated)
 
         return {
             "category": cls.text(
@@ -206,135 +378,3 @@ class AIGeometryValidator:
             ),
             "components": validated
         }
-
-
-    @classmethod
-    def validate_parameters(cls, shape, parameters):
-
-        if not isinstance(parameters, dict):
-            raise ValueError("Invalid shape parameters.")
-
-        def check_keys(allowed):
-            if set(parameters) - allowed:
-                raise ValueError("Unsupported shape parameters.")
-
-        def number(key, default, minimum, maximum):
-            return cls.number(
-                parameters.get(key, default),
-                minimum,
-                maximum
-            )
-
-        if shape == "partial_arc":
-            check_keys({
-                "start_angle",
-                "arc_angle",
-                "tube_radius"
-            })
-
-            return {
-                "start_angle": number(
-                    "start_angle", 0, -360, 360
-                ),
-                "arc_angle": number(
-                    "arc_angle", 180, 10, 350
-                ),
-                "tube_radius": number(
-                    "tube_radius", 0.06, 0.01, 0.25
-                )
-            }
-
-        if shape == "curved_tube":
-            check_keys({"points", "radius"})
-
-            points = parameters.get("points")
-
-            if not isinstance(points, list):
-                raise ValueError("Missing curve points.")
-
-            if not 2 <= len(points) <= cls.MAX_POINTS:
-                raise ValueError("Invalid curve point count.")
-
-            points = [
-                cls.vector(point, -1, 1)
-                for point in points
-            ]
-
-            for a, b in zip(points, points[1:]):
-                if math.dist(a, b) < 0.001:
-                    raise ValueError("Duplicate curve points.")
-
-            return {
-                "points": points,
-                "radius": number(
-                    "radius", 0.05, 0.01, 0.25
-                )
-            }
-
-        if shape == "tapered_cylinder":
-            check_keys({
-                "top_radius",
-                "bottom_radius"
-            })
-
-            return {
-                "top_radius": number(
-                    "top_radius", 0.35, 0.01, 1
-                ),
-                "bottom_radius": number(
-                    "bottom_radius", 0.5, 0.01, 1
-                )
-            }
-
-        if shape in {"rounded_box", "rounded_panel"}:
-            check_keys({"radius"})
-
-            return {
-                "radius": number(
-                    "radius", 0.12, 0.01, 0.45
-                )
-            }
-
-        if shape == "lathe":
-            check_keys({"profile"})
-
-            profile = parameters.get("profile")
-
-            if not isinstance(profile, list):
-                raise ValueError("Missing lathe profile.")
-
-            if not 3 <= len(profile) <= cls.MAX_POINTS:
-                raise ValueError("Invalid profile length.")
-
-            result = []
-
-            for point in profile:
-
-                if not isinstance(point, list) or len(point) != 2:
-                    raise ValueError("Invalid profile point.")
-
-                result.append([
-                    cls.number(point[0], 0, 1),
-                    cls.number(point[1], -1, 1)
-                ])
-
-            if max(point[0] for point in result) < 0.01:
-                raise ValueError("Profile has no width.")
-
-            if result[-1][1] - result[0][1] < 0.01:
-                raise ValueError("Profile has no height.")
-
-            for a, b in zip(result, result[1:]):
-
-                if b[1] < a[1]:
-                    raise ValueError("Invalid profile order.")
-
-                if math.dist(a, b) < 0.001:
-                    raise ValueError("Duplicate profile points.")
-
-            return {"profile": result}
-
-        if parameters:
-            raise ValueError("Unexpected shape parameters.")
-
-        return {}
