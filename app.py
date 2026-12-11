@@ -1,19 +1,41 @@
+# ==============================================
+# MARKETNOVA AI
+# MAIN APPLICATION BACKEND
+# Intelligence Beyond Data
+# ==============================================
+
+import os
+from datetime import datetime, timezone
+from math import ceil
 
 from flask import (
+    Flask,
     request,
     redirect,
     url_for,
     flash,
     session,
     make_response,
-    render_template
+    render_template,
+    jsonify,
+    send_file
 )
 
 from flask_login import (
     login_required,
     current_user,
-    logout_user
+    logout_user,
+    login_user
 )
+
+from flask_compress import Compress
+
+from email_validator import (
+    validate_email,
+    EmailNotValidError
+)
+
+from sqlalchemy.exc import IntegrityError
 
 from profile_service import (
     get_user_profile,
@@ -22,73 +44,27 @@ from profile_service import (
     get_user_initials
 )
 
-
-from flask_login import (
-    login_required,
-    current_user,
-    logout_user
-)
-
-from flask import make_response
-
-
-from flask import make_response
-from flask_login import logout_user
-from email_validator import (
-    validate_email,
-    EmailNotValidError
-)
-
 from password_reset_service import (
     request_password_reset,
     validate_reset_token,
     reset_user_password
 )
 
-
-from flask_login import login_user, current_user
-
-from forms import LoginForm
+from forms import LoginForm, RegistrationForm
 
 from login_service import (
     authenticate_user,
     complete_login
 )
 
-
-from flask import send_file
 from captcha_service import (
     create_captcha,
     verify_captcha
 )
 
-
-from flask import session
-from datetime import datetime, timezone
-from math import ceil
 from otp_service import (
     create_and_send_otp,
     verify_user_otp
-)
-
-
-from flask import request, flash, redirect, url_for
-from forms import RegistrationForm
-from sqlalchemy.exc import IntegrityError
-
-
-# ==============================================
-# MARKETNOVA AI
-# MAIN APPLICATION BACKEND
-# Intelligence Beyond Data
-# ==============================================
-
-import os
-
-from flask import (
-    Flask,
-    render_template,
-    jsonify
 )
 
 from config import Config
@@ -120,6 +96,33 @@ def create_app():
 
     app = Flask(__name__)
 
+    @app.route("/favicon.ico")
+    def marketnova_favicon():
+        return redirect(
+            url_for("static", filename="images/favicon.svg")
+        )
+
+
+    # GLOBAL HTTP-COMPATIBLE SECURITY HEADERS
+
+    @app.after_request
+    def apply_global_security_headers(response):
+
+        response.headers.setdefault(
+            "X-Content-Type-Options", "nosniff"
+        )
+
+        response.headers.setdefault(
+            "X-Frame-Options", "DENY"
+        )
+
+        response.headers.setdefault(
+            "Referrer-Policy",
+            "strict-origin-when-cross-origin"
+        )
+
+        return response
+
     # LOAD APPLICATION CONFIGURATION
 
     app.config.from_object(Config)
@@ -146,19 +149,53 @@ def create_app():
     )
 
     # ==========================================
+    # PUBLIC STATIC ASSET COMPRESSION
+    # ==========================================
+
+    app.config["COMPRESS_REGISTER"] = False
+    app.config["COMPRESS_ALGORITHM"] = ["gzip"]
+    app.config["COMPRESS_ALGORITHM_STREAMING"] = ["gzip"]
+    app.config["COMPRESS_LEVEL"] = 6
+    app.config["COMPRESS_MIN_SIZE"] = 1024
+
+    app.config["COMPRESS_MIMETYPES"] = [
+        "text/css",
+        "text/javascript",
+        "application/javascript"
+    ]
+
+    static_compressor = Compress(app)
+
+    @app.after_request
+    def compress_public_assets(response):
+
+        if (
+            request.endpoint == "static"
+            and request.method == "GET"
+            and request.path.lower().endswith(
+                (".js", ".css")
+            )
+            and response.status_code == 200
+            and not response.cache_control.private
+            and not response.cache_control.no_store
+            and not response.cache_control.no_transform
+            and not response.headers.get("Content-Encoding")
+            and not request.headers.get("Range")
+        ):
+            response.vary.add("Accept-Encoding")
+            return static_compressor.after_request(response)
+
+        return response
+
+    # ==========================================
     # INITIALIZE BACKEND EXTENSIONS
     # ==========================================
 
     db.init_app(app)
-
     bcrypt.init_app(app)
-
     login_manager.init_app(app)
-
     csrf.init_app(app)
-
     mail.init_app(app)
-
     limiter.init_app(app)
 
     # ==========================================
@@ -177,11 +214,9 @@ def create_app():
             )
 
             if not user_id.isdigit():
-
                 return None
 
             if len(signature) != 64:
-
                 return None
 
             user = db.session.get(
@@ -194,17 +229,12 @@ def create_app():
                 or not user.is_active
                 or not user.email_verified
             ):
-
                 return None
 
             if not hmac.compare_digest(
-
                 user.get_id(),
-
                 session_identity
-
             ):
-
                 return None
 
             return user
@@ -215,80 +245,45 @@ def create_app():
             AttributeError,
             OverflowError
         ):
-
             return None
 
     # ==========================================
     # PUBLIC WEBSITE ROUTES
     # ==========================================
 
-    # HOME PAGE
-
     @app.route("/")
     def home():
-
-        return render_template(
-            "index.html"
-        )
-
-    # FEATURES PAGE
+        return render_template("index.html")
 
     @app.route("/features")
     def features():
-
-        return render_template(
-            "features.html"
-        )
-
-    # SOLUTIONS PAGE
+        return render_template("features.html")
 
     @app.route("/solutions")
     def solutions():
-
-        return render_template(
-            "solutions.html"
-        )
-
-    # PRICING PAGE
+        return render_template("solutions.html")
 
     @app.route("/pricing")
     def pricing():
-
-        return render_template(
-            "pricing.html"
-        )
-
-    # RESOURCES PAGE
+        return render_template("pricing.html")
 
     @app.route("/resources")
     def resources():
-
-        return render_template(
-            "resources.html"
-        )
-
-    # CONTACT PAGE
+        return render_template("resources.html")
 
     @app.route("/contact")
     def contact():
-
-        return render_template(
-            "contact.html"
-        )
+        return render_template("contact.html")
 
     # ==========================================
     # AUTHENTICATION ROUTES
     # ==========================================
-
-    # LOGIN PAGE
-
 
     @app.route("/login", methods=["GET", "POST"])
     @limiter.limit("10 per minute", methods=["POST"])
     def login():
 
         if current_user.is_authenticated:
-
             return redirect(url_for("dashboard"))
 
         form = LoginForm()
@@ -315,9 +310,7 @@ def create_app():
             if not form.validate_on_submit():
 
                 for errors in form.errors.values():
-
                     for error in errors:
-
                         flash(error, "error")
 
                 return render_template(
@@ -381,10 +374,11 @@ def create_app():
                     form=form
                 ), 500
 
-            # CREATE SECURE USER SESSION
-
             # SUBSCRIPTION LOGIN RESTORATION
-            pending_subscription = session.get('pending_subscription')
+
+            pending_subscription = session.get(
+                "pending_subscription"
+            )
 
             session.clear()
 
@@ -450,10 +444,9 @@ def create_app():
             form=form
         )
 
-
-
+    # ==========================================
     # REGISTRATION PAGE
-
+    # ==========================================
 
     @app.route("/register", methods=["GET", "POST"])
     @limiter.limit("10 per minute", methods=["POST"])
@@ -461,10 +454,7 @@ def create_app():
 
         form = RegistrationForm()
 
-
-        # ======================================
         # MANDATORY CAPTCHA SECURITY
-        # ======================================
 
         if request.method == "POST":
 
@@ -555,7 +545,6 @@ def create_app():
                 )
 
                 db.session.add(settings)
-
                 db.session.commit()
 
             except IntegrityError:
@@ -595,17 +584,23 @@ def create_app():
                 "success"
             )
 
-            session['pending_user_id'] = user.id
+            session["pending_user_id"] = user.id
+
             sent, message = create_and_send_otp(user.id)
-            flash(message, 'success' if sent else 'error')
-            return redirect(url_for('verify_email'))
+
+            flash(
+                message,
+                "success" if sent else "error"
+            )
+
+            return redirect(
+                url_for("verify_email")
+            )
 
         if request.method == "POST":
 
             for errors in form.errors.values():
-
                 for error in errors:
-
                     flash(error, "error")
 
             return render_template(
@@ -618,8 +613,6 @@ def create_app():
             form=form
         )
 
-
-
     # ==========================================
     # DASHBOARD ROUTE
     # ==========================================
@@ -628,17 +621,12 @@ def create_app():
     @login_required
     def dashboard():
 
-
-
-        # VERIFY ACCOUNT SECURITY
-
         if (
             not current_user.is_active
             or not current_user.email_verified
         ):
 
             logout_user()
-
             session.clear()
 
             session["_remember"] = "clear"
@@ -674,8 +662,6 @@ def create_app():
     # ERROR HANDLERS
     # ==========================================
 
-    # PAGE NOT FOUND
-
     @app.errorhandler(404)
     def page_not_found(error):
 
@@ -707,8 +693,6 @@ def create_app():
         </html>
         """, 404
 
-    # FILE SIZE ERROR
-
     @app.errorhandler(413)
     def file_too_large(error):
 
@@ -717,8 +701,6 @@ def create_app():
             "message": "Uploaded file exceeds the allowed size."
         }), 413
 
-    # TOO MANY REQUESTS
-
     @app.errorhandler(429)
     def too_many_requests(error):
 
@@ -726,8 +708,6 @@ def create_app():
             "status": "error",
             "message": "Too many requests. Please try again later."
         }), 429
-
-    # INTERNAL SERVER ERROR
 
     @app.errorhandler(500)
     def internal_server_error(error):
@@ -738,9 +718,6 @@ def create_app():
             "status": "error",
             "message": "An internal server error occurred."
         }), 500
-
-    # RETURN CONFIGURED APPLICATION
-
 
     # ==========================================
     # EMAIL OTP VERIFICATION
@@ -758,11 +735,15 @@ def create_app():
         user = db.session.get(User, user_id)
 
         if not user or not user.is_active:
+
             session.pop("pending_user_id", None)
+
             return redirect(url_for("register"))
 
         if user.email_verified:
+
             session.pop("pending_user_id", None)
+
             return redirect(url_for("login"))
 
         if request.method == "POST":
@@ -839,7 +820,6 @@ def create_app():
             resend_remaining=resend_remaining
         )
 
-
     # ==========================================
     # RESEND OTP
     # ==========================================
@@ -856,7 +836,9 @@ def create_app():
         user = db.session.get(User, user_id)
 
         if not user or not user.is_active:
+
             session.pop("pending_user_id", None)
+
             return redirect(url_for("register"))
 
         success, message = create_and_send_otp(
@@ -869,8 +851,6 @@ def create_app():
         )
 
         return redirect(url_for("verify_email"))
-
-
 
     # ==========================================
     # CAPTCHA SECURITY VERIFICATION
@@ -894,7 +874,6 @@ def create_app():
         )
 
         response.headers["Pragma"] = "no-cache"
-
         response.headers["Expires"] = "0"
 
         response.headers["X-Content-Type-Options"] = (
@@ -903,11 +882,9 @@ def create_app():
 
         return response
 
-
-
-    # ======================================
+    # ==========================================
     # FORGOT PASSWORD
-    # ======================================
+    # ==========================================
 
     @app.route(
         "/forgot-password",
@@ -965,16 +942,13 @@ def create_app():
             )
         )
 
-        response.headers["Cache-Control"] = (
-            "no-store"
-        )
+        response.headers["Cache-Control"] = "no-store"
 
         return response
 
-
-    # ======================================
+    # ==========================================
     # RESET PASSWORD
-    # ======================================
+    # ==========================================
 
     @app.route(
         "/reset-password",
@@ -1044,7 +1018,6 @@ def create_app():
             if success:
 
                 logout_user()
-
                 session.clear()
 
                 session["_remember"] = "clear"
@@ -1095,8 +1068,9 @@ def create_app():
 
         return response
 
-
-
+    # ==========================================
+    # PRIVATE DASHBOARD PROTECTION
+    # ==========================================
 
     @app.after_request
     def protect_private_dashboard(response):
@@ -1109,7 +1083,6 @@ def create_app():
             )
 
             response.headers["Pragma"] = "no-cache"
-
             response.headers["Expires"] = "0"
 
             response.headers["X-Content-Type-Options"] = (
@@ -1118,12 +1091,9 @@ def create_app():
 
         return response
 
-
-
-
-    # ======================================
+    # ==========================================
     # USER PROFILE
-    # ======================================
+    # ==========================================
 
     @app.route(
         "/profile",
@@ -1144,7 +1114,6 @@ def create_app():
         ):
 
             logout_user()
-
             session.clear()
 
             session["_remember"] = "clear"
@@ -1158,11 +1127,7 @@ def create_app():
                 url_for("login")
             )
 
-
-        # CURRENT AUTHENTICATED USER
-
         user_id = current_user.id
-
 
         # UPDATE PROFILE INFORMATION
 
@@ -1182,7 +1147,6 @@ def create_app():
                 url_for("profile")
             )
 
-
         # RETRIEVE DATABASE INFORMATION
 
         profile_data = get_user_profile(
@@ -1192,7 +1156,6 @@ def create_app():
         if profile_data is None:
 
             logout_user()
-
             session.clear()
 
             session["_remember"] = "clear"
@@ -1206,30 +1169,19 @@ def create_app():
                 url_for("login")
             )
 
-
-        # RETRIEVE RECENT LOGIN HISTORY
-
         activities = get_recent_login_activity(
             user_id
         )
 
-
-        # RENDER PROFESSIONAL PROFILE
-
         return render_template(
-
             "profile.html",
-
             profile=profile_data,
-
             activities=activities
-
         )
 
-
-    # ======================================
+    # ==========================================
     # SECURE LOGOUT
-    # ======================================
+    # ==========================================
 
     @app.route(
         "/logout",
@@ -1238,39 +1190,23 @@ def create_app():
     @login_required
     def logout():
 
-        # REMOVE AUTHENTICATION
-
         logout_user()
-
-
-        # CLEAR SESSION DATA
-
         session.clear()
 
-
-        # REMOVE REMEMBER ME COOKIE
-
         session["_remember"] = "clear"
-
-
-        # LOGOUT CONFIRMATION
 
         flash(
             "You have been logged out successfully.",
             "success"
         )
 
-
-        # RETURN TO LOGIN PAGE
-
         return redirect(
             url_for("login")
         )
 
-
-    # ======================================
+    # ==========================================
     # DYNAMIC USER TEMPLATE INFORMATION
-    # ======================================
+    # ==========================================
 
     @app.context_processor
     def inject_user_information():
@@ -1278,48 +1214,34 @@ def create_app():
         if current_user.is_authenticated:
 
             return {
-
                 "account_name": current_user.full_name,
-
                 "account_email": current_user.email,
-
                 "account_initials": get_user_initials(
                     current_user
                 ),
-
                 "account_plan": (
                     current_user.subscription_plan
                     or "free"
                 ).title()
-
             }
 
         return {
-
             "account_name": "Guest",
-
             "account_email": "",
-
             "account_initials": "G",
-
             "account_plan": "Free"
-
         }
 
-
-    # ======================================
+    # ==========================================
     # PRIVATE PAGE CACHE PROTECTION
-    # ======================================
+    # ==========================================
 
     @app.after_request
     def protect_profile_response(response):
 
         if request.endpoint in {
-
             "profile",
-
             "logout"
-
         }:
 
             response.headers["Cache-Control"] = (
@@ -1328,7 +1250,6 @@ def create_app():
             )
 
             response.headers["Pragma"] = "no-cache"
-
             response.headers["Expires"] = "0"
 
             response.headers["X-Content-Type-Options"] = (
@@ -1337,30 +1258,30 @@ def create_app():
 
         return response
 
+    # ==========================================
+    # MARKETNOVA DATASET ANALYZER
+    # ==========================================
 
-
-    # MarketNova Dataset Analyzer
     from dataset_routes import dataset_bp
+
     app.register_blueprint(dataset_bp)
 
+    # ==========================================
+    # MARKETNOVA SUBSCRIPTION SYSTEM
+    # ==========================================
 
-    # MarketNova Subscription System
     from subscription_routes import subscription_bp
+
     app.register_blueprint(subscription_bp)
-
-
 
     # ==========================================
     # SECURE PAYMENT SYSTEM
     # ==========================================
 
     from payment_models import PaymentTransaction
-
     from payment_routes import payment_bp
 
     app.register_blueprint(payment_bp)
-
-
 
     # ==========================================
     # PRIVATE PAYMENT HISTORY MODULE
@@ -1370,32 +1291,53 @@ def create_app():
 
     app.register_blueprint(payment_history_bp)
 
-    # Secure Invoice System
+    # ==========================================
+    # SECURE INVOICE SYSTEM
+    # ==========================================
+
     from invoice_routes import invoice_bp
+
     app.register_blueprint(invoice_bp)
 
-    # Automatic Demo Subscription Expiry
-    from services.subscription_expiry import register_subscription_expiry
+    # ==========================================
+    # AUTOMATIC DEMO SUBSCRIPTION EXPIRY
+    # ==========================================
+
+    from services.subscription_expiry import (
+        register_subscription_expiry
+    )
+
     register_subscription_expiry(app)
 
-    # Subscription Management System
-    from subscription_management_routes import subscription_management_bp
+    # ==========================================
+    # SUBSCRIPTION MANAGEMENT SYSTEM
+    # ==========================================
+
+    from subscription_management_routes import (
+        subscription_management_bp
+    )
+
     app.register_blueprint(subscription_management_bp)
 
-    # Subscription access control
-    from access_control import register_access_control
-    register_access_control(app)
+    # ==========================================
+    # SUBSCRIPTION ACCESS CONTROL
+    # ==========================================
 
+    from access_control import register_access_control
+
+    register_access_control(app)
 
     @app.get("/access-denied")
     def access_denied_preview():
 
         from flask import abort
+
         from access_control import (
             is_verified_account,
             can_access_feature,
             access_denied_response
         )
+
         from payment_service import is_test_mode_enabled
 
         if not is_test_mode_enabled():
@@ -1409,7 +1351,6 @@ def create_app():
 
         return access_denied_response("automation")
 
-
     # ==========================================
     # USAGE MONITORING DASHBOARD
     # ==========================================
@@ -1417,7 +1358,6 @@ def create_app():
     from usage_routes import usage_bp
 
     app.register_blueprint(usage_bp)
-
 
     # ==========================================
     # CENTRAL BACKEND ROUTE PROTECTION
@@ -1427,7 +1367,7 @@ def create_app():
 
     register_route_protection(app)
 
-    # Secure owner profile context
+    # SECURE OWNER PROFILE CONTEXT
 
     from owner_access import is_owner_account
 
@@ -1438,21 +1378,27 @@ def create_app():
             "is_owner_profile": is_owner_account()
         }
 
-
+    # ==========================================
     # SECURE PROFILE PICTURE BLUEPRINT
+    # ==========================================
 
     from profile_picture_routes import picture_bp
 
     app.register_blueprint(picture_bp)
 
-
+    # ==========================================
     # MARKETNOVA_SUBSCRIPTION_CHANGES_V1
-    from subscription_change_routes import subscription_change_bp
+    # ==========================================
+
+    from subscription_change_routes import (
+        subscription_change_bp
+    )
 
     app.register_blueprint(subscription_change_bp)
 
-
+    # ==========================================
     # MARKETNOVA_SUBSCRIPTION_EXECUTOR_V1
+    # ==========================================
 
     from services.subscription_change_executor import (
         process_due_subscription_changes
@@ -1471,140 +1417,151 @@ def create_app():
         }
 
         if request.method != "GET":
-
             return None
 
         if request.path not in monitored_routes:
-
             return None
 
         if not current_user.is_authenticated:
-
             return None
 
         process_due_subscription_changes()
 
         return None
 
-
-
+    # ==========================================
     # MARKETNOVA_INTELLIGENCE_API_V1
+    # ==========================================
 
     from intelligence_routes import intelligence_bp
 
     app.register_blueprint(intelligence_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_ANALYTICS_DASHBOARD_V1
+    # ==========================================
 
-    from marketing_analytics_routes import marketing_analytics_bp
+    from marketing_analytics_routes import (
+        marketing_analytics_bp
+    )
 
     app.register_blueprint(marketing_analytics_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_PREDICTIVE_INTELLIGENCE_V1
+    # ==========================================
 
     from prediction_routes import prediction_bp
 
     app.register_blueprint(prediction_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_ADVISOR_V1
+    # ==========================================
 
     from advisor_routes import advisor_bp
 
     app.register_blueprint(advisor_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_INTELLIGENCE_HUB_V1
+    # ==========================================
 
     from intelligence_hub_routes import hub_bp
 
     app.register_blueprint(hub_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_PLANNING_TOOLS_V1
+    # ==========================================
 
     from planning_routes import planning_bp
 
     app.register_blueprint(planning_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_MARKET_RESEARCH_V1
+    # ==========================================
 
     from market_research_routes import research_bp
 
     app.register_blueprint(research_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_STRATEGY_TOOLS_V1
+    # ==========================================
 
     from strategy_routes import strategy_bp
 
     app.register_blueprint(strategy_bp)
 
+    # ==========================================
     # MARKETNOVA_PRODUCT_STUDIO_V1
+    # ==========================================
+
     from product_studio_routes import product_studio_bp
+
     app.register_blueprint(product_studio_bp)
 
-
-
-
+    # ==========================================
     # MARKETNOVA_FINAL_TOOLS_V1
+    # ==========================================
 
     from final_tools_routes import final_tools_bp
 
     app.register_blueprint(final_tools_bp)
 
-
-
+    # ==========================================
     # MARKETNOVA_DATASET_CONNECTOR_V1
+    # ==========================================
 
-    from dataset_connector_routes import dataset_connector_bp
+    from dataset_connector_routes import (
+        dataset_connector_bp
+    )
 
     app.register_blueprint(dataset_connector_bp)
 
+    # ==========================================
     # MARKETNOVA_ANALYSIS_HISTORY_V1
+    # ==========================================
+
     from analysis_history_routes import history_bp
+
     app.register_blueprint(history_bp)
 
+    # ==========================================
     # MARKETNOVA_BUSINESS_REGISTRATION_REPAIR
+    # ==========================================
+
     from business_intelligence_routes import business_bp
+
     app.register_blueprint(business_bp)
 
-
+    # ==========================================
     # MARKETNOVA_CENTRAL_HISTORY_V1
+    # ==========================================
 
     from flask import request as history_request
 
     from flask_login import current_user as history_user
 
-    from services.history_integration import HistoryIntegration
+    from services.history_integration import (
+        HistoryIntegration
+    )
 
     @app.after_request
     def save_central_analysis_history(response):
 
         if history_request.method != "POST":
-
             return response
 
         if response.status_code != 200:
-
             return response
 
         if not response.is_json:
-
             return response
 
         if not history_user.is_authenticated:
-
             return response
 
         feature = HistoryIntegration.resolve_feature(
@@ -1612,7 +1569,6 @@ def create_app():
         )
 
         if feature is None:
-
             return response
 
         try:
@@ -1620,15 +1576,12 @@ def create_app():
             result = response.get_json(silent=True)
 
             if not isinstance(result, dict):
-
                 return response
 
             if result.get("success") is not True:
-
                 return response
 
             if "history" in result:
-
                 return response
 
             updated = HistoryIntegration.process_result(
@@ -1652,7 +1605,12 @@ def create_app():
 
         return response
 
+    # ==========================================
+    # APPLICATION LOGGING
+    # ==========================================
+
     from logging_config import configure_logging
+
     configure_logging(app)
 
     return app
@@ -1672,6 +1630,7 @@ app = create_app()
 if __name__ == "__main__":
 
     from launch_browser import launch_browser
+
     launch_browser()
 
     app.run(
