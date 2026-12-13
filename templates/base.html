@@ -280,6 +280,35 @@
 
 </style>
 
+
+    <!-- MARKETNOVA_WEBSITE_SEO_V1 -->
+
+    {% if website_seo is defined and website_seo.indexable %}
+
+    <link rel="canonical" href="{{ website_seo.canonical }}">
+
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MarketNova AI">
+    <meta property="og:title" content="{{ website_seo.title }}">
+    <meta property="og:description" content="{{ website_seo.description }}">
+    <meta property="og:url" content="{{ website_seo.canonical }}">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ website_seo.title }}">
+    <meta name="twitter:description" content="{{ website_seo.description }}">
+
+    {% if request.path == "/" %}
+    <script type="application/ld+json">
+        {{ website_seo.structured_data | tojson }}
+    </script>
+    {% endif %}
+
+    {% elif website_seo is defined %}
+    <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+
 </head>
 
 <body>

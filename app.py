@@ -1613,6 +1613,11 @@ def create_app():
 
     configure_logging(app)
 
+
+    # MARKETNOVA_WEBSITE_SEO_V1
+    from website_seo import install_website_seo
+    install_website_seo(app)
+
     return app
 
 
