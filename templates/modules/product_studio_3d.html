@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>AI Product Design Studio | MarketNova AI</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/studio/product_image_studio.css') }}">
+    <script defer
+          src="{{ url_for('static', filename='js/studio/product_image_studio.js') }}">
+    </script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <strong>MarketNova AI</strong>
+        <small>Intelligence Beyond Data</small>
+    </div>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/content-studio">Creative Studio</a>
+    </nav>
+</header>
+
+<main class="workspace">
+
+    <section class="intro">
+        <span class="eyebrow">AI CREATIVE INTELLIGENCE</span>
+        <h1>AI Product Design Studio</h1>
+        <p>Transform your ideas into realistic product images.</p>
+    </section>
+
+    <div class="studio-grid">
+
+        <section class="panel controls">
+
+            <h2>Design with AI</h2>
+
+            <p class="muted">
+                Describe your product, colors, materials,
+                appearance and desired background.
+            </p>
+
+            <form id="imageForm">
+
+                <label for="productPrompt">Your product prompt</label>
+
+                <textarea id="productPrompt"
+                    maxlength="1500"
+                    minlength="10"
+                    required
+                    placeholder="Describe the product you want to create..."></textarea>
+
+                <div class="counter">
+                    <span id="characterCount">0</span>/1500
+                </div>
+
+                <button type="submit" id="generateButton"
+                        class="primary">
+                    Generate Image
+                </button>
+
+                <button type="button" id="exampleButton"
+                        class="secondary">
+                    Try Example Prompt
+                </button>
+
+            </form>
+
+            <div class="information">
+                <strong>Powered by FLUX AI</strong>
+                <p>Realistic AI-generated product concepts.
+                   No manual category selection required.</p>
+                <small>Generation depends on service availability
+                       and account usage limits.</small>
+            </div>
+
+        </section>
+
+        <section class="panel preview">
+
+            <div class="preview-header">
+                <h2>Product Preview</h2>
+                <span class="quality">AI IMAGE</span>
+            </div>
+
+            <div class="image-area" id="imageArea">
+
+                <div id="placeholder">
+                    <div class="symbol">&#10022;</div>
+                    <h3>Your imagination starts here</h3>
+                    <p>Enter a prompt to generate your product.</p>
+                </div>
+
+                <div id="loading" hidden>
+                    <div class="spinner"></div>
+                    <h3>Creating your product...</h3>
+                    <p>AI is generating your image.</p>
+                </div>
+
+                <img id="generatedImage"
+                     alt="AI-generated product concept"
+                     hidden>
+
+            </div>
+
+            <p id="status" role="status" aria-live="polite">
+                Ready to generate
+            </p>
+
+            <div class="actions">
+
+                <button id="downloadButton"
+                        class="primary" disabled>
+                    Download PNG
+                </button>
+
+                <button id="regenerateButton"
+                        class="secondary" disabled>
+                    Regenerate
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        MarketNova AI &mdash; Intelligence Beyond Data
+    </footer>
+
+</main>
+</body>
+</html>

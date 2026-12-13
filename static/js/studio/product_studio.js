@@ -74,7 +74,7 @@ function initializeViewer() {
 
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.0;
 
     viewport.appendChild(renderer.domElement);
 
@@ -942,14 +942,33 @@ async function loadConfiguration() {
 
 function getPayload() {
 
+    const prompt = $("productPrompt").value.trim();
+
+    const advanced = $("advancedCustomization");
+
+    if (!advanced.open) {
+
+        if (!prompt) {
+            throw new Error("Describe your product first.");
+        }
+
+        return { prompt };
+    }
+
     const payload = Object.fromEntries(
         new FormData(form).entries()
     );
 
-    for (const key of ["width", "height", "depth"]) {
+    delete payload.prompt;
 
-        payload[key] = Number(payload[key]);
-
+    for (const key of [
+        "business", "product", "description", "audience"
+    ]) {
+        if (!String(payload[key] || "").trim()) {
+            throw new Error(
+                "Complete the advanced product fields or close Advanced Customization."
+            );
+        }
     }
 
     return payload;
@@ -981,7 +1000,7 @@ async function generateDesign(event) {
 
     $("viewerStatus").textContent = "Processing";
 
-    message("Validating product requirements...");
+    message("AI is understanding your product and preparing its geometry...");
 
     try {
 
@@ -1005,7 +1024,7 @@ async function generateDesign(event) {
 
                 body: JSON.stringify(getPayload()),
 
-                signal: AbortSignal.timeout(90000)
+                signal: AbortSignal.timeout(420000)
 
             }
         );
@@ -1042,13 +1061,20 @@ async function generateDesign(event) {
         $("generateDesign").disabled = false;
 
         $("generateDesign").textContent =
-            "Generate Product Design";
+            "Generate Product";
 
     }
 }
 
 
 function loadSample() {
+
+    $("productPrompt").value =
+        "Design premium wireless over-ear headphones for NovaSound with a slim adjustable headband, realistic soft leather ear cushions, matte black surfaces, metallic gold accents, refined proportions and professional luxury finishing.";
+
+    $("advancedCustomization").open = false;
+
+    updatePromptCounter();
 
     $("business").value = "NovaSound";
 
@@ -1057,7 +1083,7 @@ function loadSample() {
     $("category").value = "Automatic AI Detection";
 
     $("description").value =
-        "Premium fragrance with black and gold branding.";
+        "Premium wireless over-ear headphones with a curved padded headband, symmetrical cushioned ear cups and black and gold styling.";
 
     $("audience").value =
         "Premium lifestyle customers";
@@ -1200,6 +1226,12 @@ function zoom(factor) {
 }
 
 
+function updatePromptCounter() {
+
+    $("promptCounter").textContent =
+        $("productPrompt").value.length + " / 1500";
+}
+
 async function initialize() {
 
     try {
@@ -1207,6 +1239,13 @@ async function initialize() {
         initializeViewer();
 
         await loadConfiguration();
+
+        $("productPrompt").addEventListener(
+            "input",
+            updatePromptCounter
+        );
+
+        updatePromptCounter();
 
         form.addEventListener(
             "submit",
@@ -1330,6 +1369,28 @@ function buildModel(result) {
     model = newModel;
 
     $("category").value = result.design.category;
+
+    for (const key of [
+        "business",
+        "product",
+        "description",
+        "audience",
+        "primary_color",
+        "secondary_color"
+    ]) {
+
+        if (typeof result.product[key] === "string") {
+            $(key).value = result.product[key];
+        }
+    }
+
+    const style = result.product.style;
+
+    if (Array.from($("style").options).some(
+        option => option.value === style
+    )) {
+        $("style").value = style;
+    }
 
     scene.add(model);
 
