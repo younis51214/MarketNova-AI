@@ -496,7 +496,7 @@
 
     }
 
-    async function renderResults(data) {
+    async function renderResults(data, payload) {
 
         $("results").hidden = false;
 
@@ -517,6 +517,12 @@
         renderHealth(data.health || {});
 
         renderRecommendations(data.recommendations || []);
+
+        try {
+            window.MarketNovaMarketingAI?.render(data, payload);
+        } catch (error) {
+            console.warn("Optional marketing insights unavailable.");
+        }
 
         const limitations = $("limitations");
 
@@ -662,7 +668,7 @@
 
             }
 
-            await renderResults(data);
+            await renderResults(data, payload);
 
             message("Marketing intelligence generated successfully.");
 

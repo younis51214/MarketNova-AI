@@ -100,101 +100,106 @@ def create_captcha_image(code):
     image = Image.new(
         "RGB",
         (WIDTH, HEIGHT),
-        "#1e293b"
+        "#eaf1f8"
     )
 
     draw = ImageDraw.Draw(image)
 
-    colors = [
-        "#67e8f9",
-        "#c4b5fd",
-        "#f8fafc",
-        "#22d3ee",
-        "#a5b4fc"
-    ]
+    rng = secrets.SystemRandom()
 
-    # Background noise
-
-    for _ in range(350):
-
-        x = secure_random.randint(0, WIDTH - 1)
-        y = secure_random.randint(0, HEIGHT - 1)
+    # Restrained background noise.
+    for _ in range(32):
+        x = rng.randrange(WIDTH)
+        y = rng.randrange(HEIGHT)
 
         draw.point(
             (x, y),
-            fill=secure_random.choice([
-                "#334155",
-                "#475569",
-                "#64748b"
-            ])
+            fill="#b9c9da"
         )
 
-    font = load_font(40)
+    draw.line(
+        [
+            (0, 31),
+            (70, 22),
+            (150, 39),
+            (225, 27),
+            (WIDTH, 35)
+        ],
+        fill="#b8c9dd",
+        width=1
+    )
 
-    # Generate distorted characters
+    font = load_font(37)
 
-    for index, character in enumerate(code):
+    margin = 28
 
-        character_image = Image.new(
+    step = (
+        WIDTH - margin * 2
+    ) / max(1, len(code) - 1)
+
+    colors = [
+        "#172b48",
+        "#243b58",
+        "#304968"
+    ]
+
+    for index, char in enumerate(code):
+
+        glyph = Image.new(
             "RGBA",
-            (58, 65),
+            (64, 68),
             (0, 0, 0, 0)
         )
 
-        character_draw = ImageDraw.Draw(
-            character_image
+        painter = ImageDraw.Draw(glyph)
+
+        box = painter.textbbox(
+            (0, 0),
+            char,
+            font=font
         )
 
-        character_draw.text(
-            (29, 32),
-            character,
+        width = box[2] - box[0]
+        height = box[3] - box[1]
+
+        painter.text(
+            (
+                (64 - width) / 2 - box[0],
+                (68 - height) / 2 - box[1]
+            ),
+            char,
             font=font,
-            fill=secure_random.choice(colors),
-            anchor="mm"
+            fill=rng.choice(colors)
         )
 
-        character_image = character_image.rotate(
-            secure_random.randint(-18, 18),
+        glyph = glyph.rotate(
+            rng.randint(-9, 9),
             resample=Image.Resampling.BICUBIC,
             expand=True
         )
 
-        x = 10 + index * 44
-
-        y = secure_random.randint(4, 10)
+        x = margin + index * step
+        y = HEIGHT / 2 + rng.randint(-3, 3)
 
         image.paste(
-            character_image,
-            (x, y),
-            character_image
+            glyph,
+            (
+                round(x - glyph.width / 2),
+                round(y - glyph.height / 2)
+            ),
+            glyph
         )
 
-    # Security interference lines
-
-    draw = ImageDraw.Draw(image)
-
-    for _ in range(4):
-
-        points = [
-            (0, secure_random.randint(10, 75)),
-            (75, secure_random.randint(10, 75)),
-            (150, secure_random.randint(10, 75)),
-            (225, secure_random.randint(10, 75)),
-            (300, secure_random.randint(10, 75))
-        ]
-
-        draw.line(
-            points,
-            fill="#64748b",
-            width=1
-        )
-
-    # Rounded border
-
-    draw.rounded_rectangle(
-        (0, 0, WIDTH - 1, HEIGHT - 1),
-        radius=8,
-        outline="#475569",
+    # A thin interference line, without heavy clutter.
+    draw.line(
+        [
+            (0, 60),
+            (80, 46),
+            (170, 54),
+            (245, 45),
+            (WIDTH, 51)
+        ],
+        fill="#a9bbcf",
         width=1
     )
 

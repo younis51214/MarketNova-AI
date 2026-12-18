@@ -1,0 +1,97 @@
+
+
+.arena-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+#arena > .panel,
+#arena > .workspace {
+
+    margin-top: 24px;
+}
+
+.decision {
+
+    padding: 20px;
+    margin: 16px 0;
+    border: 1px solid #354b67;
+    border-radius: 16px;
+    background: #152438;
+}
+
+.decision h3 {
+
+    margin-top: 0;
+    color: #8be3f6;
+}
+
+.decision p {
+
+    color: #b0c5da;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.board-card {
+
+    padding: 20px;
+    margin: 16px 0;
+    border-left: 3px solid #22d3ee;
+    border-radius: 12px;
+    background: #14273b;
+    line-height: 1.7;
+}
+
+.board-card:nth-child(2) {
+
+    border-left-color: #ac87f2;
+}
+
+.board-card:nth-child(3) {
+
+    border-left-color: #69d7b0;
+}
+
+.timeline-row {
+
+    padding: 24px 0;
+    border-bottom: 1px solid #314155;
+    line-height: 1.6;
+}
+
+.positive { color: #73e4b9; }
+.negative { color: #f6a4a4; }
+
+.success-notice {
+
+    padding: 15px;
+    background: #163b34;
+    color: #a0edcb;
+    border-radius: 12px;
+}
+
+.danger-notice {
+
+    padding: 15px;
+    background: #452530;
+    color: #ffb5b5;
+    border-radius: 12px;
+}
+
+#comparisonPanel {
+
+    background: #132b36;
+    border-color: #326c70;
+}
+
+@media(max-width: 760px) {
+
+    .arena-grid {
+
+        grid-template-columns: 1fr;
+    }
+}
+

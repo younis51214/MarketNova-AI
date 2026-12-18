@@ -1402,6 +1402,91 @@
 
     {% block extra_js %}{% endblock %}
 
+
+{% if request.endpoint == 'dashboard' %}
+<!-- MARKETNOVA_WELCOME_AUTO_DISMISS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while ((node = walker.nextNode())) {
+
+        const message = node.textContent.trim();
+
+        if (!/^Welcome back,\s+.+!$/i.test(message)) {
+            continue;
+        }
+
+        let banner = node.parentElement;
+
+        for (let i = 0; i < 5 && banner; i++) {
+
+            const text = banner.textContent
+                .replace(/\s+/g, " ")
+                .trim();
+
+            if (!/^Welcome back,\s+[^!]+!\s*[?x??]?\s*$/i.test(text)) {
+                break;
+            }
+
+            const closeButton = Array.from(
+                banner.querySelectorAll(
+                    'button, [role="button"], [onclick]'
+                )
+            ).find(function (button) {
+
+                const label = (
+                    (button.getAttribute("aria-label") || "") +
+                    " " + (button.getAttribute("title") || "") +
+                    " " + button.className
+                );
+
+                return /close|dismiss/i.test(label) ||
+                    /^[?x??]$/i.test(button.textContent.trim());
+            });
+
+            if (closeButton) {
+                const target = banner;
+
+                setTimeout(function () {
+                    if (!target.isConnected) return;
+
+                    const reducedMotion = window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                    ).matches;
+
+                    if (reducedMotion) {
+                        closeButton.click();
+                        return;
+                    }
+
+                    target.style.transition = "opacity 250ms ease";
+                    target.style.opacity = "0";
+
+                    setTimeout(function () {
+                        if (target.isConnected) {
+                            closeButton.click();
+                        }
+                    }, 250);
+
+                }, 3000);
+
+                break;
+            }
+
+            banner = banner.parentElement;
+        }
+    }
+});
+</script>
+{% endif %}
+
 </body>
 
 </html>

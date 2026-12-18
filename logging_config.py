@@ -9,6 +9,15 @@ def configure_logging(app):
     if app.extensions.get("marketnova_logging"):
         return
 
+    # MARKETNOVA_VERCEL_LOGGING_V1
+    import os
+
+    if os.getenv("VERCEL") == "1":
+        app.logger.setLevel(logging.INFO)
+        app.extensions["marketnova_logging"] = True
+        app.logger.info("MarketNova AI cloud logging initialized.")
+        return
+
     directory = Path(
         app.instance_path
     ) / "logs"

@@ -1,0 +1,41 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+.git/
+instance/
+logs/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.log.err
+*.zip
+*.pem
+*.key
+tests/
+test_*.py
+restore_3d_studio.py
+*.bak
+*.backup
+backups/
+node_modules/
+.vscode/
+.vercel/
+/e, Unsupported database engine.
+/qlalchemy.dialects.sqlite import insert
+/s. Restart cancelled.*
+/t
+/t *
+/tener = Get-NetTCPConnection*
+/upport preserved.*
+/yntax valid.*
+/ngrok-http.log.err
+
+# MarketNova local development artifacts
+/-files *
+/restore_3d_studio.py

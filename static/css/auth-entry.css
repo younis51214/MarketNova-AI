@@ -1,0 +1,208 @@
+
+.mn-human-check {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.mn-human-check input {
+    width: 24px;
+    height: 24px;
+    accent-color: #22d3ee;
+}
+
+.mn-human-shield {
+    margin-left: auto;
+    color: #22d3ee;
+    font-size: 24px;
+}
+
+.mn-human-hint {
+    margin-top: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#mnChallenge {
+    margin-top: 20px;
+}
+
+#mnChallenge[hidden] {
+    display: none !important;
+}
+
+.mn-captcha-frame {
+    display: grid;
+    place-items: center;
+    min-height: 90px;
+    max-width: 300px;
+    margin: auto;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 9px;
+}
+
+.mn-captcha-frame > .mn-captcha-image {
+    grid-area: 1 / 1;
+    width: 100%;
+    visibility: hidden;
+}
+
+.mn-captcha-placeholder {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.mn-captcha-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #334155;
+    border-top-color: #22d3ee;
+    border-radius: 50%;
+    animation: mnSpin .8s linear infinite;
+}
+
+.mn-captcha-frame[data-state="ready"] > .mn-captcha-image {
+    visibility: visible;
+}
+
+.mn-captcha-frame[data-state="ready"] .mn-captcha-placeholder {
+    display: none;
+}
+
+.mn-captcha-frame[data-state="error"] .mn-captcha-spinner,
+.mn-captcha-frame[data-state="expired"] .mn-captcha-spinner {
+    display: none;
+}
+
+@keyframes mnSpin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mn-captcha-spinner {
+        animation: none;
+    }
+}
+
+
+/* MARKETNOVA CLEAN CAPTCHA DESIGN */
+
+.mn-captcha-box {
+    padding: 15px 16px;
+    margin: 16px 0;
+    border-radius: 12px;
+}
+
+.mn-human-check {
+    gap: 10px;
+    font-size: 14px;
+}
+
+.mn-human-check input {
+    width: 22px;
+    height: 22px;
+}
+
+.mn-human-shield {
+    font-size: 18px;
+}
+
+.mn-human-hint {
+    margin-top: 8px;
+}
+
+#mnChallenge {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) 40px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+#mnChallenge[hidden] {
+    display: none !important;
+}
+
+.mn-captcha-frame {
+    width: 100%;
+    aspect-ratio: 300 / 85;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 7px;
+}
+
+.mn-captcha-frame > .mn-captcha-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0;
+    border: 0;
+    border-radius: 7px;
+}
+
+.mn-captcha-actions {
+    margin: 0;
+    justify-content: center;
+}
+
+#refreshCaptcha {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #111b2b;
+    font-size: 0;
+    padding: 0;
+}
+
+#refreshCaptcha i {
+    font-size: 16px;
+}
+
+#refreshCaptcha:hover {
+    border-color: #22d3ee;
+    background: #17283b;
+}
+
+.mn-captcha-label,
+.mn-captcha-input,
+.mn-captcha-note,
+.mn-captcha-status {
+    grid-column: 1 / -1;
+}
+
+.mn-captcha-label {
+    margin: 2px 0 0;
+    font-size: 12px;
+}
+
+.mn-captcha-input {
+    padding: 11px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.mn-captcha-note {
+    margin: 0;
+    font-size: 11px;
+}
+
+.mn-captcha-status:empty {
+    display: none;
+}

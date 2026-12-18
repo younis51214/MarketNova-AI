@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>AI Opportunity Discovery Lab | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/opportunity_discovery_lab.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/opportunity_discovery_lab.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+
+    <nav>
+        <a href="/features">Features</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <h1>Discover Your Next<br><span>Business Opportunity</span></h1>
+
+        <p>
+            Search public market evidence, explore potential customer needs
+            and validate opportunities before committing business resources.
+        </p>
+
+    </section>
+
+    <section class="panel search-panel">
+
+        <form id="searchForm">
+
+            <label for="query">What opportunity are you looking for?</label>
+
+            <div class="search-bar">
+
+                <input id="query" maxlength="220" required
+                       placeholder="e.g. Digital services for small businesses">
+
+                <button class="primary" id="searchButton" type="submit">
+                    Discover Opportunities
+                </button>
+
+            </div>
+
+            <div class="filters">
+
+                <div>
+
+                    <label for="country">Target country</label>
+
+                    <input id="country" maxlength="60" required
+                           placeholder="e.g. Pakistan">
+
+                </div>
+
+                <div>
+
+                    <label for="market">City or specific market</label>
+
+                    <input id="market" maxlength="120"
+                           placeholder="e.g. Lahore">
+
+                </div>
+
+                <div>
+
+                    <label for="audience">Target audience (optional)</label>
+
+                    <input id="audience" maxlength="150"
+                           placeholder="e.g. Small online retailers">
+
+                </div>
+
+                <div>
+
+                    <label for="model">Preferred business model</label>
+
+                    <select id="model">
+
+                        <option value="any">Any Business Model</option>
+                        <option value="digital">Digital Product</option>
+                        <option value="service">Service Business</option>
+                        <option value="ecommerce">E-commerce</option>
+                        <option value="physical">Physical Business</option>
+                        <option value="b2b">Business-to-Business</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="focus">Discovery focus</label>
+
+                    <select id="focus">
+
+                        <option value="general">Discover Market Opportunities</option>
+                        <option value="gap">Identify Unmet Customer Needs</option>
+                        <option value="product">Discover Product Opportunities</option>
+                        <option value="service">Discover Service Opportunities</option>
+                        <option value="expansion">Find Market Entry Opportunities</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <label class="consent">
+
+                <input type="checkbox" id="consent" required>
+
+                <span>
+                    Search public market information.
+                    I consent to submitting these public search fields
+                    to the configured AI research service.
+                </span>
+
+            </label>
+
+            <div class="examples">
+
+                <span>Example searches:</span>
+
+                <button type="button" class="example"
+                        data-query="AI services for small businesses">
+                    AI Services
+                </button>
+
+                <button type="button" class="example"
+                        data-query="Online clothing business customer problems">
+                    Clothing Market
+                </button>
+
+                <button type="button" class="example"
+                        data-query="Digital education services for students">
+                    Digital Education
+                </button>
+
+            </div>
+
+            <p class="small muted">
+                Enter only public, non-confidential information.
+                Each authorized research attempt may consume one daily analysis
+                and one monthly AI request, including provider failures.
+            </p>
+
+            <div id="status" role="status" aria-live="polite"></div>
+
+        </form>
+
+    </section>
+
+    <section id="results" hidden>
+
+        <div class="toolbar">
+
+            <div>
+
+                <h2 id="resultTitle"></h2>
+
+                <p id="researchDetails"></p>
+
+            </div>
+
+            <select id="resultFilter" aria-label="Filter results">
+
+                <option value="all">All opportunities</option>
+                <option value="match">Preferred business model</option>
+                <option value="shortlist">My shortlist</option>
+
+            </select>
+
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <div class="stats">
+
+            <article>
+                <strong id="opportunityCount">0</strong>
+                <span>Research-linked hypotheses</span>
+            </article>
+
+            <article>
+                <strong id="matchCount">0</strong>
+                <span>Business-model matches</span>
+            </article>
+
+            <article>
+                <strong id="sourceCount">0</strong>
+                <span>Linked sources</span>
+            </article>
+
+        </div>
+
+        <div id="cards" class="opportunity-grid"></div>
+
+        <section id="detailPanel" class="panel" hidden>
+
+            <div class="toolbar">
+
+                <div>
+                    <h2 id="detailTitle"></h2>
+                    <p id="detailModel"></p>
+                </div>
+
+                <button class="secondary" id="validateIdea" type="button">
+                    Open Validation Lab
+                </button>
+
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-block">
+
+                    <h3>Market gap hypothesis</h3>
+
+                    <p id="detailGap"></p>
+
+                    <h3>Potential target customers</h3>
+
+                    <p id="detailCustomer"></p>
+
+                </article>
+
+                <article class="detail-block">
+
+                    <h3>Proposed business offer</h3>
+
+                    <p id="detailOffer"></p>
+
+                    <h3>Risks and unknowns</h3>
+
+                    <p id="detailConstraints"></p>
+
+                </article>
+
+            </div>
+
+            <section class="evidence">
+
+                <h3>Public research signals</h3>
+
+                <p class="small muted">
+                    AI-generated research summaries.
+                    Open the linked sources to check the underlying claims.
+                </p>
+
+                <div id="detailEvidence"></div>
+
+            </section>
+
+            <div class="detail-grid">
+
+                <article class="validation-card">
+
+                    <h3>Practical validation experiment</h3>
+
+                    <p id="detailTest"></p>
+
+                </article>
+
+                <article class="validation-card">
+
+                    <h3>First market-entry investigation</h3>
+
+                    <p id="detailEntry"></p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div>
+
+                    <h2>Opportunity Comparison Board</h2>
+
+                    <p>
+                        Shortlist up to three opportunities
+                        and compare their evidence and requirements.
+                    </p>
+
+                </div>
+
+                <span id="shortlistCount">0 / 3 selected</span>
+
+            </div>
+
+            <div id="comparison"></div>
+
+        </section>
+
+        <p id="limitations" class="small muted"></p>
+
+    </section>
+
+    <section id="validationLab" class="panel">
+
+        <div class="toolbar">
+
+            <div>
+
+                <h2>Opportunity Validation Lab</h2>
+
+                <p>
+                    Test an actual market experiment using
+                    your own customer responses.
+                </p>
+
+            </div>
+
+        </div>
+
+        <form id="validateForm">
+
+            <label for="experiment">Opportunity or experiment name</label>
+
+            <input id="experiment" maxlength="140" required
+                   placeholder="e.g. Interview potential service customers">
+
+            <div class="validation-fields">
+
+                <div>
+
+                    <label for="sample">Actual responses collected</label>
+
+                    <input id="sample" type="number"
+                           min="1" max="100000" required>
+
+                </div>
+
+                <div>
+
+                    <label for="positive">Positive responses</label>
+
+                    <input id="positive" type="number"
+                           min="0" max="100000" required>
+
+                </div>
+
+                <div>
+
+                    <label for="minimum">Your minimum response target</label>
+
+                    <input id="minimum" type="number"
+                           min="1" max="100000" value="20" required>
+
+                </div>
+
+                <div>
+
+                    <label for="target">Your positive-response target (%)</label>
+
+                    <input id="target" type="number"
+                           min="1" max="100" value="50" required>
+
+                </div>
+
+            </div>
+
+            <button id="validationButton" class="primary" type="submit">
+                Evaluate Experiment Evidence
+            </button>
+
+            <p id="validationStatus" role="status"></p>
+
+        </form>
+
+        <div id="validationResults" hidden>
+
+            <div class="validation-result">
+
+                <div>
+
+                    <span>Observed positive-response share</span>
+
+                    <strong id="validationRate"></strong>
+
+                    <progress id="validationBar" max="100" value="0"></progress>
+
+                    <p id="responseDetail"></p>
+
+                </div>
+
+                <div>
+
+                    <span>Experiment result</span>
+
+                    <h3 id="experimentResult"></h3>
+
+                    <p id="experimentExplanation"></p>
+
+                </div>
+
+            </div>
+
+            <p id="validationLimitations" class="small muted"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>MarketNova AI &middot; Opportunity Discovery Intelligence</footer>
+
+</body>
+</html>

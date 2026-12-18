@@ -44,10 +44,12 @@ from profile_service import (
     get_user_initials
 )
 
-from password_reset_service import (
-    request_password_reset,
-    validate_reset_token,
-    reset_user_password
+from password_pin_recovery import (
+    request_pin,
+    verify_pin,
+    valid_grant,
+    finish_reset,
+    GENERIC_MESSAGE
 )
 
 from forms import LoginForm, RegistrationForm
@@ -94,7 +96,14 @@ from models import (
 
 def create_app():
 
-    app = Flask(__name__)
+    # MARKETNOVA_VERCEL_INSTANCE_V1
+    if __import__("os").getenv("VERCEL") == "1":
+        app = Flask(
+            __name__,
+            instance_path="/tmp/marketnova_instance"
+        )
+    else:
+        app = Flask(__name__)
 
     @app.route("/favicon.ico")
     def marketnova_favicon():
@@ -107,6 +116,12 @@ def create_app():
 
     @app.after_request
     def apply_global_security_headers(response):
+
+        if request.endpoint in ("login", "register", "captcha_image"):
+            response.headers["Cache-Control"] = "no-store, private, max-age=0"
+            response.headers["Pragma"] = "no-cache"
+            response.headers["Expires"] = "0"
+
 
         response.headers.setdefault(
             "X-Content-Type-Options", "nosniff"
@@ -882,191 +897,169 @@ def create_app():
 
         return response
 
+
     # ==========================================
-    # FORGOT PASSWORD
+    # MARKETNOVA RESET PIN RECOVERY
     # ==========================================
 
-    @app.route(
-        "/forgot-password",
-        methods=["GET", "POST"]
-    )
-    @limiter.limit(
-        "5 per hour",
-        methods=["POST"]
-    )
+    def recovery_response(value):
+        response = make_response(value)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Referrer-Policy"] = "same-origin"
+        return response
+
+    @app.route("/forgot-password", methods=["GET", "POST"])
+    @limiter.limit("5 per hour", methods=["POST"])
     def forgot_password():
 
         if request.method == "POST":
+            import secrets
 
-            email = request.form.get(
-                "email",
-                ""
-            ).strip()
+            if request.form.get("action") == "resend":
+                email = session.get("recovery_email", "")
+            else:
+                email = request.form.get("email", "").strip()
 
             try:
-
-                result = validate_email(
+                email = validate_email(
                     email,
                     check_deliverability=False
-                )
-
-                email = result.normalized.lower()
-
+                ).normalized.lower()
             except EmailNotValidError:
-
-                flash(
-                    "Please enter a valid email address.",
-                    "error"
+                flash("Please enter a valid email address.", "error")
+                return recovery_response(
+                    redirect(url_for("forgot_password"))
                 )
 
-                return redirect(
-                    url_for("forgot_password")
-                )
+            if (
+                session.get("recovery_email") != email
+                or not session.get("recovery_challenge")
+            ):
+                session["recovery_challenge"] = secrets.token_urlsafe(32)
 
-            success, message = request_password_reset(
-                email
+            session["recovery_email"] = email
+            session.pop("recovery_grant", None)
+
+            request_pin(
+                email,
+                session["recovery_challenge"]
             )
 
-            flash(
-                message,
-                "success" if success else "error"
+            flash(GENERIC_MESSAGE, "success")
+
+            return recovery_response(
+                redirect(url_for("reset_password"))
             )
 
-            return redirect(
-                url_for("forgot_password")
-            )
-
-        response = make_response(
-            render_template(
-                "forgot_password.html"
-            )
+        return recovery_response(
+            render_template("forgot_password.html")
         )
 
-        response.headers["Cache-Control"] = "no-store"
-
-        return response
-
-    # ==========================================
-    # RESET PASSWORD
-    # ==========================================
-
-    @app.route(
-        "/reset-password",
-        methods=["GET", "POST"]
-    )
-    @limiter.limit(
-        "10 per minute",
-        methods=["POST"]
-    )
+    @app.route("/reset-password", methods=["GET", "POST"])
+    @limiter.limit("10 per minute", methods=["POST"])
     def reset_password():
 
-        if request.method == "POST":
+        email = session.get("recovery_email")
+        challenge = session.get("recovery_challenge")
+        grant = session.get("recovery_grant")
 
-            token = request.form.get(
-                "token",
-                ""
-            ).strip()
-
-        else:
-
-            token = request.args.get(
-                "token",
-                ""
-            ).strip()
-
-        record = validate_reset_token(token)
-
-        if record is None:
-
-            response = make_response(
-                render_template(
-                    "reset_password.html",
-                    token_valid=False,
-                    token=""
-                ),
-                400
+        if not email or not challenge:
+            flash("Request a password reset PIN first.", "error")
+            return recovery_response(
+                redirect(url_for("forgot_password"))
             )
-
-            response.headers["Cache-Control"] = (
-                "no-store"
-            )
-
-            response.headers["Referrer-Policy"] = (
-                "no-referrer"
-            )
-
-            return response
 
         if request.method == "POST":
 
-            password = request.form.get(
-                "password",
-                ""
+            if request.form.get("action") == "verify_pin":
+
+                new_grant = verify_pin(
+                    email,
+                    challenge,
+                    request.form.get("pin", "").strip()
+                )
+
+                if new_grant:
+                    session["recovery_grant"] = new_grant
+                    flash("PIN verified successfully.", "success")
+                else:
+                    flash(
+                        "Invalid or expired PIN. "
+                        "Request a new PIN if necessary.",
+                        "error"
+                    )
+
+                return recovery_response(
+                    redirect(url_for("reset_password"))
+                )
+
+            if not valid_grant(email, challenge, grant):
+                session.pop("recovery_grant", None)
+                flash("Please verify a valid reset PIN.", "error")
+                return recovery_response(
+                    redirect(url_for("reset_password"))
+                )
+
+            user_id, message = finish_reset(
+                email,
+                challenge,
+                grant,
+                request.form.get("password", ""),
+                request.form.get("confirm_password", "")
             )
 
-            confirm_password = request.form.get(
-                "confirm_password",
-                ""
-            )
+            if user_id is None:
+                flash(message, "error")
+                return recovery_response(
+                    redirect(url_for("reset_password"))
+                )
 
-            success, message = reset_user_password(
-                token,
-                password,
-                confirm_password
-            )
+            # Password is changed and recovery grant consumed.
+            user = db.session.get(User, user_id)
 
-            if success:
+            logout_user()
+            session.clear()
+            session["_remember"] = "clear"
 
-                logout_user()
-                session.clear()
-
-                session["_remember"] = "clear"
-
+            if (
+                user
+                and user.is_active
+                and user.email_verified
+                and complete_login(user)
+                and login_user(user, remember=False, fresh=True)
+            ):
+                session.permanent = True
                 flash(
-                    message,
+                    "Password reset successfully. Welcome back!",
                     "success"
                 )
 
-                response = redirect(
-                    url_for("login")
+                return recovery_response(
+                    redirect(url_for("dashboard"))
                 )
 
-                response.headers["Cache-Control"] = (
-                    "no-store"
-                )
-
-                response.headers["Referrer-Policy"] = (
-                    "no-referrer"
-                )
-
-                return response
-
+            # Fail closed if secure session creation is unsuccessful.
             flash(
-                message,
-                "error"
+                "Password changed. Please sign in with your new password.",
+                "success"
+            )
+            return recovery_response(
+                redirect(url_for("login"))
             )
 
-        response = make_response(
-            render_template(
-                "reset_password.html",
-                token_valid=True,
-                token=token
+        if valid_grant(email, challenge, grant):
+            return recovery_response(
+                render_template(
+                    "reset_password.html",
+                    token_valid=True
+                )
             )
-        )
 
-        response.headers["Cache-Control"] = (
-            "no-store"
-        )
+        session.pop("recovery_grant", None)
 
-        response.headers["Referrer-Policy"] = (
-            "no-referrer"
+        return recovery_response(
+            render_template("verify_reset_pin.html")
         )
-
-        response.headers["X-Content-Type-Options"] = (
-            "nosniff"
-        )
-
-        return response
 
     # ==========================================
     # PRIVATE DASHBOARD PROTECTION

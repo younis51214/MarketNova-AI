@@ -108,7 +108,9 @@ def prediction_dashboard():
         abort(403)
 
     return render_template(
-        "modules/predictive_intelligence.html"
+        "modules/predictive_market_radar.html",
+        countries=market_radar.COUNTRIES,
+        currencies=market_radar.CURRENCIES
     )
 
 
@@ -378,3 +380,108 @@ def protect_response(response):
 
 # MARKETNOVA_AUTOMATIC_HISTORY_V1
 from services.automatic_history_service import AutomaticHistoryService
+
+
+# MARKETNOVA_PREDICTIVE_RADAR_V1
+
+from flask import request, current_app
+from datetime import datetime, timezone
+
+from services import predictive_market_radar as market_radar
+
+from services.usage_service import consume_usage
+
+
+@prediction_bp.post("/api/intelligence/market-radar")
+@limiter.limit("3 per minute")
+def generate_market_radar():
+
+    denied = access_error()
+
+    if denied is not None:
+        return denied
+
+    if not can_access_feature("ai-assistant"):
+        return error_response(
+            "AI research requires an eligible plan.", 403
+        )
+
+    if not request.is_json:
+        return error_response("JSON content required.", 415)
+
+    if request.content_length and request.content_length > 4096:
+        return error_response("Request too large.", 413)
+
+    try:
+
+        data = market_radar.validate_inputs(
+            request.get_json(silent=True)
+        )
+
+    except ValueError as exc:
+
+        return error_response(str(exc), 400)
+
+    if not market_radar.available(data["live"]):
+
+        return error_response(
+            "Selected research provider is unavailable. "
+            "Try general AI assessment.", 503
+        )
+
+    try:
+
+        allowed, message = consume_usage(
+            "monthly_ai_requests", amount=1
+        )
+
+        if not allowed:
+
+            if message == "Usage limit exceeded.":
+                return error_response(
+                    "Monthly AI allowance reached.", 429
+                )
+
+            if message == "Resource unavailable on your plan.":
+                return error_response(message, 403)
+
+            return error_response(
+                "Usage verification unavailable.", 503
+            )
+
+        report = market_radar.generate(data)
+
+        if report is None:
+
+            return error_response(
+                "AI research could not be completed. "
+                "If live research is enabled, try general assessment.",
+                503
+            )
+
+        return jsonify({
+            "success": True,
+            "context": data,
+            "report": report,
+            "generated_at": datetime.now(timezone.utc).isoformat()
+        })
+
+    except Exception:
+
+        current_app.logger.exception(
+            "Predictive market radar failed."
+        )
+
+        return error_response(
+            "Unable to complete market intelligence.", 500
+        )
+
+
+@prediction_bp.after_app_request
+def radar_page_referrer_policy(response):
+
+    if request.path == "/predictive-intelligence":
+        response.headers["Referrer-Policy"] = "same-origin"
+        response.headers["Cache-Control"] = "no-store, private"
+
+    return response

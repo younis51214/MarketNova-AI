@@ -144,7 +144,9 @@ Generate conceptual geometry, not manufacturing CAD.
     @classmethod
     def get_configuration(cls):
 
-        config = dotenv_values(cls.ROOT / ".env")
+        # MARKETNOVA_CLOUD_ENV_V1
+        import os as cloud_os
+        config = {**dotenv_values(cls.ROOT / ".env"), **cloud_os.environ}
 
         api_key = (
             os.getenv("GEMINI_API_KEY")

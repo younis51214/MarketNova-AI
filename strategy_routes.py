@@ -100,6 +100,16 @@ def render_tool(name):
     if not can_access_feature(tool["feature"]):
         abort(403)
 
+    if name == "marketing-risk":
+        return render_template(
+            "modules/market_threat_radar.html"
+        )
+
+    if name == "business-opportunities":
+        return render_template(
+            "modules/opportunity_discovery_lab.html"
+        )
+
     return render_template(
         "modules/strategy_intelligence.html",
         tool_name=name,
@@ -221,3 +231,229 @@ def protect_response(response):
     response.headers["X-Robots-Tag"] = "noindex, nofollow"
 
     return response
+
+
+# MARKETNOVA MARKET THREAT RADAR V2
+
+@strategy_bp.post("/api/market-threat-radar/<action>")
+@limiter.limit("15 per minute")
+def market_threat_radar_api(action):
+
+    from flask import jsonify, request, current_app
+
+    from final_tools_routes import (
+        check_access,
+        reserve_usage
+    )
+
+    from services import market_threat_radar as radar
+
+    def respond(payload, status=200):
+
+        response = jsonify(payload)
+        response.status_code = status
+
+        response.headers["Cache-Control"] = "no-store, private"
+        response.headers["Referrer-Policy"] = "no-referrer"
+
+        return response
+
+    def failure(message, status):
+
+        return respond({
+            "success": False,
+            "message": message
+        }, status)
+
+    denied = check_access("risk")
+
+    if denied is not None:
+        return denied
+
+    if action not in ("scan", "simulate"):
+        return failure("Unknown threat radar action.", 404)
+
+    if not request.is_json:
+        return failure("JSON request required.", 415)
+
+    if request.content_length and request.content_length > 16000:
+        return failure("Request too large.", 413)
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return failure("Invalid assessment request.", 400)
+
+    try:
+
+        if action == "simulate":
+
+            return respond({
+                "success": True,
+                "simulation": radar.simulate(data)
+            })
+
+        config = radar.normalize(data)
+
+        denied = reserve_usage("daily_analyses")
+
+        if denied is not None:
+            return denied
+
+        live = False
+        notice = ""
+
+        if config["live"]:
+
+            if check_access("ai-assistant") is not None:
+
+                notice = (
+                    "Live research requires AI feature access. "
+                    "A local conditional assessment was prepared."
+                )
+
+            elif not radar.live_available():
+
+                notice = (
+                    "Live browser research is not configured. "
+                    "The assessment uses reported information "
+                    "and conditional exposure rules."
+                )
+
+            elif reserve_usage("monthly_ai_requests") is not None:
+
+                notice = (
+                    "Monthly AI allowance unavailable. "
+                    "Local risk assessment was used."
+                )
+
+            else:
+
+                live = True
+
+        report = radar.assess(
+            config,
+            use_live=live,
+            notice=notice
+        )
+
+        return respond({
+            "success": True,
+            "report": report
+        })
+
+    except ValueError as exc:
+
+        return failure(str(exc), 400)
+
+    except Exception:
+
+        current_app.logger.exception(
+            "Market threat radar request failed."
+        )
+
+        return failure("Unable to complete risk assessment.", 500)
+
+
+
+# MARKETNOVA OPPORTUNITY DISCOVERY LAB V2
+
+@strategy_bp.post("/api/opportunity-discovery/<action>")
+@limiter.limit("10 per minute")
+def opportunity_discovery_api(action):
+
+    from flask import jsonify, request, current_app
+
+    from final_tools_routes import (
+        check_access,
+        reserve_usage
+    )
+
+    from services import opportunity_discovery_lab as discovery
+
+    def respond(payload, status=200):
+
+        response = jsonify(payload)
+
+        response.status_code = status
+
+        response.headers["Cache-Control"] = "no-store, private"
+        response.headers["Referrer-Policy"] = "no-referrer"
+
+        return response
+
+    def failure(message, status):
+
+        return respond({
+            "success": False,
+            "message": message
+        }, status)
+
+    denied = check_access("opportunities")
+
+    if denied is not None:
+        return denied
+
+    if action not in ("search", "validate"):
+        return failure("Unknown discovery action.", 404)
+
+    if not request.is_json:
+        return failure("JSON request required.", 415)
+
+    if request.content_length and request.content_length > 12000:
+        return failure("Request too large.", 413)
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return failure("Invalid discovery request.", 400)
+
+    try:
+
+        if action == "validate":
+
+            return respond({
+                "success": True,
+                "validation": discovery.validate_experiment(data)
+            })
+
+        config = discovery.normalize(data)
+
+        denied = check_access("ai-assistant")
+
+        if denied is not None:
+            return denied
+
+        if not discovery.available():
+
+            return failure(
+                "Live market research is not configured.",
+                503
+            )
+
+        denied = reserve_usage("daily_analyses")
+
+        if denied is not None:
+            return denied
+
+        denied = reserve_usage("monthly_ai_requests")
+
+        if denied is not None:
+            return denied
+
+        return respond({
+            "success": True,
+            "report": discovery.report(config)
+        })
+
+    except ValueError as exc:
+
+        return failure(str(exc), 400)
+
+    except Exception:
+
+        current_app.logger.exception(
+            "Opportunity discovery request failed."
+        )
+
+        return failure("Unable to complete opportunity discovery.", 500)

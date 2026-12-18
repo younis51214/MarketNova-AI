@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>AI Revenue Leakage Investigator | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/revenue_investigator.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/revenue_investigator.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+
+    <a href="/dashboard" class="brand">
+        MarketNova <b>AI</b>
+    </a>
+
+    <a href="/features">All Features</a>
+
+</header>
+
+<main>
+
+    <h1>Revenue Leakage <span>Investigator</span></h1>
+
+    <p class="subtitle">
+        Trace missing revenue, investigate collection gaps
+        and explore recovery scenarios.
+    </p>
+
+    <div class="workspace">
+
+        <section class="panel">
+
+            <h2>Business Investigation</h2>
+
+            <form id="investigationForm">
+
+                <label>
+                    What is happening in your business?
+
+                    <textarea id="concern"
+                              maxlength="1500"
+                              rows="4"
+                              placeholder="My online orders are increasing, but cash collection is falling. Returns and unpaid COD orders may be contributing."></textarea>
+
+                </label>
+
+                <details>
+
+                    <summary>Trace your revenue</summary>
+
+                    <div class="grid">
+
+                        <label>
+                            Currency
+                            <select id="currency">
+                                <option>PKR</option>
+                                <option>USD</option>
+                                <option>EUR</option>
+                                <option>GBP</option>
+                                <option>AED</option>
+                                <option>SAR</option>
+                                <option>CAD</option>
+                                <option>AUD</option>
+                                <option>INR</option>
+                                <option>CNY</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Expected order value
+                            <input id="expected" type="number"
+                                   min="0" max="1000000000000" step=".01">
+                        </label>
+
+                        <label>
+                            Actual cash collected, net of refunds
+                            <input id="received" type="number"
+                                   min="0" max="1000000000000" step=".01">
+                        </label>
+
+                    </div>
+
+                    <p class="muted">
+                        Use the same group of orders and reporting period.
+                        Both amounts are optional when investigating a concern.
+                    </p>
+
+                    <h3>Classify the difference</h3>
+
+                    <div id="entries"></div>
+
+                    <button type="button" id="addEntry" class="secondary">
+                        + Add leakage evidence
+                    </button>
+
+                    <label class="check">
+                        <input type="checkbox" id="confirmed">
+                        Entered amounts are separate and do not overlap.
+                    </label>
+
+                </details>
+
+                <button type="submit" id="scanButton">
+                    Investigate Revenue Leakage
+                </button>
+
+                <p class="muted">Each report uses one daily analysis allowance.</p>
+
+            </form>
+
+            <p id="status" role="status"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="heading">
+
+                <h2>AI Investigation Assistant</h2>
+
+                <button id="newChat" type="button" class="secondary">
+                    New chat
+                </button>
+
+            </div>
+
+            <div id="conversation" aria-live="polite">
+
+                <p class="assistant">
+                    Describe your business situation. I can help identify
+                    possible causes of missing revenue and ask relevant questions.
+                </p>
+
+            </div>
+
+            <label class="check">
+                <input type="checkbox" id="consent">
+                I agree to share these business details with the AI provider.
+            </label>
+
+            <form id="chatForm">
+
+                <input id="question"
+                       maxlength="600"
+                       required
+                       placeholder="Why are my orders increasing but income falling?">
+
+                <button id="askButton" type="submit">
+                    Ask Investigator
+                </button>
+
+            </form>
+
+            <p class="muted">
+                Each attempted AI request uses one monthly AI allowance.
+                Do not enter customer identities or confidential credentials.
+            </p>
+
+            <p id="chatStatus" role="status"></p>
+
+        </section>
+
+    </div>
+
+    <section id="results" hidden>
+
+        <div class="panel">
+
+            <h2>Revenue Flow Investigation</h2>
+
+            <div id="summary" class="grid"></div>
+
+            <div id="flow"></div>
+
+            <p id="limitations" class="muted"></p>
+
+        </div>
+
+        <div class="workspace">
+
+            <section id="simulator" class="panel" hidden>
+
+                <h2>Recovery Simulator</h2>
+
+                <label>
+                    Hypothetical recovery or prevention rate
+                    <strong id="percent">50%</strong>
+
+                    <input id="rate" type="range"
+                           min="0" max="100" value="50" step="5">
+                </label>
+
+                <div id="scenario"></div>
+
+                <p class="muted">
+                    Collection and prevention scenarios are estimates,
+                    not guaranteed income or profit.
+                </p>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Investigation &amp; Recovery Plan</h2>
+
+                <div id="actions"></div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+<template id="entryTemplate">
+
+    <div class="entry">
+
+        <input class="entry-label"
+               maxlength="100"
+               required
+               placeholder="Returns, outstanding COD, etc.">
+
+        <select class="entry-category" aria-label="Evidence classification">
+            <option value="reduction">Confirmed reduction</option>
+            <option value="outstanding">Outstanding payment</option>
+            <option value="uncertain">Unverified difference</option>
+        </select>
+
+        <input class="entry-amount"
+               type="number"
+               min=".01" max="1000000000000"
+               step=".01"
+               required
+               placeholder="Amount">
+
+        <button class="remove secondary" type="button">
+            Remove
+        </button>
+
+    </div>
+
+</template>
+
+</body>
+</html>

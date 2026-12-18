@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>AI Executive Report Studio | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/executive_report_studio.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/executive_report_studio.js') }}">
+    </script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <nav>
+        <a href="/features">Features</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+        <div>
+            <h1>AI Executive <em>Report Studio</em></h1>
+            <p>Convert business context into evidence-linked reports,
+               clear decisions and professional documents.</p>
+        </div>
+
+        <div class="document-symbol" aria-hidden="true">
+            <div class="paper-icon">
+                <span></span><span></span><span></span>
+                <div class="paper-chart">
+                    <i></i><i></i><i></i><i></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="studio-grid">
+
+        <section class="panel builder">
+
+            <h2>Build your report</h2>
+
+            <form id="reportForm">
+
+                <label for="business">Business or organization</label>
+                <input id="business" maxlength="120" required
+                       placeholder="e.g. Lahore Clothing Co.">
+
+                <label for="reportType">Report type</label>
+                <select id="reportType">
+                    <option value="performance">Business Performance</option>
+                    <option value="investor">Investor Readiness</option>
+                    <option value="marketing">Marketing Strategy</option>
+                    <option value="expansion">Market Expansion</option>
+                    <option value="recovery">Business Recovery</option>
+                    <option value="custom">Custom Business Report</option>
+                </select>
+
+                <label for="audience">Prepared for</label>
+                <select id="audience">
+                    <option value="management">Management</option>
+                    <option value="ceo">CEO / Business Owner</option>
+                    <option value="investor">Investor</option>
+                    <option value="client">Client</option>
+                </select>
+
+                <label for="objective">What decision should this report support?</label>
+                <input id="objective" maxlength="500"
+                       placeholder="e.g. Should we expand into another city?">
+
+                <label for="context">Describe your business situation</label>
+                <textarea id="context" rows="6" maxlength="2200" required
+                    placeholder="Describe current operations, challenges, opportunities and recent changes in your own words."></textarea>
+
+                <details class="evidence-input">
+                    <summary>Add supporting evidence (optional)</summary>
+
+                    <p>Provide up to eight statements, one per line.
+                       Use dates and reporting periods where available.</p>
+
+                    <textarea id="evidence" rows="5" maxlength="4000"
+                        placeholder="Monthly revenue, November: PKR 450000&#10;Customer feedback: Delivery delays"></textarea>
+                </details>
+
+                <label class="consent">
+                    <input type="checkbox" id="ai">
+                    <span>Use AI drafting. I consent to submitting this business
+                    information to the configured AI provider.</span>
+                </label>
+
+                <button class="primary full" id="generateButton" type="submit">
+                    Generate Executive Report
+                </button>
+
+                <button class="secondary full" type="button" id="sampleButton">
+                    Try Example
+                </button>
+
+                <p class="small">Each generated report uses one daily analysis.
+                    AI drafting may use one monthly AI request.</p>
+
+                <div id="status" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="preview-column">
+
+            <div id="emptyState" class="empty-state panel">
+
+                <div class="preview-paper">
+                    <div class="preview-brand">MARKETNOVA AI</div>
+                    <div class="skeleton heading"></div>
+                    <div class="skeleton short"></div>
+                    <div class="paper-rule"></div>
+                    <div class="skeleton"></div>
+                    <div class="skeleton"></div>
+                    <div class="skeleton short"></div>
+                    <div class="mini-grid">
+                        <div></div><div></div><div></div>
+                    </div>
+                    <div class="paper-rule"></div>
+                    <div class="skeleton"></div>
+                    <div class="skeleton short"></div>
+                </div>
+
+                <h2>Your executive report</h2>
+                <p>Evidence, findings, decisions and recommendations
+                   will appear here.</p>
+            </div>
+
+            <section id="results" hidden>
+
+                <div class="result-toolbar">
+                    <div>
+                        <h2>Report workspace</h2>
+                        <p id="mode"></p>
+                    </div>
+                    <button type="button" id="pdfButton" class="primary">
+                        Download PDF
+                    </button>
+                </div>
+
+                <p class="small">PDF export uses one monthly report export allowance.</p>
+
+                <div id="notice" class="notice" hidden></div>
+
+                <div class="report-document">
+
+                    <div class="report-brand">MARKETNOVA AI</div>
+                    <h2 id="reportTitle"></h2>
+                    <h3 id="reportBusiness"></h3>
+                    <p id="reportMeta"></p>
+
+                    <div class="doc-section">
+                        <h3>Decision objective</h3>
+                        <p id="reportObjective"></p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Executive summary</h3>
+                        <p id="summaryView"></p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Evidence-linked findings</h3>
+                        <div id="findings"></div>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Executive decision matrix</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Action</th>
+                                        <th>Priority</th>
+                                        <th>Effort</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="matrix"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="doc-section decision-box">
+                        <h3>Recommended next decision</h3>
+                        <p id="decisionView"></p>
+                    </div>
+
+                    <div id="notesSection" class="doc-section" hidden>
+                        <h3>Management notes</h3>
+                        <p id="notesView"></p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Evidence register</h3>
+                        <p class="report-muted">User-provided, not independently verified.</p>
+                        <div id="evidenceRegister"></div>
+                    </div>
+
+                </div>
+
+                <section class="panel integrity-panel">
+
+                    <h2>Report Integrity Review</h2>
+
+                    <div class="integrity-metrics">
+                        <div>
+                            <strong id="linkedCount">-</strong>
+                            <span>Linked findings</span>
+                        </div>
+                        <div>
+                            <strong id="evidenceCount">-</strong>
+                            <span>Evidence statements</span>
+                        </div>
+                    </div>
+
+                    <div id="integrityIssues"></div>
+                    <p class="small" id="limitations"></p>
+
+                </section>
+
+                <section class="panel editor">
+
+                    <h2>Customize your report</h2>
+
+                    <p class="small">
+                        Edit executive sections without changing the original evidence register.
+                    </p>
+
+                    <label for="editAudience">Report audience</label>
+                    <select id="editAudience">
+                        <option value="management">Management</option>
+                        <option value="ceo">CEO / Business Owner</option>
+                        <option value="investor">Investor</option>
+                        <option value="client">Client</option>
+                    </select>
+
+                    <label for="editSummary">Executive summary</label>
+                    <textarea id="editSummary" rows="5" maxlength="1600"></textarea>
+
+                    <label for="editDecision">Decision recommendation</label>
+                    <textarea id="editDecision" rows="4" maxlength="1200"></textarea>
+
+                    <label for="editNotes">Management notes</label>
+                    <textarea id="editNotes" rows="4" maxlength="1600"
+                              placeholder="Add your own comments or implementation instructions."></textarea>
+
+                    <button class="primary" id="reviewButton" type="button">
+                        Apply Edits &amp; Review Integrity
+                    </button>
+
+                    <p id="reviewStatus" class="small" role="status"></p>
+
+                </section>
+
+            </section>
+
+        </section>
+    </div>
+
+</main>
+
+<footer>MarketNova AI &middot; Executive Reporting Intelligence</footer>
+
+</body>
+</html>

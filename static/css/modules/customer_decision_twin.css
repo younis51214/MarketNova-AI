@@ -1,0 +1,151 @@
+
+
+.twin-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+#twinForm > .panel,
+#results > .panel {
+    margin-top: 24px;
+}
+
+.offer-a {
+    border-top: 3px solid #5794ff;
+}
+
+.offer-b {
+    border-top: 3px solid #29c9a0;
+}
+
+.offer-total {
+
+    padding: 18px;
+    border-radius: 14px;
+    background: #17283d;
+}
+
+.offer-total small {
+    display: block;
+    color: #9aadc4;
+    margin-bottom: 8px;
+}
+
+.offer-total strong {
+    color: #67e8f9;
+    font-size: 26px;
+}
+
+.twin-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.persona-grid {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.persona {
+
+    padding: 22px;
+    border: 1px solid #30445d;
+    border-radius: 18px;
+    background: #152337;
+    line-height: 1.65;
+}
+
+.avatar {
+
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    color: #c9e9ff;
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(125deg, #125e90, #6246bb);
+}
+
+.persona small {
+    color: #9aadc4;
+}
+
+.persona h4 {
+    margin-bottom: 6px;
+    color: #b6d6ee;
+}
+
+.preference {
+
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #203047;
+}
+
+.preference.A { color: #8abaff; }
+.preference.B { color: #6ee7b7; }
+.preference.undecided { color: #f9ce88; }
+
+.reversal {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.objection,
+.improvement {
+
+    padding: 20px;
+    border-radius: 14px;
+    line-height: 1.65;
+}
+
+.objection {
+
+    background: #30232d;
+    border: 1px solid #664454;
+}
+
+.improvement {
+
+    background: #142e30;
+    border: 1px solid #2d5d58;
+}
+
+.objection h3 { color: #ffaeb0; }
+.improvement h3 { color: #7ee6c1; }
+
+blockquote {
+
+    margin: 12px 0;
+    padding: 12px;
+    background: #102033;
+    border-left: 3px solid #499ab0;
+    color: #c4d9e9;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 1000px) {
+
+    .persona-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+
+    .twin-grid,
+    .reversal {
+        grid-template-columns: 1fr;
+    }
+}

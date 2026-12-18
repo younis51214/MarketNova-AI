@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>AI Market Threat Radar | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/market_threat_radar.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/market_threat_radar.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <nav>
+        <a href="/features">Features</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div>
+            <h1>AI Market <span>Threat Radar</span></h1>
+
+            <p>
+                Investigate emerging market threats, understand business
+                exposure and prepare preventive actions.
+            </p>
+        </div>
+
+        <div class="radar" aria-hidden="true">
+            <i class="ring outer"></i>
+            <i class="ring middle"></i>
+            <i class="ring inner"></i>
+            <i class="radar-sweep"></i>
+            <i class="radar-point point-one"></i>
+            <i class="radar-point point-two"></i>
+            <i class="radar-point point-three"></i>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="section-title">
+
+            <div>
+                <h2>Configure your threat scan</h2>
+
+                <p>
+                    Describe your market and report any warning
+                    signals you have personally observed.
+                </p>
+            </div>
+
+            <button class="secondary" id="sample" type="button">
+                Try Example
+            </button>
+
+        </div>
+
+        <form id="scanForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="business">Public business or product category</label>
+                    <input id="business" maxlength="120" required
+                           placeholder="e.g. Online clothing stores">
+                </div>
+
+                <div>
+                    <label for="country">Target country</label>
+                    <input id="country" maxlength="60" required
+                           placeholder="e.g. Pakistan">
+                </div>
+
+                <div>
+                    <label for="market">Target market or city</label>
+                    <input id="market" maxlength="120"
+                           placeholder="e.g. Lahore / young adults">
+                </div>
+
+                <div>
+                    <label for="businessModel">Business model</label>
+
+                    <select id="businessModel">
+                        <option value="online">Online Business</option>
+                        <option value="physical">Physical Store</option>
+                        <option value="hybrid">Online and Physical</option>
+                        <option value="service">Service Business</option>
+                        <option value="startup">Pre-launch Business</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="channel">Primary marketing channel</label>
+
+                    <select id="channel">
+                        <option value="social">Social Media</option>
+                        <option value="search">Search Advertising</option>
+                        <option value="organic">Organic Search</option>
+                        <option value="marketplace">Online Marketplace</option>
+                        <option value="direct">Direct / Physical Sales</option>
+                        <option value="mixed">Multiple Channels</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <fieldset class="observations">
+
+                <legend>Warning signals you have personally observed</legend>
+
+                <p class="muted small">
+                    Optional. Leave unknown situations unchecked.
+                    Unchecked does not mean risk-free.
+                </p>
+
+                <div class="observation-grid">
+
+                    <label><input type="checkbox" name="observed" value="competition">
+                        Stronger competitor offers</label>
+
+                    <label><input type="checkbox" name="observed" value="advertising">
+                        Rising advertising costs</label>
+
+                    <label><input type="checkbox" name="observed" value="demand">
+                        Falling customer interest</label>
+
+                    <label><input type="checkbox" name="observed" value="platform">
+                        Single-channel dependency or disruption</label>
+
+                    <label><input type="checkbox" name="observed" value="reputation">
+                        Recurring customer complaints</label>
+
+                    <label><input type="checkbox" name="observed" value="seasonal">
+                        Seasonal demand fluctuations</label>
+
+                    <label><input type="checkbox" name="observed" value="margin">
+                        Rising costs or discount pressure</label>
+
+                </div>
+
+            </fieldset>
+
+            <label for="notes">Private assessment notes (optional)</label>
+
+            <textarea id="notes" rows="3" maxlength="1000"
+                      placeholder="Record your own observations for this assessment."></textarea>
+
+            <label class="consent">
+                <input type="checkbox" id="live">
+
+                <span>
+                    Research current public market conditions.
+                    I consent to submitting the public category,
+                    market and channel to the configured research provider.
+                </span>
+            </label>
+
+            <p class="small muted">
+                Private notes and selected observations are not sent to browser research.
+                Enter only public, non-confidential information in the market fields.
+            </p>
+
+            <button class="primary" id="scanButton" type="submit">
+                Run Market Threat Scan
+            </button>
+
+            <p class="small muted">
+                Each scan uses one daily analysis.
+                Live research may use one monthly AI request.
+            </p>
+
+            <p id="status" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+    <section id="results" hidden>
+
+        <div class="section-title">
+
+            <div>
+                <h2 id="resultTitle"></h2>
+                <p id="researchMode"></p>
+            </div>
+
+            <span id="sourceCount" class="source-count"></span>
+
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <div class="risk-stats">
+
+            <article class="urgent">
+                <strong id="urgentCount"></strong>
+                <span>Investigate now</span>
+            </article>
+
+            <article class="review">
+                <strong id="reviewCount"></strong>
+                <span>Review evidence</span>
+            </article>
+
+            <article class="monitor">
+                <strong id="monitorCount"></strong>
+                <span>Monitor exposure</span>
+            </article>
+
+            <article class="unknown">
+                <strong id="unknownCount"></strong>
+                <span>Insufficient evidence</span>
+            </article>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Market risk heatmap</h2>
+
+            <p class="muted small">
+                Select a risk to inspect its evidence, warning signs and possible impact.
+                Colors indicate investigation priority, not statistical probability.
+            </p>
+
+            <div class="heatmap" id="heatmap"></div>
+
+        </section>
+
+        <section class="panel investigation">
+
+            <div class="section-title">
+                <h2 id="riskTitle"></h2>
+                <span id="riskPriority"></span>
+            </div>
+
+            <p id="meaning"></p>
+
+            <div class="evidence-box">
+
+                <h3>What supports this assessment?</h3>
+
+                <p id="riskBasis"></p>
+
+                <div id="signalList"></div>
+
+            </div>
+
+            <div class="investigation-grid">
+
+                <div>
+
+                    <h3>Possible business impact chain</h3>
+
+                    <div id="impactChain" class="impact-chain"></div>
+
+                    <p class="small muted">
+                        Hypothetical consequences, not confirmed losses.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Early warning signals</h3>
+
+                    <ul id="warnings" class="warning-list"></ul>
+
+                    <div class="prevention">
+
+                        <h3>Preventive action</h3>
+
+                        <p id="prevention"></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Risk protection plan</h2>
+
+            <div id="actionPlan" class="action-grid"></div>
+
+            <div id="privateNotesSection" hidden>
+                <h3>Your assessment notes</h3>
+                <p id="privateNotes"></p>
+            </div>
+
+            <p id="limitations" class="small muted"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Research evidence register</h2>
+
+            <div id="sources"></div>
+
+            <p class="small muted">
+                Source links are matched to provider research output.
+                Individual claims still require independent review.
+            </p>
+
+        </section>
+
+    </section>
+
+    <section class="panel simulator">
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Risk Impact Simulator</h2>
+
+                <p>
+                    Optional: calculate how hypothetical sales and
+                    advertising-cost changes could affect your business.
+                </p>
+
+            </div>
+
+        </div>
+
+        <form id="simForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="currency">Currency</label>
+                    <select id="currency">
+                        <option>PKR</option><option>USD</option>
+                        <option>GBP</option><option>EUR</option>
+                        <option>AED</option><option>SAR</option>
+                        <option>CAD</option><option>AUD</option>
+                        <option>INR</option><option>BDT</option>
+                        <option>CNY</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="revenue">Monthly revenue</label>
+                    <input id="revenue" inputmode="decimal"
+                           placeholder="500000" required>
+                </div>
+
+                <div>
+                    <label for="advertising">Monthly advertising expense</label>
+                    <input id="advertising" inputmode="decimal"
+                           placeholder="60000" required>
+                </div>
+
+                <div>
+                    <label for="fixed">Other monthly fixed expenses</label>
+                    <input id="fixed" inputmode="decimal"
+                           placeholder="80000" required>
+                </div>
+
+                <div>
+                    <label for="variable">Variable costs (% of sales)</label>
+                    <input id="variable" type="number"
+                           min="0" max="100" value="45" required>
+                </div>
+
+            </div>
+
+            <div class="slider-grid">
+
+                <div>
+
+                    <label for="salesDrop">
+                        Hypothetical sales decline:
+                        <strong id="salesDropValue">20%</strong>
+                    </label>
+
+                    <input id="salesDrop" type="range"
+                           min="0" max="90" step="1" value="20">
+
+                </div>
+
+                <div>
+
+                    <label for="adIncrease">
+                        Advertising expense increase:
+                        <strong id="adIncreaseValue">15%</strong>
+                    </label>
+
+                    <input id="adIncrease" type="range"
+                           min="0" max="200" step="5" value="15">
+
+                </div>
+
+            </div>
+
+            <button id="simButton" class="primary" type="submit">
+                Calculate Scenario Impact
+            </button>
+
+            <p id="simStatus" role="status"></p>
+
+        </form>
+
+        <div id="simulation" hidden>
+
+            <div class="simulation-grid">
+
+                <article>
+
+                    <h3>Revenue comparison</h3>
+
+                    <p>Baseline revenue</p>
+                    <strong id="baseRevenue"></strong>
+
+                    <progress max="100" value="100"></progress>
+
+                    <p>Scenario revenue</p>
+                    <strong id="newRevenue"></strong>
+
+                    <progress id="revenueMeter" max="100" value="0"></progress>
+
+                    <p>Revenue reduction</p>
+                    <strong id="lostRevenue" class="negative"></strong>
+
+                </article>
+
+                <article>
+
+                    <h3>Contribution after listed expenses</h3>
+
+                    <p>Baseline contribution</p>
+                    <strong id="baseContribution"></strong>
+
+                    <p>Scenario contribution</p>
+                    <strong id="newContribution"></strong>
+
+                    <p>Contribution change</p>
+                    <strong id="contributionChange"></strong>
+
+                </article>
+
+            </div>
+
+            <p id="simWarning" class="notice" hidden></p>
+
+            <p id="simLimitations" class="small muted"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>MarketNova AI &middot; Market Risk Intelligence</footer>
+
+</body>
+</html>

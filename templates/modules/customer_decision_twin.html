@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="referrer" content="same-origin">
+
+<title>AI Customer Decision Twin Lab | MarketNova AI</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/revenue_investigator.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/customer_decision_twin.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/customer_decision_twin.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <a href="/features">All Features</a>
+</header>
+
+<main>
+
+<h1>Customer Decision <span>Twin Lab</span></h1>
+
+<p class="subtitle">
+    Explore customer objections and test competing offers
+    through fictional customer simulations.
+</p>
+
+<form id="twinForm">
+
+<section class="panel">
+
+<h2>Product &amp; Customer Context</h2>
+
+<div class="twin-grid">
+
+<label>Product or business
+    <input id="product" required maxlength="250"
+           placeholder="Premium clothing store">
+</label>
+
+<label>Target audience
+    <input id="audience" maxlength="300"
+           placeholder="Fashion-conscious online shoppers">
+</label>
+
+<label>Target country
+    <input id="country" maxlength="100" placeholder="Pakistan">
+</label>
+
+<label>Currency
+    <select id="currency">
+        <option>PKR</option><option>USD</option><option>EUR</option>
+        <option>GBP</option><option>AED</option><option>SAR</option>
+        <option>CAD</option><option>AUD</option><option>INR</option>
+        <option>CNY</option>
+    </select>
+</label>
+
+</div>
+
+</section>
+
+<div class="workspace">
+
+<section class="panel offer-a">
+
+<h2>Offer A</h2>
+
+<label>Describe the first offer
+    <textarea id="descriptionA" required maxlength="500" rows="4"
+              placeholder="Standard product with paid delivery."></textarea>
+</label>
+
+<label>Product price ? optional
+    <input id="priceA" type="number" min="0"
+           max="1000000000" step=".01" placeholder="4000">
+</label>
+
+<label>Delivery charge ? optional
+    <input id="deliveryA" type="number" min="0"
+           max="1000000000" step=".01" placeholder="300">
+</label>
+
+<div class="offer-total">
+    <small>Total payable amount</small>
+    <strong id="totalA">Not provided</strong>
+</div>
+
+</section>
+
+<section class="panel offer-b">
+
+<h2>Offer B</h2>
+
+<label>Describe the alternative offer
+    <textarea id="descriptionB" required maxlength="500" rows="4"
+              placeholder="Alternative package with free delivery."></textarea>
+</label>
+
+<label>Product price ? optional
+    <input id="priceB" type="number" min="0"
+           max="1000000000" step=".01" placeholder="4200">
+</label>
+
+<label>Delivery charge ? optional
+    <input id="deliveryB" type="number" min="0"
+           max="1000000000" step=".01" placeholder="0">
+</label>
+
+<div class="offer-total">
+    <small>Total payable amount</small>
+    <strong id="totalB">Not provided</strong>
+</div>
+
+</section>
+
+</div>
+
+<section class="panel">
+
+<h2>Customer Evidence ? Optional</h2>
+
+<label>Anonymous customer feedback
+    <textarea id="feedback" rows="5" maxlength="4000"
+              placeholder="Paste one anonymous customer comment per line."></textarea>
+</label>
+
+<p class="muted">
+    Maximum 12 comments. Remove names, phone numbers,
+    addresses, account details and other identifying information.
+    Without feedback, results are purely hypothetical.
+</p>
+
+<label class="check">
+    <input id="consent" type="checkbox">
+    I agree to share the submitted business details with the AI provider.
+</label>
+
+<div class="twin-actions">
+
+    <button type="submit" id="aiButton">
+        Run AI Customer Simulation
+    </button>
+
+    <button type="button" id="baselineButton" class="secondary">
+        Run Local Example
+    </button>
+
+</div>
+
+<p class="muted">
+    AI simulation uses one monthly AI allowance;
+    local simulation uses one daily analysis allowance.
+</p>
+
+<p id="status" role="status"></p>
+
+</section>
+
+</form>
+
+<section id="results" hidden>
+
+<section class="panel">
+
+<h2>Virtual Customer Panel Results</h2>
+
+<p id="summary"></p>
+
+<div id="preferences" class="twin-grid"></div>
+
+<p id="model" class="muted"></p>
+<p id="notice" class="muted"></p>
+
+<p class="muted">
+    Counts represent fictional personas only, not real customers.
+</p>
+
+</section>
+
+<section class="panel">
+
+<h2>Customer Decision Twins</h2>
+
+<div id="personas" class="persona-grid"></div>
+
+</section>
+
+<section class="panel">
+
+<h2>Hidden Objections &amp; Decision Reversal</h2>
+
+<div id="objections"></div>
+
+</section>
+
+<section id="evidenceSection" class="panel" hidden>
+
+<h2>Submitted Customer Evidence</h2>
+
+<div id="evidence"></div>
+
+<p class="muted">
+    AI-selected evidence references should be reviewed for relevance.
+</p>
+
+</section>
+
+<section class="panel">
+
+<h2>Test a Revised Offer</h2>
+
+<p>
+    Apply an improvement to either offer and rerun the simulation.
+    Validate any promising change through real customer testing.
+</p>
+
+<button type="button" id="revise" class="secondary">
+    Edit Offers
+</button>
+
+<p id="limitations" class="muted"></p>
+
+</section>
+
+</section>
+
+</main>
+
+</body>
+</html>

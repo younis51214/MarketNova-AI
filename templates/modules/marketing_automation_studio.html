@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>AI Marketing Automation Studio | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/marketing_automation_studio.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/marketing_automation_studio.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+
+    <nav>
+        <a href="/features">Features</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <h1>AI Marketing <span>Automation Studio</span></h1>
+
+        <p>
+            Configure intelligent workflows, execute marketing actions
+            and review generated content in one workspace.
+        </p>
+
+    </section>
+
+    <section class="panel workflow-preview">
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Visual workflow</h2>
+
+                <p>
+                    The execution engine follows the rules you configure below.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="flow">
+
+            <article class="flow-node trigger">
+
+                <div class="node-symbol">T</div>
+
+                <span>Trigger</span>
+
+                <strong id="flowTrigger">New customer enquiry</strong>
+
+            </article>
+
+            <div class="connector" aria-hidden="true"></div>
+
+            <article class="flow-node condition">
+
+                <div class="node-symbol">?</div>
+
+                <span>Condition</span>
+
+                <strong id="flowCondition">Always continue</strong>
+
+            </article>
+
+            <div class="connector" aria-hidden="true"></div>
+
+            <article class="flow-node action">
+
+                <div class="node-symbol">AI</div>
+
+                <span>Draft generation</span>
+
+                <strong id="flowActions">Customer Response</strong>
+
+            </article>
+
+            <div class="connector" aria-hidden="true"></div>
+
+            <article class="flow-node approval">
+
+                <div class="node-symbol">OK</div>
+
+                <span>Human review</span>
+
+                <strong>Approve &amp; export drafts</strong>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <div class="workspace-grid">
+
+        <section class="panel">
+
+            <div class="section-title">
+
+                <h2>Workflow builder</h2>
+
+                <button id="sample" type="button" class="secondary">
+                    Try Example
+                </button>
+
+            </div>
+
+            <form id="workflowForm">
+
+                <label for="recipe">Workflow recipe</label>
+
+                <select id="recipe">
+                    <option value="enquiry">Customer Enquiry Automation</option>
+                    <option value="campaign">Campaign Content Package</option>
+                    <option value="complaint">Customer Support Workflow</option>
+                    <option value="inactive">Customer Re-engagement</option>
+                    <option value="cart">Cart Follow-up Draft</option>
+                    <option value="prompt">Prompt Engineering Workflow</option>
+                    <option value="custom">Custom Workflow</option>
+                </select>
+
+                <label for="brand">Business or brand name</label>
+
+                <input id="brand" maxlength="120" required
+                       placeholder="Your business name">
+
+                <label for="offer">Product or service description</label>
+
+                <textarea id="offer" rows="3" maxlength="500" required
+                          placeholder="Describe your actual product or service."></textarea>
+
+                <label for="audience">Target audience</label>
+
+                <input id="audience" maxlength="150"
+                       placeholder="Your target customers">
+
+                <label for="goal">Marketing objective</label>
+
+                <input id="goal" maxlength="400" required
+                       placeholder="What should this workflow achieve?">
+
+                <label for="tone">Writing tone</label>
+
+                <select id="tone">
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="concise">Concise</option>
+                    <option value="premium">Premium</option>
+                </select>
+
+                <label for="trigger">Workflow trigger</label>
+
+                <select id="trigger">
+
+                    <option value="enquiry">New customer enquiry</option>
+                    <option value="interest">Product interest</option>
+                    <option value="complaint">Customer complaint</option>
+                    <option value="inactive">Inactive customer</option>
+                    <option value="cart">Abandoned cart</option>
+                    <option value="campaign">Campaign brief ready</option>
+
+                </select>
+
+                <label for="condition">Execution condition</label>
+
+                <select id="condition">
+                    <option value="always">Always continue</option>
+                    <option value="contains">Event contains keyword</option>
+                    <option value="not_contains">Event does not contain keyword</option>
+                </select>
+
+                <div id="keywordGroup" hidden>
+
+                    <label for="keyword">Condition keyword</label>
+
+                    <input id="keyword" maxlength="100"
+                           placeholder="e.g. price">
+
+                </div>
+
+                <fieldset class="action-picker">
+
+                    <legend>Automation actions</legend>
+
+                    <label>
+                        <input type="checkbox" name="action" value="reply" checked>
+                        Generate customer response
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="action" value="email">
+                        Generate email subject and body
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="action" value="whatsapp">
+                        Generate WhatsApp draft
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="action" value="social">
+                        Generate social media copy
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="action" value="followup">
+                        Generate follow-up message
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="action" value="prompt">
+                        Engineer reusable AI prompt
+                    </label>
+
+                </fieldset>
+
+            </form>
+
+        </section>
+
+        <div class="right-column">
+
+            <section class="panel event-panel">
+
+                <h2>Event execution lab</h2>
+
+                <p class="muted">
+                    Enter a manual or simulated incoming event.
+                    The application evaluates the configured workflow
+                    and performs eligible drafting actions.
+                </p>
+
+                <label for="event">Incoming event type</label>
+
+                <select id="event">
+
+                    <option value="enquiry">New customer enquiry</option>
+                    <option value="interest">Product interest</option>
+                    <option value="complaint">Customer complaint</option>
+                    <option value="inactive">Inactive customer</option>
+                    <option value="cart">Abandoned cart</option>
+                    <option value="campaign">Campaign brief ready</option>
+
+                </select>
+
+                <label for="eventText">Event details</label>
+
+                <textarea id="eventText" rows="5" maxlength="1000"
+                          placeholder="e.g. A potential customer asks about product availability."></textarea>
+
+                <label class="consent">
+
+                    <input type="checkbox" id="marketingPermission">
+
+                    <span>
+                        Marketing permission has been recorded for this customer.
+                        Required for direct promotional draft actions.
+                    </span>
+
+                </label>
+
+                <label class="consent">
+
+                    <input type="checkbox" id="ai">
+
+                    <span>
+                        Use AI drafting. I consent to submitting anonymized
+                        event details and business context to the AI provider.
+                    </span>
+
+                </label>
+
+                <p class="small muted">
+                    Do not enter real customer names, contact details,
+                    account credentials or confidential information.
+                </p>
+
+                <div class="buttons">
+
+                    <button id="testButton" class="secondary" type="button">
+                        Test Workflow Rules
+                    </button>
+
+                    <button id="runButton" class="primary" type="button">
+                        Execute Workflow
+                    </button>
+
+                </div>
+
+                <p class="small muted">
+                    Rule testing uses no analysis allowance.
+                    An executed eligible workflow uses one daily analysis.
+                    Optional AI drafting may use one monthly AI request.
+                </p>
+
+                <div id="status" role="status" aria-live="polite"></div>
+
+            </section>
+
+            <section class="panel execution-panel">
+
+                <h2>Execution console</h2>
+
+                <div id="consoleEmpty" class="console-empty">
+
+                    Waiting for a workflow test or execution.
+
+                </div>
+
+                <div id="execution" hidden>
+
+                    <div class="execution-header">
+
+                        <strong id="executionMode"></strong>
+
+                        <span id="intent"></span>
+
+                    </div>
+
+                    <div id="notice" class="notice" hidden></div>
+
+                    <div id="trace" class="trace"></div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <section id="draftWorkspace" class="panel" hidden>
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Generated campaign &amp; response drafts</h2>
+
+                <p>
+                    Review, edit and approve each output before copying or exporting.
+                </p>
+
+            </div>
+
+            <button class="secondary" id="exportButton" type="button" disabled>
+                Export Approved Drafts
+            </button>
+
+        </div>
+
+        <div class="draft-summary">
+
+            <span id="draftCount"></span>
+
+            <span id="approvalCount"></span>
+
+        </div>
+
+        <div id="drafts" class="draft-grid"></div>
+
+        <p id="approvalStatus" role="status"></p>
+
+        <p class="small muted">
+            Approval records an internal review only.
+            It does not send email, WhatsApp messages or social media posts.
+        </p>
+
+    </section>
+
+    <p class="small muted">
+        Workflow execution is initiated manually in this studio.
+        Background listening, scheduling and external publishing
+        require separate authorized integrations.
+        Execution and approval state remain temporary for this session.
+    </p>
+
+</main>
+
+<footer>MarketNova AI &middot; Marketing Workflow Intelligence</footer>
+
+</body>
+</html>

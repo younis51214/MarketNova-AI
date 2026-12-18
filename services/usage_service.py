@@ -4,7 +4,8 @@ from datetime import datetime, timezone, timedelta
 
 from flask import current_app
 
-from sqlalchemy.dialects.sqlite import insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 
 from extensions import db
 
@@ -340,8 +341,13 @@ def consume_usage(resource, amount=1):
 
     try:
 
-        if db.engine.dialect.name != "sqlite":
+        dialect = db.engine.dialect.name
 
+        if dialect == "sqlite":
+            insert = sqlite_insert
+        elif dialect == "postgresql":
+            insert = postgresql_insert
+        else:
             return False, "Unsupported database engine."
 
         plan = get_effective_plan()

@@ -1,0 +1,166 @@
+
+.mn-business {
+    margin: 24px 0;
+}
+
+.mn-business-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.mn-business-header h2 {
+    margin-bottom: 8px;
+}
+
+.mn-business-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.mn-business-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 220px;
+    max-height: 480px;
+    overflow-y: auto;
+    border: 1px solid rgba(100,145,175,.25);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.mn-business-message {
+    width: fit-content;
+    max-width: 86%;
+    border-radius: 16px;
+    padding: 16px 20px;
+    overflow-wrap: anywhere;
+}
+
+.mn-business-message strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.mn-business-content {
+    white-space: pre-wrap;
+    line-height: 1.75;
+}
+
+.mn-business-message small {
+    display: block;
+    margin-top: 10px;
+}
+
+.mn-business-user {
+    align-self: flex-end;
+    background: linear-gradient(120deg, #14618e, #5536ad);
+    color: white;
+}
+
+.mn-business-assistant,
+.mn-business-notice {
+    align-self: flex-start;
+    border: 1px solid rgba(100,145,175,.2);
+    background: rgba(90,140,190,.08);
+}
+
+.mn-business-compose {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.mn-business-compose textarea {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(100,145,175,.35);
+    border-radius: 12px;
+    padding: 14px;
+    font: inherit;
+    resize: vertical;
+}
+
+.mn-live-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.mn-business-note {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.mn-feasibility {
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid rgba(100,145,175,.25);
+    border-radius: 15px;
+}
+
+.mn-feasibility summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mn-feasibility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.mn-feasibility-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mn-feasibility-grid input {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid rgba(100,145,175,.35);
+    padding: 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+}
+
+.mn-feasibility-result {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(100,145,175,.25);
+}
+
+.mn-campaign-link {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+@media(max-width:760px) {
+    .mn-business-message {
+        max-width: 100%;
+    }
+
+    .mn-business-compose {
+        flex-direction: column;
+    }
+
+    .mn-feasibility-grid {
+        grid-template-columns: 1fr;
+    }
+}

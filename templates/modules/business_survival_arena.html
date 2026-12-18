@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="referrer" content="same-origin">
+
+<title>AI Business Survival Arena | MarketNova AI</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/revenue_investigator.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/business_survival_arena.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/business_survival_arena.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <a href="/features">All Features</a>
+</header>
+
+<main>
+
+<h1>AI Business <span>Survival Arena</span></h1>
+
+<p class="subtitle">
+    Become the virtual CEO. Face hypothetical business crises,
+    compare decisions and replay alternative futures.
+</p>
+
+<section class="panel" id="setup">
+
+<div class="heading">
+    <h2>Configure Your Virtual Business</h2>
+    <button type="button" id="example" class="secondary">
+        Load Illustrative Business
+    </button>
+</div>
+
+<form id="setupForm">
+
+<div class="arena-grid">
+
+<label>Business type
+    <input id="business" maxlength="150" required
+           placeholder="Online clothing store">
+</label>
+
+<label>Target market
+    <input id="market" maxlength="100" placeholder="Pakistan">
+</label>
+
+<label>Business objective
+    <input id="objective" maxlength="200"
+           placeholder="Improve cash sustainability">
+</label>
+
+<label>Currency
+    <select id="currency">
+        <option>PKR</option><option>USD</option><option>EUR</option>
+        <option>GBP</option><option>AED</option><option>SAR</option>
+        <option>CAD</option><option>AUD</option><option>INR</option>
+        <option>CNY</option>
+    </select>
+</label>
+
+<label>Starting cash
+    <input id="initialCash" type="number" min="0"
+           max="1000000000" step=".01" required>
+</label>
+
+<label>Baseline monthly customer demand (units)
+    <input id="units" type="number" min="1"
+           max="100000" step="1" required>
+</label>
+
+<label>Maximum monthly fulfilment capacity (units)
+    <input id="capacity" type="number" min="1"
+           max="100000" step="1" required>
+</label>
+
+<label>Selling price per unit
+    <input id="price" type="number" min=".01"
+           max="1000000" step=".01" required>
+</label>
+
+<label>Variable cost per unit
+    <input id="unitCost" type="number" min="0"
+           max="1000000" step=".01" required>
+</label>
+
+<label>Monthly fixed costs, including marketing
+    <input id="fixedCost" type="number" min="0"
+           max="1000000000" step=".01" required>
+</label>
+
+<label>Simulation duration
+    <select id="duration">
+        <option value="3">3 months</option>
+        <option value="6" selected>6 months</option>
+    </select>
+</label>
+
+</div>
+
+<label class="check">
+    <input id="confirmed" type="checkbox" required>
+    I understand these figures are assumptions for a hypothetical simulation.
+</label>
+
+<button type="submit" id="startButton">Enter Business Arena</button>
+
+<p class="muted">
+    Each new simulation uses one daily analysis allowance.
+    Decisions and replays within the active simulation use the signed session.
+</p>
+
+<p id="status" role="status"></p>
+
+</form>
+
+</section>
+
+<section id="arena" hidden>
+
+<section class="panel">
+
+<div class="heading">
+
+    <div>
+        <h2 id="businessTitle"></h2>
+        <p id="roundStatus" class="muted"></p>
+    </div>
+
+    <button type="button" id="restart" class="secondary">
+        Configure New Business
+    </button>
+
+</div>
+
+<div id="metrics" class="arena-grid"></div>
+
+<div id="survivalStatus"></div>
+
+</section>
+
+<div class="workspace">
+
+<section class="panel" id="eventPanel">
+
+<h2 id="eventTitle"></h2>
+
+<p id="eventDescription"></p>
+
+<p class="muted">
+    Scenario percentages below are relative to the confirmed baseline.
+    They apply to this month only, not future forecasts.
+</p>
+
+<div id="choices"></div>
+
+<p id="turnStatus" role="status"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>Virtual AI Boardroom</h2>
+
+<p class="muted">
+    Three simulated advisory perspectives generated from
+    the current business scenario.
+</p>
+
+<label class="check">
+    <input type="checkbox" id="consent">
+    Allow my simulation information to be processed by the AI provider.
+</label>
+
+<button type="button" id="boardButton">
+    Consult AI Boardroom
+</button>
+
+<p class="muted">
+    Each consultation uses one monthly AI request.
+</p>
+
+<p id="boardStatus" role="status"></p>
+
+<div id="boardroom"></div>
+
+</section>
+
+</div>
+
+<section class="panel">
+
+<h2>Business Decision Timeline</h2>
+
+<p class="muted">
+    Replay a completed month to branch into an alternative timeline.
+</p>
+
+<div id="timeline"></div>
+
+</section>
+
+<section class="panel" id="comparisonPanel" hidden>
+
+<h2>Alternate Reality Comparison</h2>
+
+<div id="comparison" class="arena-grid"></div>
+
+<p id="comparisonNote" class="muted"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>Business Sustainability Report</h2>
+
+<div id="reportSummary" class="arena-grid"></div>
+
+<p id="limitations" class="muted"></p>
+
+</section>
+
+</section>
+
+</main>
+
+</body>
+</html>

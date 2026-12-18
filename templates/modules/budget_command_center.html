@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="referrer" content="same-origin">
+
+<title>AI Budget Command Center | MarketNova AI</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/revenue_investigator.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/budget_command_center.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/budget_command_center.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <a href="/features">All Features</a>
+</header>
+
+<main>
+
+<h1>AI Budget <span>Command Center</span></h1>
+<p class="subtitle">
+    Design your campaign, compare strategies and protect your marketing budget.
+</p>
+
+<section class="panel">
+
+<h2>Campaign Configuration</h2>
+
+<form id="budgetForm">
+
+<div class="campaign-grid">
+
+<label>Business or product
+    <input id="business" required maxlength="200"
+           placeholder="Online clothing store">
+</label>
+
+<label>Target country
+    <input id="country" required maxlength="80" placeholder="Pakistan">
+</label>
+
+<label>Target audience
+    <input id="audience" required maxlength="300"
+           placeholder="Young adults interested in fashion">
+</label>
+
+<label>Audience type
+    <select id="audienceType">
+        <option value="b2c">Consumers (B2C)</option>
+        <option value="b2b">Businesses (B2B)</option>
+        <option value="mixed">Mixed audience</option>
+    </select>
+</label>
+
+<label>Uncommitted marketing budget
+    <input id="budget" type="number"
+           required min="1" max="1000000000" step=".01">
+</label>
+
+<label>Currency
+    <select id="currency">
+        <option>PKR</option><option>USD</option><option>EUR</option>
+        <option>GBP</option><option>AED</option><option>SAR</option>
+        <option>CAD</option><option>AUD</option><option>INR</option>
+        <option>CNY</option>
+    </select>
+</label>
+
+<label>Campaign objective
+    <select id="goal">
+        <option value="sales">Increase sales</option>
+        <option value="leads">Generate leads</option>
+        <option value="awareness">Brand awareness</option>
+        <option value="launch">Product launch</option>
+    </select>
+</label>
+
+<label>Campaign duration
+    <select id="duration">
+        <option value="7">7 days</option>
+        <option value="14">14 days</option>
+        <option value="30" selected>30 days</option>
+        <option value="60">60 days</option>
+        <option value="90">90 days</option>
+    </select>
+</label>
+
+<label>Reserve budget (%)
+    <input id="reserve" type="number" min="0" max="50"
+           step="1" value="15" required>
+</label>
+
+</div>
+
+<h3>Available marketing channels</h3>
+
+<p class="muted">
+    Select channels you can actually use. Select at least two.
+</p>
+
+<div class="channel-options">
+
+<label class="check"><input type="checkbox" name="channel" value="meta" checked> Facebook &amp; Instagram</label>
+<label class="check"><input type="checkbox" name="channel" value="search" checked> Google Search</label>
+<label class="check"><input type="checkbox" name="channel" value="tiktok" checked> TikTok</label>
+<label class="check"><input type="checkbox" name="channel" value="creator" checked> Influencer Marketing</label>
+<label class="check"><input type="checkbox" name="channel" value="youtube"> YouTube</label>
+<label class="check"><input type="checkbox" name="channel" value="linkedin"> LinkedIn</label>
+<label class="check"><input type="checkbox" name="channel" value="email"> Email &amp; CRM</label>
+
+</div>
+
+<button id="generate" type="submit">Generate Campaign Strategies</button>
+
+<p class="muted">Each generated plan uses one daily analysis allowance.</p>
+
+</form>
+
+<div class="ai-options">
+
+<label class="check">
+    <input type="checkbox" id="consent">
+    Allow AI providers to process my business and campaign information.
+</label>
+
+<button type="button" id="personalize" class="secondary">
+    Personalize Strategy with AI
+</button>
+
+<p class="muted">
+    Optional AI personalization uses one monthly AI request.
+    Do not enter confidential customer information.
+</p>
+
+</div>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<section id="results" hidden>
+
+<div class="panel">
+
+<h2>Strategy Comparison</h2>
+
+<div id="summaryCards" class="campaign-grid"></div>
+
+<p id="planSummary"></p>
+<p id="model" class="muted"></p>
+<p id="notice" class="muted"></p>
+
+<div id="strategyButtons" class="strategy-buttons"></div>
+
+<h3 id="strategyTitle"></h3>
+<p id="strategyDescription" class="muted"></p>
+
+<div id="allocation"></div>
+<div id="guardrails" class="guardrails"></div>
+
+</div>
+
+<div class="workspace">
+
+<section class="panel">
+
+<h2>Interactive Budget Reallocation</h2>
+
+<p class="muted">
+    Move available campaign funds without changing the protected reserve.
+</p>
+
+<div class="campaign-grid">
+
+<label>Move from <select id="fromChannel"></select></label>
+<label>Move to <select id="toChannel"></select></label>
+<label>Amount
+    <input type="number" id="moveAmount" min=".01" step=".01">
+</label>
+
+</div>
+
+<button type="button" id="moveButton">Move Budget</button>
+
+<p id="moveStatus" role="status"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>Campaign Stress Test</h2>
+
+<label>Budget reduction
+    <strong id="cutValue">0%</strong>
+    <input type="range" id="cut" min="0" max="70" value="0" step="5">
+</label>
+
+<label>Advertising cost increase
+    <strong id="costValue">0%</strong>
+    <input type="range" id="cost" min="0" max="100" value="0" step="5">
+</label>
+
+<label>Relative conversion rate reduction
+    <strong id="dropValue">0%</strong>
+    <input type="range" id="drop" min="0" max="100" value="0" step="5">
+</label>
+
+<details open>
+<summary>Optional scenario assumptions</summary>
+
+<label>Average cost per click
+    <input type="number" id="cpc" min=".01" step=".01">
+</label>
+
+<label>Click-to-conversion rate (%)
+    <input type="number" id="cvr" min="0" max="100" step=".01">
+</label>
+
+<label>Contribution per additional conversion
+    <input type="number" id="margin" min=".01" step=".01">
+</label>
+
+</details>
+
+<div id="stressResult" class="campaign-grid"></div>
+
+<p class="muted">
+    Scenario results use your assumptions, not guaranteed forecasts.
+</p>
+
+</section>
+
+</div>
+
+<section class="panel">
+
+<h2>Performance-Based Budget Decisions</h2>
+
+<p class="muted">
+    Enter optional measured results from a comparable test period.
+    These amounts are already spent; the plan allocates only remaining funds.
+</p>
+
+<label>Target cost per conversion
+    <input type="number" id="targetCPA" min=".01" step=".01">
+</label>
+
+<div id="performance"></div>
+
+<button type="button" id="optimize">
+    Suggest Evidence-Based Reallocation
+</button>
+
+<p id="performanceStatus" role="status"></p>
+
+<p class="muted">
+    The screening rule requires at least five observed conversions per
+    evaluated channel. This is an illustrative threshold, not statistical proof.
+</p>
+
+</section>
+
+<section class="panel">
+<h2>Campaign Battle Cards</h2>
+<div id="battleCards" class="campaign-grid"></div>
+</section>
+
+<section class="panel">
+<h2>Campaign Execution Roadmap</h2>
+<div id="roadmap" class="campaign-grid"></div>
+<p id="limitations" class="muted"></p>
+</section>
+
+</section>
+
+</main>
+
+</body>
+</html>

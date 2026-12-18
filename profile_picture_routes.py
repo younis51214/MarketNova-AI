@@ -21,6 +21,15 @@ from flask_login import login_required, current_user
 
 from extensions import db, limiter
 
+# MARKETNOVA_PROFILE_CLOUD_V1
+from services.private_file_storage import (
+    cloud_storage_enabled,
+    save_private_file,
+    read_private_file,
+    delete_private_file
+)
+from io import BytesIO
+
 from services.profile_picture_service import (
     process_profile_picture,
     ProfilePictureError
@@ -126,10 +135,24 @@ def upload_picture():
         if path is None:
             raise RuntimeError("Invalid image path.")
 
-        with path.open("xb") as file:
+        if cloud_storage_enabled():
+            save_private_file(
+                "profile_pictures",
+                new_filename,
+                image_data,
+                current_user.id
+            )
+            if old_picture and safe_picture_path(old_picture):
+                delete_private_file(
+                    "profile_pictures",
+                    old_picture,
+                    current_user.id
+                )
+        else:
+            with path.open("xb") as file:
 
-            created = True
-            file.write(image_data)
+                created = True
+                file.write(image_data)
 
         current_user.profile_picture = new_filename
 
@@ -195,6 +218,14 @@ def remove_picture():
 
     try:
 
+        if cloud_storage_enabled() and old_picture:
+            if safe_picture_path(old_picture):
+                delete_private_file(
+                    "profile_pictures",
+                    old_picture,
+                    current_user.id
+                )
+
         current_user.profile_picture = None
 
         db.session.commit()
@@ -243,11 +274,25 @@ def view_picture():
         current_user.profile_picture
     )
 
-    if path is None or not path.is_file():
+    if path is None:
         abort(404)
 
+    if cloud_storage_enabled():
+        content = read_private_file(
+            "profile_pictures",
+            current_user.profile_picture,
+            current_user.id
+        )
+        if content is None:
+            abort(404)
+        picture_source = BytesIO(content)
+    else:
+        if not path.is_file():
+            abort(404)
+        picture_source = path
+
     response = send_file(
-        path,
+        picture_source,
         mimetype="image/jpeg",
         conditional=False,
         etag=False,

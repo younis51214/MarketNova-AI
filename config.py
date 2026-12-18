@@ -53,6 +53,13 @@ class Config:
         "sqlite:///marketnova.db"
     )
 
+    # MARKETNOVA_POSTGRESQL_V1
+    if SQLALCHEMY_DATABASE_URI.startswith(("postgresql://", "postgres://")):
+        SQLALCHEMY_DATABASE_URI = (
+            "postgresql+psycopg://"
+            + SQLALCHEMY_DATABASE_URI.split("://", 1)[1]
+        )
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     SQLALCHEMY_ENGINE_OPTIONS = {
@@ -142,7 +149,14 @@ class Config:
 
     # RATE LIMITING
 
-    RATELIMIT_STORAGE_URI = "memory://"
+    RATELIMIT_STORAGE_URI = os.getenv(
+        "RATELIMIT_STORAGE_URI", "memory://"
+    )
+
+    if os.getenv("VERCEL") == "1":
+        if not RATELIMIT_STORAGE_URI.startswith(("redis://", "rediss://")):
+            raise RuntimeError("Shared Redis rate limiting is required.")
+
 
     RATELIMIT_HEADERS_ENABLED = True
 
@@ -153,7 +167,8 @@ class Config:
 
     PAYMENT_TEST_MODE = (
 
-        APP_ENV == "development"
+        # MARKETNOVA_CLOUD_DEMO_V1
+        APP_ENV in ("development", "university_demo")
 
         and __import__("os").getenv(
             "PAYMENT_TEST_MODE",

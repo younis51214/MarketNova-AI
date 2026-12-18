@@ -15,6 +15,13 @@ from plan_permissions import get_plan_limits
 from werkzeug.utils import secure_filename
 
 from extensions import db
+
+# MARKETNOVA_DATASET_CLOUD_V1
+from services.private_file_storage import (
+    cloud_storage_enabled,
+    save_private_file,
+    materialize_private_file
+)
 from models import User
 from dataset_models import Dataset
 
@@ -547,6 +554,14 @@ def upload_dataset(user_id, uploaded_file):
 
         )
 
+        if cloud_storage_enabled():
+            save_private_file(
+                "datasets",
+                stored_filename,
+                saved_path.read_bytes(),
+                user_id
+            )
+
         db.session.add(dataset)
 
         db.session.commit()
@@ -649,6 +664,15 @@ def get_dataset_path(user_id, public_id):
         raise DatasetError(
             "Invalid dataset storage path."
         )
+
+    if cloud_storage_enabled():
+        if not materialize_private_file(
+            "datasets",
+            dataset.stored_filename,
+            user_id,
+            path
+        ):
+            raise DatasetError("Dataset file is unavailable.")
 
     if not path.is_file():
 

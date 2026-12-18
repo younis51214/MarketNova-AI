@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>AI Growth Mission Control | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/growth_mission_control.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/growth_mission_control.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <nav>
+        <a href="/features">Features</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div>
+            <h1>AI Growth <span>Mission Control</span></h1>
+
+            <p>
+                Turn a business objective into an adaptive execution plan.
+                Understand dependencies, simulate interruptions and track real progress.
+            </p>
+        </div>
+
+        <div class="hero-map" aria-hidden="true">
+
+            <div class="map-path">
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="map-target"></div>
+
+        </div>
+
+    </section>
+
+    <section class="panel configuration">
+
+        <div class="section-title">
+            <div>
+                <h2>Define your growth mission</h2>
+                <p>Start with any business. No historical dataset is required.</p>
+            </div>
+
+            <button class="secondary" id="sample" type="button">
+                Try Example
+            </button>
+        </div>
+
+        <form id="missionForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="business">Business name</label>
+                    <input id="business" maxlength="120" required
+                           placeholder="Your business">
+                </div>
+
+                <div>
+                    <label for="stage">Business stage</label>
+                    <select id="stage">
+                        <option value="idea">Idea / Pre-launch</option>
+                        <option value="early">Early Business</option>
+                        <option value="established">Established Business</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="goal">Growth objective</label>
+                    <select id="goal">
+                        <option value="sales">Increase Sales</option>
+                        <option value="retention">Customer Retention</option>
+                        <option value="launch">Digital Business Launch</option>
+                        <option value="expansion">Market Expansion</option>
+                        <option value="efficiency">Business Efficiency</option>
+                        <option value="custom">Custom Objective</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="start">Start date</label>
+                    <input type="date" id="start" required>
+                </div>
+
+                <div>
+                    <label for="horizon">Target deadline</label>
+                    <select id="horizon">
+                        <option value="30">30 days</option>
+                        <option value="60" selected>60 days</option>
+                        <option value="90">90 days</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="capacity">Available team hours per week</label>
+                    <input type="number" min="5" max="80"
+                           id="capacity" value="15" required>
+                </div>
+
+            </div>
+
+            <label for="objective">What do you want to achieve?</label>
+            <input id="objective" maxlength="500" required
+                   placeholder="e.g. Launch online sales in a new city">
+
+            <label for="context">Describe your business and constraints</label>
+            <textarea id="context" maxlength="1800" rows="4" required
+                placeholder="Explain your products, resources, target customers and existing obstacles."></textarea>
+
+            <label class="check">
+                <input type="checkbox" id="ai">
+                <span>Personalize with AI. I consent to sending this
+                      business information to the configured AI provider.</span>
+            </label>
+
+            <button class="primary" id="generate" type="submit">
+                Build Growth Roadmap
+            </button>
+
+            <p id="status" role="status" aria-live="polite"></p>
+
+            <p class="muted small">
+                A new roadmap uses one daily analysis.
+                Optional AI personalization may use one monthly AI request.
+                Scenario revisions do not consume additional analysis allowances.
+            </p>
+
+        </form>
+
+    </section>
+
+    <section id="results" hidden>
+
+        <div class="mission-title">
+
+            <div>
+                <h2 id="missionName"></h2>
+                <p id="missionObjective"></p>
+                <p id="model"></p>
+            </div>
+
+            <div class="mission-status" id="deadlineStatus"></div>
+
+        </div>
+
+        <div id="notice" class="notice" hidden></div>
+
+        <div class="stats">
+
+            <article>
+                <span>Milestones complete</span>
+                <strong id="completed"></strong>
+                <progress id="progress" max="8" value="0"></progress>
+            </article>
+
+            <article>
+                <span>Estimated team effort</span>
+                <strong id="effort"></strong>
+                <small id="effortDetail"></small>
+            </article>
+
+            <article>
+                <span>Planned completion</span>
+                <strong id="finish"></strong>
+                <small id="target"></small>
+            </article>
+
+            <article>
+                <span>Deadline feasibility</span>
+                <strong id="withinTarget"></strong>
+                <small id="deadlineDifference"></small>
+            </article>
+
+        </div>
+
+        <section class="panel">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Adaptive growth timeline</h2>
+                    <p>Compare the original schedule with your revised execution plan.</p>
+                </div>
+
+                <div class="legend">
+                    <span><i class="legend-original"></i> Original</span>
+                    <span><i class="legend-revised"></i> Revised</span>
+                </div>
+
+            </div>
+
+            <div class="timeline-wrap">
+
+                <table class="timeline">
+
+                    <thead id="timelineHead"></thead>
+
+                    <tbody id="timelineBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="small muted">
+                Planning estimates use shared team capacity across Monday-Friday.
+                They exclude public holidays and do not predict future sales.
+                Timeline completion dates are separate from self-reported progress.
+            </p>
+
+        </section>
+
+        <div class="planning-grid">
+
+            <section class="panel scenario">
+
+                <h2>Delay &amp; Capacity Simulator</h2>
+
+                <p class="muted">
+                    Change the available effort or delay an activity and
+                    see the schedule recalculate.
+                </p>
+
+                <label for="scenarioTask">Task to simulate</label>
+                <select id="scenarioTask"></select>
+
+                <label for="scenarioHours">Estimated task effort (hours)</label>
+                <input id="scenarioHours" type="number" min="1" max="40">
+
+                <label for="scenarioDelay">Delay from original task start (calendar days)</label>
+                <input id="scenarioDelay" type="number" min="0" max="30">
+
+                <label for="scenarioCapacity">Revised weekly team capacity (hours)</label>
+                <input id="scenarioCapacity" type="number" min="5" max="80">
+
+                <div class="buttons">
+                    <button id="simulate" class="primary" type="button">
+                        Recalculate Roadmap
+                    </button>
+                    <button id="reset" class="secondary" type="button">
+                        Reset Scenario
+                    </button>
+                </div>
+
+                <div class="impact-summary">
+                    <span>Original completion</span>
+                    <strong id="originalFinish"></strong>
+
+                    <span>Revised completion</span>
+                    <strong id="revisedFinish"></strong>
+
+                    <span>Schedule difference</span>
+                    <strong id="shift"></strong>
+                </div>
+
+            </section>
+
+            <section class="panel dependency">
+
+                <h2>Dependency Intelligence</h2>
+
+                <div class="dependency-card">
+
+                    <h3>Structural bottleneck</h3>
+
+                    <strong id="bottleneck"></strong>
+
+                    <p id="bottleneckDetail"></p>
+
+                </div>
+
+                <div class="dependency-card">
+
+                    <h3>Selected task impact</h3>
+
+                    <p id="dependencyImpact"></p>
+
+                </div>
+
+                <div class="dependency-card">
+
+                    <h3>Longest prerequisite chain</h3>
+
+                    <div id="chain" class="chain"></div>
+
+                    <p id="chainHours"></p>
+
+                    <p class="small muted">
+                        Dependency effort only; the full schedule also accounts
+                        for shared team capacity.
+                    </p>
+
+                </div>
+
+                <div class="dependency-card">
+
+                    <h3>Next unlocked milestone</h3>
+
+                    <p id="nextMilestone"></p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="panel">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Growth execution board</h2>
+
+                    <p>
+                        Record completion evidence to unlock dependent milestones.
+                    </p>
+                </div>
+
+                <div class="legend">
+                    <span class="ready-label">Ready</span>
+                    <span class="locked-label">Locked</span>
+                    <span class="complete-label">Complete</span>
+                </div>
+
+            </div>
+
+            <div id="taskBoard" class="task-grid"></div>
+
+        </section>
+
+        <p id="actionStatus" role="status" aria-live="polite"></p>
+
+        <p class="small muted">
+            Completion evidence is self-reported and is not independently verified.
+            Roadmap state is temporary and is not persisted after refreshing the page.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>MarketNova AI &middot; Growth Execution Intelligence</footer>
+
+</body>
+</html>

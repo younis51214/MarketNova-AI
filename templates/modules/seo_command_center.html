@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="referrer" content="same-origin">
+
+<title>AI SEO Command Center | MarketNova AI</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/revenue_investigator.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/seo_command_center.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/seo_command_center.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <a href="/features">All Features</a>
+</header>
+
+<main>
+
+<h1>AI SEO <span>Command Center</span></h1>
+
+<p class="subtitle">
+    Scan a real website, investigate technical SEO and plan search visibility improvements.
+</p>
+
+<section class="panel">
+
+<h2>Live Website Scanner</h2>
+
+<form id="scanForm">
+
+<label>Public website URL
+    <input id="url" required maxlength="1500"
+           placeholder="https://your-business.com">
+</label>
+
+<button type="submit" id="scanButton">Run Website SEO Audit</button>
+
+</form>
+
+<p class="muted">
+    Public webpages only. Do not enter private links,
+    access tokens or authenticated URLs.
+</p>
+
+<div class="seo-actions">
+
+    <label>Performance measurement
+        <select id="strategy">
+            <option value="mobile">Mobile</option>
+            <option value="desktop">Desktop</option>
+        </select>
+    </label>
+
+    <button type="button" id="speedButton" class="secondary">
+        Measure Google PageSpeed
+    </button>
+
+</div>
+
+<p class="muted">
+    Each HTML audit or PageSpeed attempt uses one daily analysis allowance.
+    Google receives the submitted public URL for performance measurement.
+</p>
+
+<p id="status" role="status"></p>
+
+</section>
+
+<section id="auditResults" hidden>
+
+<section class="panel">
+
+<h2>Website Evidence Dashboard</h2>
+
+<p id="scannedUrl"></p>
+<p id="scanTime" class="muted"></p>
+
+<div id="auditCards" class="seo-grid"></div>
+
+<div id="comparison" class="comparison" hidden></div>
+
+<p id="limitations" class="muted"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>Technical SEO Findings</h2>
+
+<div id="checks"></div>
+
+</section>
+
+<section class="panel">
+
+<h2>Page Structure</h2>
+
+<div id="headings"></div>
+<div id="redirects"></div>
+
+</section>
+
+<div class="workspace">
+
+<section class="panel">
+
+<h2>Search Result Preview Studio</h2>
+
+<label>Suggested page title
+    <input id="snippetTitle" maxlength="100">
+</label>
+
+<label>Suggested meta description
+    <textarea id="snippetDescription" maxlength="220" rows="4"></textarea>
+</label>
+
+<div class="search-preview">
+
+    <small id="previewUrl"></small>
+    <h3 id="previewTitle"></h3>
+    <p id="previewDescription"></p>
+
+</div>
+
+<p class="muted">
+    Illustrative search snippet; Google may select different text.
+</p>
+
+<h3>Generated HTML</h3>
+
+<pre id="snippetCode"></pre>
+
+<button id="copyCode" type="button" class="secondary">Copy HTML</button>
+
+<p id="copyStatus" role="status"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>AI SEO Improvements</h2>
+
+<label>Target keyword ? optional
+    <input id="targetKeyword" maxlength="150"
+           placeholder="Your primary search term">
+</label>
+
+<label class="check">
+    <input id="aiConsent" type="checkbox">
+    Allow AI analysis of the scanned public page evidence.
+</label>
+
+<button type="button" id="assistButton">
+    Generate AI SEO Improvements
+</button>
+
+<p id="aiModel" class="muted"></p>
+<p id="aiStatus" role="status"></p>
+
+<h3>Recommended fixes</h3>
+
+<div id="fixes"></div>
+
+<h3>Keyword ideas</h3>
+
+<div id="keywords"></div>
+
+</section>
+
+</div>
+
+</section>
+
+<section id="speedResults" class="panel" hidden>
+
+<h2>Google PageSpeed Intelligence</h2>
+
+<p id="speedSource" class="muted"></p>
+
+<div id="speedScores" class="seo-grid"></div>
+
+<div id="speedComparison"></div>
+
+<h3>Lighthouse Lab Measurements</h3>
+
+<div id="speedMetrics" class="seo-grid"></div>
+
+<h3>Performance opportunities</h3>
+
+<div id="speedOpportunities"></div>
+
+</section>
+
+<section class="panel">
+
+<h2>Live Keyword &amp; Search Intent Radar</h2>
+
+<div class="seo-grid">
+
+<label>Search keyword
+    <input id="researchKeyword" maxlength="150"
+           placeholder="Online clothing store Pakistan">
+</label>
+
+<label>Target country
+    <input id="researchCountry" maxlength="100" placeholder="Pakistan">
+</label>
+
+</div>
+
+<label class="check">
+    <input id="researchConsent" type="checkbox">
+    Allow public keyword research through the AI provider.
+</label>
+
+<button type="button" id="researchButton">
+    Research Search Opportunities
+</button>
+
+<p class="muted">
+    Each AI assistance or research attempt uses one monthly AI allowance.
+</p>
+
+<p id="researchStatus" role="status"></p>
+
+<pre id="researchText" hidden></pre>
+<div id="researchSources"></div>
+
+</section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="same-origin">
+
+    <title>Competitor Intelligence | MarketNova AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/predictive_market_radar.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/modules/live_competitor_intelligence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/vendor/plotly.min.js') }}">
+    </script>
+
+    <script defer
+            src="{{ url_for('static', filename='js/modules/live_competitor_intelligence.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+
+    <a href="/dashboard" class="brand">
+        MarketNova <b>AI</b>
+    </a>
+
+    <nav>
+        <a href="/features">Features</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <h1>Competitor <span>Intelligence</span></h1>
+
+        <p>Discover real competitors and explore their products,
+           positioning and publicly available business information.</p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Live Competitive Research</h2>
+
+        <form id="searchForm">
+
+            <div class="research-fields">
+
+                <label>
+                    Business or industry
+
+                    <input id="query"
+                           required
+                           minlength="3"
+                           maxlength="160"
+                           placeholder="e.g. Online clothing stores">
+                </label>
+
+                <label>
+                    Target market
+
+                    <select id="country">
+
+                        {% for country in countries %}
+
+                            <option value="{{ country }}"
+                                {% if country == 'PK' %}selected{% endif %}>
+                                {{ country }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </label>
+
+            </div>
+
+            <button id="searchButton" type="submit">
+                Scan Live Competition
+            </button>
+
+        </form>
+
+        <p class="muted">
+            Public web research. Use non-confidential information only.
+            Each attempted scan or detailed profile uses one monthly AI allowance.
+        </p>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <section id="discovery" hidden>
+
+        <div class="section-heading">
+
+            <h2>Discovered Competitors</h2>
+
+            <p id="marketOverview"></p>
+
+            <p id="discoveryLimits" class="muted"></p>
+
+        </div>
+
+        <div id="competitorGrid" class="competitor-grid"></div>
+
+    </section>
+
+    <section id="profile" hidden>
+
+        <article class="panel profile-hero">
+
+            <div class="profile-header">
+
+                <div>
+
+                    <h1 id="brandName"></h1>
+
+                    <div id="brandWebsite"></div>
+
+                </div>
+
+                <button id="closeProfile" type="button">
+                    Back to Competitors
+                </button>
+
+            </div>
+
+            <p id="brandOverview"></p>
+
+            <h3>Market Positioning</h3>
+
+            <p id="positioning"></p>
+
+            <div id="categories" class="category-list"></div>
+
+        </article>
+
+        <div class="profile-grid">
+
+            <section class="panel">
+
+                <h2>Product Intelligence</h2>
+
+                <div id="products"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Product Pricing Snapshot</h2>
+
+                <p class="muted">
+                    Prices from selected product examples,
+                    not the complete catalog.
+                </p>
+
+                <div id="priceChart"></div>
+
+                <p id="priceNote"></p>
+
+            </section>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Popularity Signals</h2>
+
+            <p class="muted">
+                Public bestseller labels, promotions and review signals
+                do not necessarily reveal actual sales volumes.
+            </p>
+
+            <div id="popularProducts" class="competitor-grid"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Financial Intelligence</h2>
+
+            <div id="revenue"></div>
+
+            <details id="comparison" hidden>
+
+                <summary>Compare with your own business revenue</summary>
+
+                <p id="comparePeriod" class="muted"></p>
+
+                <label>
+                    Your revenue for the same period and currency
+
+                    <input id="ownRevenue"
+                           type="number"
+                           min="0"
+                           max="1000000000000000"
+                           step="0.01">
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" id="samePeriod">
+                    I confirm the same reporting period and currency.
+                </label>
+
+                <button id="compareButton" type="button">
+                    Compare Revenue
+                </button>
+
+                <p id="comparisonResult"></p>
+
+                <div id="revenueChart"></div>
+
+                <p class="muted">
+                    This comparison runs in your browser.
+                    Your revenue is not sent to the research provider.
+                </p>
+
+            </details>
+
+        </section>
+
+        <div class="profile-grid">
+
+            <section class="panel">
+
+                <h2>Customer Feedback</h2>
+
+                <div id="feedback"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Digital Marketing Presence</h2>
+
+                <ul id="channels"></ul>
+
+            </section>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Competitive Gap Analysis</h2>
+
+            <div class="strategy-grid">
+
+                <article class="strategy strengths">
+
+                    <h3>Competitive Strengths</h3>
+
+                    <ul id="strengths"></ul>
+
+                </article>
+
+                <article class="strategy weaknesses">
+
+                    <h3>Potential Weaknesses</h3>
+
+                    <ul id="weaknesses"></ul>
+
+                </article>
+
+                <article class="strategy opportunities">
+
+                    <h3>Differentiation Opportunities</h3>
+
+                    <ul id="opportunities"></ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Research Evidence</h2>
+
+            <p class="muted">
+                AI-reported sources and interpretations.
+                Verify the relevant source before relying on a claim.
+            </p>
+
+            <div id="sources"></div>
+
+            <p id="limitations"></p>
+
+            <small id="model" class="muted"></small>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>MarketNova AI &bull; Intelligence Beyond Data</footer>
+
+</body>
+
+</html>

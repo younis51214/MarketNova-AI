@@ -1,0 +1,197 @@
+
+.research-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.competitor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.competitor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: linear-gradient(145deg, #132338, #101827);
+    border: 1px solid #293b51;
+    border-radius: 20px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.competitor-card:hover {
+    border-color: #39cee8;
+}
+
+.competitor-card h2 {
+    margin: 0;
+}
+
+.competitor-card p {
+    overflow-wrap: anywhere;
+}
+
+.competitor-card button {
+    margin-top: auto;
+    width: 100%;
+}
+
+.brand-avatar {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #176aab, #7545dd);
+    color: white;
+    font-weight: 800;
+    font-size: 25px;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-tag {
+    background: #1c3047;
+    border: 1px solid #304962;
+    color: #b8dcf5;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+}
+
+.source-link {
+    color: #58d3ee;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.profile-header h1 {
+    font-size: clamp(28px, 4vw, 45px);
+    margin: 0 0 8px;
+}
+
+.profile-hero {
+    background: linear-gradient(135deg, #122d42, #211b3e);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.product-row, .evidence-row {
+    background: #0c1726;
+    border: 1px solid #28394d;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.product-row strong {
+    display: block;
+    color: #d9e9fa;
+}
+
+.product-price {
+    color: #38d5dc;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.revenue-value {
+    color: #39cee8;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.strategy {
+    padding: 20px;
+    border: 1px solid #2a3c52;
+    border-radius: 15px;
+    background: #0c1726;
+}
+
+.strengths {
+    border-top: 3px solid #3ed5a2;
+}
+
+.weaknesses {
+    border-top: 3px solid #f0b65a;
+}
+
+.opportunities {
+    border-top: 3px solid #8c79fb;
+}
+
+.strategy ul {
+    padding-left: 20px;
+}
+
+details {
+    margin: 22px 0;
+    border-top: 1px solid #293b51;
+    padding-top: 18px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #39cee8;
+}
+
+#priceChart, #revenueChart {
+    width: 100%;
+    min-width: 0;
+}
+
+@media(max-width: 1000px) {
+
+    .competitor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .strategy-grid,
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    .research-fields,
+    .competitor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header {
+        flex-direction: column;
+    }
+
+}

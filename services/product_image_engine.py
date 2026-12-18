@@ -14,7 +14,9 @@ class ProductImageEngine:
     def get_configuration():
 
         path = Path(__file__).resolve().parents[1] / ".env"
-        config = dotenv_values(path)
+        # MARKETNOVA_CLOUD_ENV_V1
+        import os as cloud_os
+        config = {**dotenv_values(path), **cloud_os.environ}
 
         account = config.get("CLOUDFLARE_ACCOUNT_ID", "")
         token = config.get("CLOUDFLARE_API_TOKEN", "")
@@ -130,6 +132,41 @@ DAILY_IMAGE_LIMIT = 30
 
 
 def reserve_image_request():
+    # MARKETNOVA_POSTGRESQL_QUOTA_V1
+    from flask import has_app_context
+
+    if has_app_context():
+        from extensions import db
+        from sqlalchemy import text
+
+        if db.engine.dialect.name == "postgresql":
+
+            today = datetime.now(timezone.utc).date()
+
+            with db.engine.begin() as conn:
+
+                result = conn.execute(
+                    text("""
+                        INSERT INTO daily_image_usage (day, requests)
+                        VALUES (:day, 1)
+                        ON CONFLICT (day) DO UPDATE
+                        SET requests = daily_image_usage.requests + 1
+                        WHERE daily_image_usage.requests < :maximum
+                        RETURNING requests
+                    """),
+                    {
+                        "day": today,
+                        "maximum": DAILY_IMAGE_LIMIT
+                    }
+                ).scalar_one_or_none()
+
+                if result is None:
+                    raise ImageQuotaExceeded(
+                        "Daily image generation limit reached."
+                    )
+
+            return
+
 
     directory = Path(__file__).resolve().parents[1] / "instance"
     directory.mkdir(parents=True, exist_ok=True)

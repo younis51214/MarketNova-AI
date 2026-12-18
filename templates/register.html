@@ -731,6 +731,7 @@
 
 </style>
 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-entry.css') }}?v=3">
 </head>
 
 <body>
@@ -946,7 +947,7 @@
     {% endfor %}
 {% endwith %}
 
-<form id="registerForm"
+<form id="registerForm" autocomplete="off" data-mn-fresh="{{ 'yes' if request.method == 'GET' else 'no' }}"
                   method="POST"
                   action="/register">
 
@@ -969,11 +970,11 @@
                             <input type="text"
                                    id="firstName"
                                    name="first_name"
-value="{{ form.first_name.data or '' }}"
+value="{{ (form.first_name.data or '') if request.method == 'POST' else '' }}"
                                    placeholder="First name"
-                                   autocomplete="given-name"
+                                   autocomplete="off"
                                    maxlength="60"
-                                   required>
+                                   required data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
                         </div>
 
@@ -992,11 +993,11 @@ value="{{ form.first_name.data or '' }}"
                             <input type="text"
                                    id="lastName"
                                    name="last_name"
-value="{{ form.last_name.data or '' }}"
+value="{{ (form.last_name.data or '') if request.method == 'POST' else '' }}"
                                    placeholder="Last name"
-                                   autocomplete="family-name"
+                                   autocomplete="off"
                                    maxlength="60"
-                                   required>
+                                   required data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
                         </div>
 
@@ -1018,10 +1019,10 @@ value="{{ form.last_name.data or '' }}"
         <input type="text"
                id="middleName"
                name="middle_name"
-               value="{{ form.middle_name.data or '' }}"
+               value="{{ (form.middle_name.data or '') if request.method == 'POST' else '' }}"
                placeholder="Enter middle name"
-               autocomplete="additional-name"
-               maxlength="60">
+               autocomplete="off"
+               maxlength="60" data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
     </div>
 
@@ -1040,11 +1041,11 @@ value="{{ form.last_name.data or '' }}"
         <input type="tel"
                id="phoneNumber"
                name="phone_number"
-               value="{{ form.phone_number.data or '' }}"
+               value="{{ (form.phone_number.data or '') if request.method == 'POST' else '' }}"
                placeholder="+923001234567"
-               autocomplete="tel"
+               autocomplete="off"
                maxlength="16"
-               pattern="[+]?[0-9]{7,15}">
+               pattern="[+]?[0-9]{7,15}" data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
     </div>
 
@@ -1065,11 +1066,11 @@ value="{{ form.last_name.data or '' }}"
                         <input type="email"
                                id="email"
                                name="email"
-value="{{ form.email.data or '' }}"
+value="{{ (form.email.data or '') if request.method == 'POST' else '' }}"
                                placeholder="Enter your email address"
-                               autocomplete="email"
+                               autocomplete="off"
                                maxlength="254"
-                               required>
+                               required data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
                     </div>
 
@@ -1099,7 +1100,7 @@ value="{{ form.email.data or '' }}"
                                autocomplete="new-password"
                                minlength="12"
                                maxlength="72"
-                               required>
+                               required value="" data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
                         <button type="button"
                                 class="toggle-password"
@@ -1209,7 +1210,7 @@ value="{{ form.email.data or '' }}"
                                placeholder="Re-enter your password"
                                autocomplete="new-password"
                                maxlength="72"
-                               required>
+                               required value="" data-mn-entry {% if request.method == 'GET' %}readonly{% endif %}>
 
                         <button type="button"
                                 class="toggle-password"
@@ -1232,95 +1233,90 @@ value="{{ form.email.data or '' }}"
                 
 <!-- MARKETNOVA AI CAPTCHA SECURITY -->
 
+
 <div class="mn-captcha-box">
 
-    <div class="mn-captcha-heading">
+    <label class="mn-human-check">
+        <input type="checkbox" id="humanCheck"
+               autocomplete="off" disabled>
 
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2">
+        <span>I am human</span>
 
-            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-
-            <path d="m9 12 2 2 4-4"/>
-
-        </svg>
-
-        Security Verification
-
-    </div>
-
-    <img
-        id="captchaImage"
-        class="mn-captcha-image"
-        src="{{ url_for('captcha_image') }}"
-        data-url="{{ url_for('captcha_image') }}"
-        alt="Security CAPTCHA challenge"
-        width="300"
-        height="85"
-    >
-
-    <div class="mn-captcha-actions">
-
-        <button
-            type="button"
-            id="refreshCaptcha"
-            class="mn-captcha-refresh">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="2">
-
-                <path d="M20 11a8 8 0 1 0-2 6"/>
-
-                <path d="M20 4v7h-7"/>
-
-            </svg>
-
-            Refresh CAPTCHA
-
-        </button>
-
-    </div>
-
-    <label
-        for="captchaInput"
-        class="mn-captcha-label">
-
-        Enter CAPTCHA Code
-
+        <span class="mn-human-shield">
+            <i class="fa-solid fa-shield-halved"></i>
+        </span>
     </label>
 
-    <input
-        type="text"
-        id="captchaInput"
-        name="captcha"
-        class="mn-captcha-input"
-        placeholder="Enter the CAPTCHA code"
-        maxlength="6"
-        minlength="6"
-        pattern="[A-Za-z0-9]{6}"
-        autocomplete="off"
-        autocapitalize="none"
-        spellcheck="false"
-        required
-    >
+    <p id="mnHumanHint" class="mn-human-hint">
+        Enter your email and password to continue verification.
+    </p>
 
-    <div class="mn-captcha-note">
+    <div id="mnChallenge" hidden>
 
-        Case-sensitive &bull; Valid for 3 minutes
+        <div id="mnCaptchaFrame"
+             class="mn-captcha-frame"
+             data-state="loading">
 
+            <div class="mn-captcha-placeholder">
+                <span class="mn-captcha-spinner"></span>
+
+                <span id="mnCaptchaText" role="status">
+                    Generating security challenge...
+                </span>
+            </div>
+
+            <img id="captchaImage"
+                 class="mn-captcha-image"
+                 data-url="{{ url_for('captcha_image') }}"
+                 width="300"
+                 height="85"
+                 alt="Security CAPTCHA challenge">
+        </div>
+
+        <div class="mn-captcha-actions">
+            <button type="button"
+                    id="refreshCaptcha"
+                    class="mn-captcha-refresh">
+
+                <i class="fa-solid fa-rotate-right"></i>
+                Refresh CAPTCHA
+
+            </button>
+        </div>
+
+        <label for="captchaInput" class="mn-captcha-label">
+            Enter CAPTCHA Code
+        </label>
+
+        <input type="text"
+               name="captcha"
+               id="captchaInput"
+               class="mn-captcha-input"
+               placeholder="Enter the security code"
+               minlength="6"
+               maxlength="6"
+               pattern="[A-Za-z0-9]{6}"
+               autocomplete="off"
+               autocapitalize="none"
+               spellcheck="false"
+               required
+               disabled>
+
+        <div class="mn-captcha-note">
+            Case-sensitive &bull; Valid for 3 minutes
+        </div>
+
+        <div id="captchaStatus"
+             class="mn-captcha-status"
+             role="status"></div>
     </div>
 
-    <div
-        id="captchaStatus"
-        class="mn-captcha-status"
-        role="status">
-    </div>
+    <noscript>
+        JavaScript is required for security verification.
+    </noscript>
 
 </div>
+
 
 
 <!-- TERMS AND PRIVACY -->
@@ -1887,59 +1883,7 @@ registerForm.addEventListener("submit", function (event) {
 </script>
 
 
-<script>
-
-(function () {
-
-    const image = document.getElementById("captchaImage");
-
-    const refresh = document.getElementById("refreshCaptcha");
-
-    const input = document.getElementById("captchaInput");
-
-    const status = document.getElementById("captchaStatus");
-
-    image.addEventListener("load", function () {
-
-        refresh.disabled = false;
-
-        status.textContent = "";
-
-    });
-
-    image.addEventListener("error", function () {
-
-        refresh.disabled = false;
-
-        status.textContent =
-            "Unable to load CAPTCHA. Please refresh.";
-
-    });
-
-    refresh.addEventListener("click", function () {
-
-        refresh.disabled = true;
-
-        input.value = "";
-
-        status.textContent = "Generating new CAPTCHA...";
-
-        image.src =
-            image.dataset.url + "?t=" + Date.now();
-
-    });
-
-    input.addEventListener("input", function () {
-
-        input.value = input.value
-            .replace(/[^A-Za-z0-9]/g, "")
-            .slice(0, 6);
-
-    });
-
-})();
-
-</script>
+<script src="{{ url_for('static', filename='js/auth-entry.js') }}?v=2"></script>
 
 </body>
 

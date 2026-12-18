@@ -35,3 +35,21 @@ security_audit_results.txt
 renewal_backend.txt
 renewal_integration_source.txt
 
+.vercel
+.env*
+
+# MarketNova local development artifacts
+*.log.err
+*.pem
+*.key
+/-files *
+/e, Unsupported database engine.
+/qlalchemy.dialects.sqlite import insert
+/s. Restart cancelled.*
+/t
+/t *
+/tener = Get-NetTCPConnection*
+/upport preserved.*
+/yntax valid.*
+/ngrok-http.log.err
+/restore_3d_studio.py

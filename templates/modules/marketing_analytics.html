@@ -37,6 +37,12 @@
         src="{{ url_for('static', filename='js/modules/dataset_connector.js') }}">
 </script>
 
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/marketing_ai_analyst.css') }}">
+<script defer
+        src="{{ url_for('static', filename='js/modules/marketing_ai_analyst.js') }}">
+</script>
 </head>
 
 <body>
@@ -252,6 +258,133 @@
             <div id="metricsGrid"
                  class="metrics-grid">
             </div>
+
+<!-- MARKETNOVA_MARKETING_AI_V1 -->
+
+<section class="panel mn-ai-panel">
+
+    <h2>Marketing Intelligence Insights</h2>
+
+    <p id="mnPerformanceSummary" class="muted"></p>
+
+    <div class="mn-insight-grid">
+
+        <article class="mn-insight-card">
+            <h3>Conversion Funnel</h3>
+            <div id="mnFunnel"></div>
+        </article>
+
+        <article class="mn-insight-card">
+            <h3>Budget Simulator</h3>
+
+            <p class="muted">
+                Explore a scenario at unchanged campaign efficiency.
+            </p>
+
+            <label for="mnBudget">
+                Proposed spend:
+                <strong id="mnBudgetLabel">100%</strong>
+            </label>
+
+            <input id="mnBudget" type="range"
+                   min="50" max="200" step="5" value="100">
+
+            <div id="mnBudgetOutput"></div>
+
+            <small class="muted">
+                Scenario calculation, not a guaranteed forecast.
+            </small>
+        </article>
+
+    </div>
+
+    <article class="mn-insight-card mn-ask-card">
+
+        
+        <div class="mn-chat-heading">
+            <div>
+                <h3>MarketNova AI Analyst</h3>
+                <small class="muted">
+                    Context-aware marketing conversation
+                </small>
+            </div>
+
+            <button type="button"
+                    id="mnNewChat"
+                    class="secondary">
+
+                + New Chat
+
+            </button>
+        </div>
+
+
+        <p class="muted">
+            Ask follow-up questions about your marketing results and budget scenario.
+            Each attempted AI request uses one monthly AI allowance.
+        </p>
+
+        <div class="mn-questions">
+
+            <button type="button" class="secondary"
+                    data-mn-question="Summarize my marketing performance.">
+                Executive Summary
+            </button>
+
+            <button type="button" class="secondary"
+                    data-mn-question="What should I improve to get more conversions?">
+                Improve Conversions
+            </button>
+
+            <button type="button" class="secondary"
+                    data-mn-question="How can I optimize my existing marketing spend?">
+                Optimize Budget
+            </button>
+
+        </div>
+
+        <div class="mn-question-input">
+
+            <input id="mnQuestion" type="text"
+                   maxlength="240"
+                   placeholder="Ask about your marketing data..."
+                   aria-label="Marketing question">
+
+            <button id="mnAskButton"
+                    type="button"
+                    class="primary">
+
+                Ask AI
+
+            </button>
+
+        </div>
+
+
+        <div id="mnAIAnswer"
+             class="mn-chat-thread"
+             role="log"
+             aria-live="polite"></div>
+
+        <details id="mnVerifiedFacts" hidden>
+            <summary>Verified marketing figures</summary>
+            <div id="mnVerifiedGrid"></div>
+        </details>
+
+        <small id="mnAIModel"
+               role="status"
+               class="muted"></small>
+
+        <p class="muted mn-chat-note">
+            Conversation memory is limited to recent messages.
+            Do not enter confidential or personal information.
+        </p>
+
+
+    </article>
+
+</section>
+
 
             <div class="analysis-grid">
 

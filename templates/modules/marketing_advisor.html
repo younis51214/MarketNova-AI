@@ -36,6 +36,14 @@
         src="{{ url_for('static', filename='js/modules/dataset_connector.js') }}">
 </script>
 
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/business_advisor_chat.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/business_advisor_chat.js') }}">
+</script>
+
 </head>
 
 <body>
@@ -86,6 +94,182 @@
         </p>
 
     </section>
+
+<!-- MARKETNOVA_BUSINESS_ADVISOR_V1 -->
+
+<section class="panel mn-business" id="business-advisor">
+
+    <div class="mn-business-header">
+
+        <div>
+
+            <h2>AI Business Opportunity Advisor</h2>
+
+            <p class="muted">
+                Explore suitable businesses based on your budget,
+                skills, target market and risk preferences.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="secondary"
+                id="mnBusinessNew">
+
+            + New Chat
+
+        </button>
+
+    </div>
+
+    <div class="mn-business-options">
+
+        <button type="button" class="secondary"
+                data-business-question="I have PKR 1,000,000. Help me explore suitable businesses.">
+
+            Find a Business
+
+        </button>
+
+        <button type="button" class="secondary"
+                data-business-question="Help me explore online and digital business opportunities.">
+
+            Digital Businesses
+
+        </button>
+
+        <button type="button" class="secondary"
+                data-business-question="Help me evaluate business risks and startup requirements.">
+
+            Business Feasibility
+
+        </button>
+
+    </div>
+
+    <div id="mnBusinessChat"
+         class="mn-business-chat"
+         role="log"
+         aria-live="polite"></div>
+
+    <div class="mn-business-compose">
+
+        <textarea id="mnBusinessQuestion"
+                  maxlength="700"
+                  rows="3"
+                  placeholder="Tell me your budget, location, skills or business goal..."
+                  aria-label="Business advisor question"></textarea>
+
+        <button type="button"
+                id="mnBusinessSend"
+                class="primary">
+
+            Ask Advisor
+
+        </button>
+
+    </div>
+
+    <label class="mn-live-option">
+
+        <input type="checkbox"
+               id="mnBusinessLive">
+
+        Research current market using Groq browser search
+
+    </label>
+
+    <p class="muted mn-business-note">
+        Live research is optional and subject to provider availability
+        and billing limits. Each attempted AI request uses one
+        monthly AI allowance.
+    </p>
+
+    <p id="mnBusinessStatus"
+       class="muted"
+       aria-live="polite"
+       role="status"></p>
+
+    <p class="mn-business-note muted">
+        Business planning guidance only. This is not professional
+        financial advice. Profit is not guaranteed.
+        Do not enter confidential information.
+        Verify current prices, market demand and sources independently.
+    </p>
+
+    <details class="mn-feasibility">
+
+        <summary>Business Feasibility Calculator</summary>
+
+        <p class="muted">
+            Enter your own assumptions. Use the same currency
+            for all monetary amounts.
+        </p>
+
+        <div class="mn-feasibility-grid">
+
+            <label>
+                Total available budget
+                <input id="mnCalcBudget" type="number" min="0" max="1000000000000">
+            </label>
+
+            <label>
+                Initial setup cost
+                <input id="mnCalcSetup" type="number" min="0" max="1000000000000">
+            </label>
+
+            <label>
+                Expected monthly units sold
+                <input id="mnCalcUnits" type="number" min="0" step="1" max="1000000000000">
+            </label>
+
+            <label>
+                Selling price per unit
+                <input id="mnCalcPrice" type="number" min="0" max="1000000000000">
+            </label>
+
+            <label>
+                Variable cost per unit
+                <input id="mnCalcCost" type="number" min="0" max="1000000000000">
+            </label>
+
+            <label>
+                Monthly fixed expenses
+                <input id="mnCalcFixed" type="number" min="0" max="1000000000000">
+            </label>
+
+        </div>
+
+        <button type="button"
+                id="mnCalculate"
+                class="primary">
+
+            Calculate Business Feasibility
+
+        </button>
+
+        <div id="mnCalcResult" aria-live="polite"></div>
+
+        <small class="muted">
+            Estimates are based only on your assumptions.
+            Include relevant costs in your inputs. Taxes,
+            financing and omitted costs may change results.
+        </small>
+
+    </details>
+
+    <a class="mn-campaign-link"
+       href="#existing-campaign-advisor">
+
+        Continue to Campaign Marketing Strategy
+
+    </a>
+
+</section>
+
+<div id="existing-campaign-advisor"></div>
+
+
 
     <section class="panel">
 

@@ -358,7 +358,20 @@ def analyze_marketing():
             metrics
         )
 
-        return jsonify(AutomaticHistoryService.attach_history('analytics', result))
+        response_data = AutomaticHistoryService.attach_history('analytics', result)
+
+        if result.get("success"):
+            try:
+                from flask_login import current_user
+                from services.marketing_ai_analyst import create_context
+
+                response_data["marketing_ai_context"] = create_context(
+                    result, metrics, current_user.id
+                )
+            except Exception:
+                current_app.logger.warning("Marketing AI context unavailable.")
+
+        return jsonify(response_data)
 
     except Exception:
 

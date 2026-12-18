@@ -52,7 +52,8 @@ def is_test_mode_enabled():
 
     return (
         current_app.config.get("APP_ENV")
-        == "development"
+        # MARKETNOVA_CLOUD_DEMO_V1
+        in ("development", "university_demo")
         and current_app.config.get(
             "PAYMENT_TEST_MODE", False
         ) is True

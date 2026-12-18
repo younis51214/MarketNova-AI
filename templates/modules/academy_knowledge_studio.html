@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<meta name="referrer" content="same-origin">
+
+<title>AI Academy | MarketNova AI</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/modules/academy_knowledge.css') }}">
+
+<script defer
+        src="{{ url_for('static', filename='js/modules/academy_knowledge.js') }}">
+</script>
+</head>
+
+<body>
+
+<header class="navigation">
+    <a class="brand" href="/dashboard">MarketNova <b>AI</b></a>
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/features">Features</a>
+        <a href="/profile">Profile</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="eyebrow">MARKETNOVA ACADEMY</div>
+
+    <h1>Knowledge &amp; <span>Research Engine</span></h1>
+
+    <p>Discover marketing theories, explore influential authors,
+       research current developments and turn knowledge into action.</p>
+
+    <form id="researchForm" class="search-panel">
+
+        <label for="query">What do you want to learn?</label>
+
+        <div class="search-row">
+
+            <input id="query"
+                   maxlength="300"
+                   type="search"
+                   placeholder="Search a concept, marketing expert, book or strategy...">
+
+            <button type="submit" id="searchButton">Explore Knowledge</button>
+
+        </div>
+
+        <div class="settings">
+
+            <label>Research mode
+                <select id="mode">
+                    <option value="library">Knowledge Library</option>
+                    <option value="topic">Live Topic Research</option>
+                    <option value="authors">Books &amp; Authors</option>
+                    <option value="recent">Recent Marketing Research</option>
+                    <option value="apply">Theory to Business</option>
+                    <option value="notes">Smart Study Notes</option>
+                </select>
+            </label>
+
+            <label>Learning level
+                <select id="level">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+            </label>
+
+            <label>Answer language
+                <select id="language">
+                    <option>English</option>
+                    <option>Roman Urdu</option>
+                </select>
+            </label>
+
+        </div>
+
+        <div id="businessPanel" hidden>
+            <label for="business">Your business</label>
+            <input id="business" maxlength="300"
+                   placeholder="Example: online shoe store in Pakistan">
+        </div>
+
+        <div id="consentPanel" hidden>
+            <label class="consent">
+                <input type="checkbox" id="consent">
+                I allow this non-confidential query to be sent to
+                the AI research provider.
+            </label>
+            <small>Each attempted live search uses one monthly AI request.
+                   The local English library does not use an AI request.</small>
+        </div>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="quick-search">
+        <button type="button" data-search="Philip Kotler">Philip Kotler</button>
+        <button type="button" data-search="Seth Godin">Seth Godin</button>
+        <button type="button" data-search="SEO">SEO</button>
+        <button type="button" data-search="4Ps">4Ps</button>
+        <button type="button" data-search="ROAS">ROAS</button>
+        <button type="button" data-search="Customer Segmentation">Customer Segmentation</button>
+    </div>
+
+</section>
+
+<section id="liveResults" hidden aria-live="polite">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">SOURCE-LINKED RESEARCH</div>
+            <h2 id="liveTitle">Research results</h2>
+        </div>
+        <button id="backLibrary" class="secondary">Open Library</button>
+    </div>
+
+    <p class="muted" id="researchMeta"></p>
+    <div id="findings" class="result-grid"></div>
+
+    <div id="applicationPanel" class="panel" hidden>
+        <h2>Apply Your Knowledge</h2>
+        <small>Illustrative business example ? not a verified outcome.</small>
+        <p id="application"></p>
+    </div>
+
+    <div class="panel">
+        <h2>Original Reference Links</h2>
+        <div id="sources"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Test Your Understanding</h2>
+        <div id="liveQuiz"></div>
+    </div>
+
+    <div class="panel notes">
+        <div class="section-heading">
+            <h2>Smart Revision Notes</h2>
+            <button id="downloadLive" class="secondary">Download Notes</button>
+        </div>
+        <div id="liveNotes"></div>
+        <p id="limitations" class="muted"></p>
+    </div>
+
+</section>
+
+<section id="librarySection">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">CURATED READING ROOM</div>
+            <h2>Explore Marketing Knowledge</h2>
+            <p class="muted">Original learning summaries linked to
+                publishers and educational resources.</p>
+        </div>
+        <span id="count">{{ library|length }} resources</span>
+    </div>
+
+    <div class="library-grid" id="library">
+
+        {% for item in library %}
+
+        <article class="lesson" data-card>
+
+            <div class="category">{{ item.category }}</div>
+            <h3>{{ item.title }}</h3>
+            <p class="author">{{ item.author }}</p>
+            <p>{{ item.description }}</p>
+
+            <details>
+
+                <summary>Explore learning material</summary>
+
+                {% if item.quotation %}
+                <blockquote>
+                    "{{ item.quotation }}"
+                    <small>Short excerpt from the linked original source.</small>
+                </blockquote>
+                {% endif %}
+
+                <h4>Practical business example</h4>
+                <p>{{ item.example }}</p>
+
+                <h4>Knowledge check</h4>
+                <p>{{ item.question }}</p>
+
+                <div class="quiz" data-quiz
+                     data-answer="{{ item.answer }}"
+                     data-explanation="{{ item.explanation }}">
+
+                    {% for option in item.options %}
+                    <button type="button" class="option"
+                            data-choice="{{ loop.index0 }}">{{ option }}</button>
+                    {% endfor %}
+
+                    <p class="feedback" aria-live="polite"></p>
+                </div>
+
+                <h4>Original reference</h4>
+
+                <a class="source-link" href="{{ item.url }}"
+                   target="_blank" rel="noopener noreferrer">{{ item.source }}</a>
+
+                <div class="note-section">
+
+                    <h4>Quick revision notes</h4>
+
+                    <ul class="note-list">
+                        {% for note in item.notes %}
+                        <li>{{ note }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <button type="button" class="secondary export-notes">
+                        Download Study Notes
+                    </button>
+
+                    <small>Learning summaries, not reproduced book chapters.</small>
+
+                </div>
+
+            </details>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <p id="emptyLibrary" class="panel" hidden>
+        No matching curated resources. Switch to Live Topic Research
+        to search the web.
+    </p>
+
+</section>
+
+</main>
+
+<footer>MarketNova AI ? Intelligence Beyond Data</footer>
+
+</body>
+</html>

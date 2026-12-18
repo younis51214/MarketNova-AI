@@ -166,7 +166,7 @@ class DemoSubscription(db.Model):
         ),
 
         db.CheckConstraint(
-            "auto_renew = 0",
+            "auto_renew = false",
             name="ck_demo_subscription_renewal"
         ),
 

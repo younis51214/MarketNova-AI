@@ -83,3 +83,9 @@ wrapt==2.5.2
 WTForms==3.3.2
 Flask-Compress==1.26
 waitress==3.0.2
+groq==1.7.0
+google-genai==3.6.1
+requests==2.34.2
+httpx==0.29.0
+psycopg[binary]==3.3.10
+redis==8.2.0
