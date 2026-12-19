@@ -436,15 +436,28 @@ def consume_usage(resource, amount=1):
         # Separate transaction prevents committing
         # unrelated pending ORM changes.
 
+        # Verify the actual atomic write result instead of relying
+        # on driver-specific INSERT/UPSERT rowcount behavior.
+
+        statement = statement.returning(table.c.usage_count)
+
         with db.engine.begin() as connection:
 
             result = connection.execute(
                 statement
             )
 
-            updated = result.rowcount
+            updated = result.scalar_one_or_none()
 
-        if updated != 1:
+        if updated is None:
+
+            if unlimited:
+
+                current_app.logger.warning(
+                    "Owner usage update returned no row."
+                )
+
+                return False, "Unable to record usage."
 
             return False, "Usage limit exceeded."
 
