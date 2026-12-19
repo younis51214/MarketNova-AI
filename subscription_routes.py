@@ -299,7 +299,10 @@ def secure_subscription_response(response):
     )
 
     response.headers["Referrer-Policy"] = (
-        "no-referrer"
+        "same-origin"
+        if request.method in ("GET", "HEAD")
+        and (request.endpoint or "").rsplit(".", 1)[-1] == "checkout"
+        else "no-referrer"
     )
 
     return response
