@@ -185,7 +185,16 @@ def clean(value, limit=600):
 
 def choice(value, allowed):
 
-    return value if value in allowed else "Unknown"
+    if not isinstance(value, str):
+        return "Unknown"
+
+    normalized = value.strip().casefold()
+
+    for option in allowed:
+        if option.casefold() == normalized:
+            return option
+
+    return "Unknown"
 
 
 def safe_source_url(value):
@@ -324,6 +333,25 @@ def parse_report(text, live):
     if not live or not sources:
         demand = "Unknown"
 
+    limitations = (
+        clean(raw.get("limitations"))
+        or "Market conditions and future outcomes remain uncertain."
+    )
+
+    if not live:
+        limitations = (
+            "Live research was not requested. "
+            + limitations
+        )
+
+    elif not sources:
+        limitations = (
+            "Insufficient source evidence: no source links passed "
+            "research validation. Market direction cannot be "
+            "reliably determined. "
+            + limitations
+        )
+
     return {
         "summary": summary,
         "demand": demand,
@@ -332,8 +360,7 @@ def parse_report(text, live):
         "roadmap": roadmap,
         "risks": risks,
         "sources": sources,
-        "limitations": clean(raw.get("limitations"))
-            or "Market conditions and future outcomes remain uncertain."
+        "limitations": limitations
     }
 
 

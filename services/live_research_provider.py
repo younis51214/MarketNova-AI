@@ -250,6 +250,10 @@ def as_list(value):
 
 def filter_sources(report, urls, task):
 
+    candidate_count = len(
+        as_list(report.get("sources"))
+    )
+
     report["sources"] = [
 
         item
@@ -268,6 +272,15 @@ def filter_sources(report, urls, task):
             report[key] = as_list(report.get(key))
 
         if not report["sources"]:
+
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "Market source validation: evidence_urls=%d, "
+                "candidate_sources=%d, matched_sources=0",
+                len(urls),
+                candidate_count
+            )
 
             report["demand"] = "Unknown"
 
