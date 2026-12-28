@@ -383,6 +383,7 @@ def parse_research(response, config):
     return opportunities
 
 
+# MARKETNOVA_EVIDENCE_DISCOVERY_V2
 def discover(config):
 
     if not available():
@@ -400,7 +401,8 @@ def discover(config):
         "focus": FOCUSES[config["focus"]],
         "preferred_model": MODELS[config["preferred_model"]],
         "horizon": 90,
-        "live": True
+        "live": True,
+        "research_strategy": '\nEVIDENCE-FIRST RESEARCH REQUIREMENTS:\n\n1. Identify the main business category and intended customers.\n2. Search using several concise, relevant market queries.\n3. Prioritize credible government, industry, university,\n   established research and business publications.\n4. Collect specific evidence before proposing opportunities.\n5. Preserve the exact source URLs obtained during live research.\n6. Link every factual opportunity to the corresponding research evidence.\n7. Follow the requested JSON schema exactly.\n8. Search the requested city first. If city-specific data is unavailable,\n   use relevant national evidence and clearly disclose its geographic scope.\n9. Distinguish observed evidence from suggested business opportunities.\n10. Never invent statistics, source URLs, market demand or competitors.\n11. Do not discard a genuinely supportable opportunity simply because\n    another requested business category lacks sufficient evidence.\n12. Return only opportunities that satisfy the existing evidence requirements.\n'
     }, ensure_ascii=False)
 
     try:
@@ -412,7 +414,7 @@ def discover(config):
                 "messages": [
                     {
                         "role": "system",
-                        "content": INSTRUCTIONS
+                        "content": INSTRUCTIONS + '\n\nEVIDENCE-FIRST RESEARCH REQUIREMENTS:\n\n1. Identify the main business category and intended customers.\n2. Search using several concise, relevant market queries.\n3. Prioritize credible government, industry, university,\n   established research and business publications.\n4. Collect specific evidence before proposing opportunities.\n5. Preserve the exact source URLs obtained during live research.\n6. Link every factual opportunity to the corresponding research evidence.\n7. Follow the requested JSON schema exactly.\n8. Search the requested city first. If city-specific data is unavailable,\n   use relevant national evidence and clearly disclose its geographic scope.\n9. Distinguish observed evidence from suggested business opportunities.\n10. Never invent statistics, source URLs, market demand or competitors.\n11. Do not discard a genuinely supportable opportunity simply because\n    another requested business category lacks sufficient evidence.\n12. Return only opportunities that satisfy the existing evidence requirements.\n'
                     },
                     {
                         "role": "user",
@@ -432,6 +434,25 @@ def discover(config):
         )
 
         if not opportunities:
+
+            try:
+                raw = json.loads(
+                    response["choices"][0]["message"]["content"]
+                )
+
+                if isinstance(raw, dict):
+                    current_app.logger.warning(
+                        "Opportunity evidence diagnostics: "
+                        "candidate_count=%s, source_count=%s",
+                        len(raw.get("opportunities") or []),
+                        len(raw.get("sources") or [])
+                    )
+
+            except Exception:
+                current_app.logger.warning(
+                    "Opportunity evidence diagnostics unavailable."
+                )
+
 
             return {
                 "opportunities": [],
