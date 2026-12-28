@@ -125,7 +125,12 @@ def secure_response(response):
     response.headers["Cache-Control"] = "private, no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
-    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Referrer-Policy"] = (
+        "same-origin"
+        if request.method in ("GET", "HEAD")
+        and request.path == "/product-studio"
+        else "no-referrer"
+    )
 
     return response
 
