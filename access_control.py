@@ -486,6 +486,9 @@ def access_control_context():
 
     return {
 
+        "solutions_owner_access":
+            is_verified_account() and is_owner_account(),
+
         "effective_plan":
             get_effective_plan(),
 

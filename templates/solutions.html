@@ -951,12 +951,12 @@ Business Solutions | MarketNova AI
 
                     <div class="ms-card-actions">
 
-                        <a href="/pricing"
-                           class="btn btn-primary">
+                        <a href="{% if solutions_owner_access %}/intelligence-tools{% else %}/pricing{% endif %}"
+                           class="btn btn-primary">{% if solutions_owner_access %}Open Intelligence Tools{% else %}
 
                             Compare Plans
 
-                        </a>
+                        {% endif %}</a>
 
                         <button type="button"
                                 class="btn btn-outline ms-advisor-btn"
@@ -1477,14 +1477,14 @@ Business Solutions | MarketNova AI
             <div class="hero-buttons"
                  style="justify-content:center">
 
-                <a href="/pricing"
-                   class="btn btn-primary btn-lg">
+                <a href="{% if solutions_owner_access %}/intelligence-tools{% else %}/pricing{% endif %}"
+                   class="btn btn-primary btn-lg">{% if solutions_owner_access %}Open Intelligence Tools{% else %}
 
                     Explore Pricing
 
                     <i class="fa-solid fa-arrow-right"></i>
 
-                </a>
+                {% endif %}</a>
 
                 <a href="/register"
                    class="btn btn-outline btn-lg">
@@ -2110,7 +2110,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const link = document.createElement("a");
 
-        link.href = "/pricing";
+        link.href = {{ ("/intelligence-tools" if solutions_owner_access else "/pricing") | tojson }};
+
+        if ({{ solutions_owner_access | tojson }}) {
+            link.textContent = "Open Intelligence Tools";
+        }
 
         link.className = "btn btn-primary";
 
